@@ -61,8 +61,12 @@
   #hudMode { color: var(--accent); font-weight: 700; }
   #hudScores { color: var(--muted); font-size: 13px; }
   #hudRight { text-align: right; }
-  .cdbar { height: 4px; background: var(--line); margin-top: 4px; }
-  .cdbar i { display: block; height: 100%; background: var(--accent); }
+  #hudRoster { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13px; }
+  #hudRoster li { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; text-align: left; }
+  #hudRoster .sw { width: 10px; height: 10px; }
+  #hudRoster .dead { color: var(--muted); text-decoration: line-through; }
+  #hudRoster .bl { color: var(--muted); }
+  body.ingame canvas#cv { cursor: none; }
   #hudKeys { position: fixed; left: 16px; bottom: 10px; color: var(--muted); font-size: 12px; pointer-events: none; }
   #banner { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 18px 26px; min-width: 320px; text-align: left; }
   #banner h2 { color: var(--accent); font-size: 22px; text-transform: none; letter-spacing: 0; }
@@ -74,7 +78,7 @@
 
 <main id="menu" class="panel">
   <h1>Crowd Cover</h1>
-  <p class="lede">Everyone on the plaza looks the same. Most are NPCs and a few are your friends. Move like the crowd and strike when you're sure.</p>
+  <p class="lede">Everyone on the plaza looks the same. Most are NPCs and a few are your friends. You get one bullet. Act like an NPC, make them waste theirs, and only shoot when you're sure.</p>
   <label>Your name <input id="name" maxlength="16" autocomplete="nickname"></label>
   <div class="split">
     <section>
@@ -117,9 +121,9 @@
 
 <div id="hud" class="hidden">
   <div class="block"><div><span id="hudMode"></span> <span id="hudTime"></span></div><div id="hudScores"></div></div>
-  <div class="block" id="hudRight"><div id="hudStatus"></div><div id="hudPips"></div><div class="cdbar"><i id="hudCd"></i></div></div>
+  <div class="block" id="hudRight"><div id="hudStatus"></div><ul id="hudRoster"></ul></div>
 </div>
-<div id="hudKeys" class="hidden">WASD / arrows move &middot; Shift run &middot; Space strike &middot; M mute &middot; Esc leave</div>
+<div id="hudKeys" class="hidden">WASD / arrows move &middot; Shift run &middot; Mouse aim &middot; Click shoot (one bullet) &middot; M mute &middot; Esc leave</div>
 <div id="banner" class="hidden" role="status"></div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -127,12 +131,16 @@
 /* Crowd Cover - simulation core.
  * Pure JS, no DOM. Runs on the host only; clients just render snapshots.
  * Data lives in TUNABLES / MODES; logic lives in Sim. Add a mode = add a MODES entry
- * (and a rule hook below if it needs a new win/death/spawn rule).
+ * (and a rule hook below if it needs a new win/spawn rule).
+ *
+ * Core rules: you walk a character with the keyboard and aim a separate crosshair with the mouse.
+ * Everyone sees everyone's crosshair. You get one hitscan bullet per round. Shot = dead, no respawns.
+ * Dead players keep their crosshair and, if unspent, their bullet.
  */
 (function (root) {
   'use strict';
 
-  // ---- Feel constants (all hot-editable from the lobby "Rules tuning" panel where listed in TUNABLE_META)
+  // ---- Feel constants (host can edit those listed in TUNABLE_META from the lobby)
   const TUNABLES = {
     arenaW: 960, arenaH: 600, margin: 16,
     npcCount: 30,
@@ -142,56 +150,53 @@
     npcIdleMin: 0.4, npcIdleMax: 2.8,
     npcIdleChance: 0.45,
     npcRunChance: 0.03, npcRunMin: 0.2, npcRunMax: 0.8,
-    strikeRange: 24, strikeCooldown: 1.2,
-    respawnDelay: 2.5, respawnDecoys: 3,
+    bulletsPerRound: 1,
+    shotTolerance: 4,        // extra px around a character that still counts as a hit
+    shotValidateRadius: 40,  // host accepts a client's chosen target if it is this close to the shot point (latency slack)
     roundSeconds: 120, countdownSeconds: 3, roundEndSeconds: 6,
     pointsToWin: 5,
-    raceStrikes: 3, raceStartFrac: 0.14, raceFinishFrac: 0.9, raceEastBias: 0.6,
+    raceStartFrac: 0.14, raceFinishFrac: 0.9, raceEastBias: 0.6,
     statueRadius: 20, npcStatuePulseChance: 0.4,
     tickRate: 30, snapshotRate: 20, interpDelayMs: 100,
     selfMarker: 1,
   };
 
-  // [key, label, min, max, step] - what the host can edit in the lobby
+  // [key, label, min, max, step]
   const TUNABLE_META = [
     ['npcCount', 'NPCs', 4, 80, 1],
     ['walkSpeed', 'Walk speed', 20, 150, 5],
     ['runSpeed', 'Run speed', 40, 300, 10],
     ['npcRunChance', 'NPC run chance', 0, 0.3, 0.01],
-    ['strikeRange', 'Strike range', 10, 60, 1],
-    ['strikeCooldown', 'Strike cooldown (s)', 0.2, 5, 0.1],
+    ['bulletsPerRound', 'Bullets per round', 1, 5, 1],
+    ['shotTolerance', 'Hit leniency (px)', 0, 15, 1],
     ['roundSeconds', 'Round length (s)', 30, 300, 10],
     ['pointsToWin', 'Points to win match', 1, 15, 1],
-    ['raceStrikes', 'Race: strikes per life', 0, 10, 1],
-    ['respawnDelay', 'Respawn delay (s)', 0, 10, 0.5],
-    ['respawnDecoys', 'Decoy NPCs per respawn', 0, 8, 1],
     ['npcStatuePulseChance', 'Statues: NPC fake-pulse chance', 0, 1, 0.05],
     ['selfMarker', 'Show own marker (1 on / 0 off)', 0, 1, 1],
   ];
 
-  // Rule vocabulary: spawn = startZone|anywhere, strikes = limited|cooldown,
-  // onDeath = out|respawnStart|respawnAnywhere, win = finish|lastAlive|allStatues
+  // Rule vocabulary: spawn = startZone|anywhere, win = finish|lastAlive|allStatues
   const MODES = {
     race: {
       id: 'race', name: 'Race',
-      blurb: 'Reach the finish line first. Running is fast but stands out. Strikes are limited per life; death sends you back to the start.',
-      spawn: 'startZone', npcBias: 'east', strikes: 'limited', onDeath: 'respawnStart', win: 'finish', statues: null,
+      blurb: 'Reach the finish line first. Running is fast but stands out. One bullet each; shot means out.',
+      spawn: 'startZone', npcBias: 'east', win: 'finish', statues: null,
     },
     hunt: {
       id: 'hunt', name: 'Hunt',
-      blurb: 'One life each. Strike anyone, but every strike flashes. Last player standing wins.',
-      spawn: 'anywhere', npcBias: null, strikes: 'cooldown', onDeath: 'out', win: 'lastAlive', statues: null,
+      blurb: 'One bullet each. Make others waste theirs on NPCs. Last player standing wins.',
+      spawn: 'anywhere', npcBias: null, win: 'lastAlive', statues: null,
     },
     statues: {
       id: 'statues', name: 'Statues',
       blurb: 'Touch all five statues to win. Every touch makes a statue pulse, and NPCs sometimes make them pulse too.',
-      spawn: 'anywhere', npcBias: null, strikes: 'cooldown', onDeath: 'respawnAnywhere', win: 'allStatues',
+      spawn: 'anywhere', npcBias: null, win: 'allStatues',
       statues: [[0.18, 0.22], [0.82, 0.22], [0.5, 0.5], [0.18, 0.78], [0.82, 0.78]],
     },
   };
 
-  // 8 directions, index 0 = east, clockwise (screen y points down). Players and NPCs share this
-  // grid so diagonal/axis movement never distinguishes a human from the crowd.
+  // 8 directions, index 0 = east, clockwise (screen y down). Players and NPCs share this grid
+  // so movement angle never distinguishes a human from the crowd.
   const DIRS = [];
   for (let i = 0; i < 8; i++) {
     const a = i * Math.PI / 4;
@@ -210,10 +215,22 @@
     };
   }
 
-  const NO_INPUT = { u: 0, d: 0, l: 0, r: 0, run: 0, strike: 0 };
+  /** Nearest alive entity whose body is within `reach` of (x,y); skips entity `skip`. */
+  function hitTest(ents, x, y, reach, skip) {
+    let best = -1, bestD = reach;
+    for (let i = 0; i < ents.length; i++) {
+      const e = ents[i];
+      if (i === skip || !e.alive) continue;
+      const d = Math.hypot(e.x - x, e.y - y);
+      if (d <= bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+
+  const NO_INPUT = { u: 0, d: 0, l: 0, r: 0, run: 0, shot: 0 };
 
   class Sim {
-    /** opts: { tun, modeId, playerIds:[pid], seed } */
+    /** opts: { tun, modeId, playerIds:[pid] (roster order = colour order), seed } */
     constructor(opts) {
       const T = this.T = Object.assign({}, TUNABLES, opts.tun || {});
       this.mode = MODES[opts.modeId] || MODES.race;
@@ -222,6 +239,11 @@
       this.corpses = [];
       this.events = [];
       this.playerEnt = new Map();
+      this.roster = (opts.playerIds || []).slice();
+      this.present = new Set(this.roster);
+      this.bullets = new Map(this.roster.map((p) => [p, T.bulletsPerRound]));
+      this.cursor = new Map(this.roster.map((p) => [p, [T.arenaW / 2, T.arenaH / 2]]));
+      this.lastShot = new Map();
       this.over = null;
       this.phase = 'countdown';
       this.phaseT = T.countdownSeconds;
@@ -230,10 +252,9 @@
       this.finishX = T.arenaW * T.raceFinishFrac;
       this.statues = (this.mode.statues || []).map(([fx, fy]) => [fx * T.arenaW, fy * T.arenaH]);
 
-      const ids = (opts.playerIds || []).slice();
       const kinds = [];
       for (let i = 0; i < T.npcCount; i++) kinds.push(null);
-      for (const pid of ids) kinds.push(pid);
+      for (const pid of this.roster) kinds.push(pid);
       // Shuffle so entity index order leaks nothing about who is human.
       for (let i = kinds.length - 1; i > 0; i--) {
         const j = (this.rand() * (i + 1)) | 0;
@@ -254,13 +275,12 @@
       return [this.rr(m, maxX), this.rr(m, T.arenaH - m)];
     }
 
-    addEnt(pid, pos) {
-      const [x, y] = pos || this.spawnPos(this.mode.spawn);
+    addEnt(pid) {
+      const [x, y] = this.spawnPos(this.mode.spawn);
       const e = {
         id: this.ents.length, kind: pid == null ? 'npc' : 'player', pid: pid == null ? null : pid,
         x, y, dir: (this.rand() * 8) | 0, moving: false, running: false, alive: true,
-        ai: { t: this.rr(0, this.T.npcIdleMax) },
-        cd: 0, strikes: this.T.raceStrikes, respawnT: 0, claimed: new Set(), inStatue: -1, lastStrike: undefined,
+        ai: { t: this.rr(0, this.T.npcIdleMax) }, claimed: new Set(), inStatue: -1,
       };
       this.ents.push(e);
       if (pid != null) this.playerEnt.set(pid, e.id);
@@ -268,12 +288,15 @@
     }
 
     removePlayer(pid) {
+      this.present.delete(pid);
       const id = this.playerEnt.get(pid);
       if (id == null) return;
       const e = this.ents[id];
-      e.kind = 'npc'; e.pid = null; e.ai = { t: 0 }; // they quietly become part of the crowd
+      e.kind = 'npc'; e.pid = null; e.ai = { t: 0 }; // their character quietly joins the crowd
       this.playerEnt.delete(pid);
     }
+
+    colourOf(pid) { return this.roster.indexOf(pid); }
 
     pickDir() {
       if (this.mode.npcBias === 'east' && this.rand() < this.T.raceEastBias) return [7, 0, 1][(this.rand() * 3) | 0];
@@ -308,54 +331,38 @@
       e.x = nx; e.y = ny;
       if (hit && e.kind === 'npc') {
         // Race: NPCs that walk off the east edge rejoin at the west edge so the crowd keeps flowing.
-        if (this.mode.win === 'finish' && nx >= T.arenaW - m) { e.x = m; }
-        else { e.dir = (e.dir + 4) % 8; }
+        if (this.mode.win === 'finish' && nx >= T.arenaW - m) e.x = m;
+        else e.dir = (e.dir + 4) % 8;
       }
     }
 
-    playerTick(e, inp, dt) {
-      if (e.lastStrike === undefined) e.lastStrike = inp.strike; // ignore presses from before this round
+    playerMove(e, inp, dt) {
       const vx = (inp.r ? 1 : 0) - (inp.l ? 1 : 0), vy = (inp.d ? 1 : 0) - (inp.u ? 1 : 0);
       if (vx || vy) {
         e.dir = dirIndex(vx, vy); e.moving = true; e.running = !!inp.run;
         this.move(e, dt);
       } else { e.moving = false; e.running = false; }
-      if (inp.strike > e.lastStrike) { e.lastStrike = inp.strike; this.tryStrike(e); }
     }
 
-    tryStrike(e) {
+    /** Hitscan. `eid` is the client's own pick from what it saw (favour-the-shooter), validated here. */
+    tryShoot(pid, sx, sy, eid) {
       const T = this.T;
-      if (e.cd > 0) return;
-      if (this.mode.strikes === 'limited' && e.strikes <= 0) return;
-      e.cd = T.strikeCooldown;
-      if (this.mode.strikes === 'limited') e.strikes--;
-      this.events.push({ k: 'slash', x: Math.round(e.x), y: Math.round(e.y), d: e.dir });
-      let best = null, bestD = T.strikeRange + T.charRadius;
-      for (const o of this.ents) {
-        if (o === e || !o.alive) continue;
-        const d = Math.hypot(o.x - e.x, o.y - e.y);
-        if (d <= bestD) { bestD = d; best = o; }
-      }
-      if (best) this.kill(best);
+      if ((this.bullets.get(pid) || 0) <= 0) return;
+      if (!Number.isFinite(sx) || !Number.isFinite(sy)) return;
+      this.bullets.set(pid, this.bullets.get(pid) - 1);
+      const own = this.playerEnt.has(pid) ? this.playerEnt.get(pid) : -1;
+      let target = -1;
+      const pick = this.ents[eid];
+      if (Number.isInteger(eid) && eid !== own && pick && pick.alive && Math.hypot(pick.x - sx, pick.y - sy) <= T.shotValidateRadius) target = eid;
+      else target = hitTest(this.ents, sx, sy, T.charRadius + T.shotTolerance, own);
+      this.events.push({ k: 'shot', x: Math.round(sx), y: Math.round(sy), c: this.colourOf(pid), hit: target !== -1 });
+      if (target !== -1) this.kill(this.ents[target]);
     }
 
     kill(t) {
       t.alive = false; t.moving = false; t.running = false;
       this.corpses.push([Math.round(t.x), Math.round(t.y)]);
       this.events.push({ k: 'kill', x: Math.round(t.x), y: Math.round(t.y) });
-      if (t.kind === 'player' && this.mode.onDeath !== 'out') t.respawnT = this.T.respawnDelay;
-    }
-
-    respawn(e) {
-      const zone = this.mode.onDeath === 'respawnStart' ? 'startZone' : 'anywhere';
-      const [x, y] = this.spawnPos(zone);
-      Object.assign(e, { x, y, alive: true, cd: 0, strikes: this.T.raceStrikes, inStatue: -1 });
-      this.events.push({ k: 'pop', x: Math.round(x), y: Math.round(y) });
-      // Decoys pop in at the same moment so the respawn doesn't point at the human.
-      for (let i = 0; i < this.T.respawnDecoys; i++) {
-        const n = this.addEnt(null, this.spawnPos(zone));
-        this.events.push({ k: 'pop', x: Math.round(n.x), y: Math.round(n.y) });
-      }
     }
 
     statueTick(e) {
@@ -376,50 +383,61 @@
     }
 
     checkWin() {
-      const players = [...this.playerEnt].map(([pid, id]) => this.ents[id]);
+      const players = [...this.playerEnt].map(([, id]) => this.ents[id]);
+      const alive = players.filter((e) => e.alive);
       const w = this.mode.win;
       if (w === 'finish') {
-        const p = players.find((e) => e.alive && e.x >= this.finishX);
+        const p = alive.find((e) => e.x >= this.finishX);
         if (p) return { winner: p.pid, reason: 'finish' };
       } else if (w === 'lastAlive') {
-        const alive = players.filter((e) => e.alive);
         if (players.length >= 2 && alive.length <= 1) return { winner: alive.length ? alive[0].pid : null, reason: 'lastAlive' };
+        let left = 0; for (const p of this.present) left += this.bullets.get(p) || 0;
+        if (players.length >= 2 && left === 0) return { winner: null, reason: 'noBullets' };
       } else if (w === 'allStatues') {
-        const p = players.find((e) => e.claimed.size >= this.statues.length);
+        const p = alive.find((e) => e.claimed.size >= this.statues.length);
         if (p) return { winner: p.pid, reason: 'statues' };
       }
+      if (players.length >= 1 && alive.length === 0) return { winner: null, reason: 'allDead' };
       if (this.timeLeft <= 0) return { winner: null, reason: 'time' };
       return null;
     }
 
-    /** inputs: Map pid -> {u,d,l,r,run,strike} */
+    /** inputs: Map pid -> {u,d,l,r,run, cx,cy, shot(seq), sx,sy, st(target eid)} */
     step(dt, inputs) {
       if (this.over) return;
+      const T = this.T;
+      // Crosshairs move in every phase, for living and dead players alike.
+      for (const pid of this.present) {
+        const inp = (inputs && inputs.get(pid)) || NO_INPUT;
+        if (Number.isFinite(inp.cx) && Number.isFinite(inp.cy)) {
+          this.cursor.set(pid, [Math.min(T.arenaW, Math.max(0, inp.cx)), Math.min(T.arenaH, Math.max(0, inp.cy))]);
+        }
+      }
       if (this.phase === 'countdown') {
         this.phaseT -= dt;
         if (this.phaseT <= 0) { this.phase = 'play'; this.events.push({ k: 'go' }); }
         return;
       }
       this.timeLeft -= dt;
+      for (const pid of this.present) {
+        const inp = (inputs && inputs.get(pid)) || NO_INPUT;
+        const seq = inp.shot | 0;
+        if (!this.lastShot.has(pid)) { this.lastShot.set(pid, seq); continue; } // clicks before "go" don't count
+        if (seq > this.lastShot.get(pid)) { this.lastShot.set(pid, seq); this.tryShoot(pid, inp.sx, inp.sy, inp.st); }
+      }
       const hasStatues = this.statues.length > 0;
       for (const e of this.ents) {
-        if (!e.alive) {
-          if (e.kind === 'player' && e.respawnT > 0) {
-            e.respawnT -= dt;
-            if (e.respawnT <= 0) this.respawn(e);
-          }
-          continue;
-        }
-        e.cd = Math.max(0, e.cd - dt);
+        if (!e.alive) continue;
         if (e.kind === 'npc') this.aiTick(e, dt);
-        else this.playerTick(e, (inputs && inputs.get(e.pid)) || NO_INPUT, dt);
-        if (hasStatues && e.alive) this.statueTick(e);
+        else this.playerMove(e, (inputs && inputs.get(e.pid)) || NO_INPUT, dt);
+        if (hasStatues) this.statueTick(e);
       }
       const res = this.checkWin();
       if (res) { this.over = res; this.events.push({ k: 'over' }); }
     }
 
-    /** Public state, identical for every viewer. e = [x*4, y*4, flags] per entity. */
+    /** Public state, identical for every viewer.
+     *  e = [x*4, y*4, flags] per entity; x = [cx, cy, flags] per roster slot (1 alive, 2 has bullet, 4 present). */
     snapshot() {
       const e = new Array(this.ents.length * 3);
       let i = 0;
@@ -427,7 +445,14 @@
         e[i++] = Math.round(n.x * 4); e[i++] = Math.round(n.y * 4);
         e[i++] = n.dir | (n.alive ? 8 : 0) | (n.moving ? 16 : 0) | (n.running ? 32 : 0);
       }
-      return { ph: this.phase, pt: Math.max(0, this.phaseT), tl: Math.max(0, this.timeLeft), e, c: this.corpses.slice() };
+      const x = [];
+      for (const pid of this.roster) {
+        const c = this.cursor.get(pid) || [0, 0], id = this.playerEnt.get(pid);
+        const alive = id != null && this.ents[id].alive;
+        x.push(Math.round(c[0]), Math.round(c[1]),
+          (alive ? 1 : 0) | ((this.bullets.get(pid) || 0) > 0 ? 2 : 0) | (this.present.has(pid) ? 4 : 0));
+      }
+      return { ph: this.phase, pt: Math.max(0, this.phaseT), tl: Math.max(0, this.timeLeft), e, x, c: this.corpses.slice() };
     }
 
     /** Private state for one player only. */
@@ -435,16 +460,13 @@
       const id = this.playerEnt.get(pid);
       if (id == null) return null;
       const e = this.ents[id];
-      return {
-        eid: id, alive: e.alive, cd: e.cd, respawn: Math.max(0, e.respawnT),
-        strikes: this.mode.strikes === 'limited' ? e.strikes : -1, claimed: [...e.claimed],
-      };
+      return { eid: id, alive: e.alive, bullets: this.bullets.get(pid) || 0, claimed: [...e.claimed] };
     }
 
     reveal() { return [...this.playerEnt].map(([pid, id]) => [pid, id]); }
   }
 
-  const CC = { TUNABLES, TUNABLE_META, MODES, DIRS, dirIndex, mulberry32, Sim };
+  const CC = { TUNABLES, TUNABLE_META, MODES, DIRS, dirIndex, hitTest, mulberry32, Sim };
   if (typeof module !== 'undefined' && module.exports) module.exports = CC;
   else root.CC = CC;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -454,7 +476,7 @@
 /* Crowd Cover - app layer: transport, host/client sessions, rendering, HUD, sound, lobby UI. */
 (() => {
   'use strict';
-  const { TUNABLES, TUNABLE_META, MODES, DIRS, Sim } = window.CC;
+  const { TUNABLES, TUNABLE_META, MODES, DIRS, hitTest, Sim } = window.CC;
   const $ = (s) => document.querySelector(s);
 
   // ---- Presentation constants (not game feel; game feel lives in TUNABLES)
@@ -462,12 +484,12 @@
     ground: '#17201b', tile: '#1c2721', tileSize: 40,
     body: '#e8e4d8', notch: '#17201b', corpse: '#6b5148',
     accent: '#e0a526', danger: '#ff5a43', zone: 'rgba(224,165,38,0.07)', finishA: 'rgba(232,228,216,0.5)',
-    slashSec: 0.25, popSec: 0.45, pulseSec: 0.9, killSec: 0.4,
+    shotSec: 0.35, pulseSec: 0.9, killSec: 0.4, crossR: 11, crossDimAlpha: 0.4,
     bobAmp: 1.2, bobHz: 7, runBobHz: 12, notchOffset: 0.55, notchSize: 0.32, statueDraw: 0.75,
     revealColors: ['#e0a526', '#4fc3f7', '#ff5a43', '#9ccc65', '#ce93d8', '#ffb74d', '#4db6ac', '#f06292'],
     attractNpcs: 42, attractDim: 'rgba(10,14,12,0.35)',
     hostInterpMult: 1.5, snapKeepMs: 1500, hudTop: 64, hudBottom: 30,
-    inputKeepaliveMs: 200, lobbyPingMs: 1000, peerTimeoutMs: 6000, joinTimeoutMs: 12000, escConfirmMs: 1500, maxPlayers: 8,
+    inputKeepaliveMs: 200, cursorSendMs: 33, lobbyPingMs: 1000, peerTimeoutMs: 6000, joinTimeoutMs: 12000, escConfirmMs: 1500, maxPlayers: 8,
   };
   const ROOM_PREFIX = 'crowdcover-v1-';
   const HOST_ID = 'host';
@@ -502,10 +524,9 @@
     play(name) {
       if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
       switch (name) {
-        case 'slash': this.noise(0.12, 0.5, 2400); break;
+        case 'shot': this.noise(0.22, 1.2, 900); this.tone(110, 0.18, 'square', 0.12, 40); break;
         case 'kill': this.tone(160, 0.25, 'sawtooth', 0.12, 50); break;
         case 'pulse': this.tone(880, 0.25, 'sine', 0.08); this.tone(1320, 0.35, 'sine', 0.06, null, 0.08); break;
-        case 'pop': this.tone(500, 0.08, 'triangle', 0.05, 900); break;
         case 'tick': this.tone(440, 0.08, 'square', 0.05); break;
         case 'go': this.tone(880, 0.18, 'square', 0.06); break;
         case 'win': [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.08, null, i * 0.11)); break;
@@ -516,13 +537,14 @@
 
   // ---------------------------------------------------------------- Input
   const Input = {
-    keys: new Set(), strike: 0,
+    keys: new Set(), cx: null, cy: null, shot: 0, sx: 0, sy: 0, st: -1,
     state() {
       const k = this.keys;
       return {
         u: k.has('KeyW') || k.has('ArrowUp') ? 1 : 0, d: k.has('KeyS') || k.has('ArrowDown') ? 1 : 0,
         l: k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0, r: k.has('KeyD') || k.has('ArrowRight') ? 1 : 0,
-        run: k.has('ShiftLeft') || k.has('ShiftRight') ? 1 : 0, strike: this.strike,
+        run: k.has('ShiftLeft') || k.has('ShiftRight') ? 1 : 0,
+        cx: this.cx, cy: this.cy, shot: this.shot, sx: this.sx, sy: this.sy, st: this.st,
       };
     },
   };
@@ -541,12 +563,26 @@
       if (now - escAt < FX.escConfirmMs) App.leave(); else { escAt = now; View.toast('Press Esc again to leave the room'); }
       return;
     }
-    if ((c === 'Space' || c === 'KeyJ') && !ev.repeat) Input.strike++;
     Input.keys.add(c);
     App.onLocalInput();
   });
   addEventListener('keyup', (ev) => { Input.keys.delete(ev.code); App.onLocalInput(); });
   addEventListener('blur', () => { Input.keys.clear(); App.onLocalInput(); });
+  // Mouse = crosshair, independent of the keyboard-driven character.
+  const cvEl = document.getElementById('cv');
+  const toArena = (ev) => { const r = cvEl.getBoundingClientRect(); return [(ev.clientX - r.left) / View.scale, (ev.clientY - r.top) / View.scale]; };
+  cvEl.addEventListener('mousemove', (ev) => {
+    if (!View.game) return;
+    const [x, y] = toArena(ev); View.mouse = [x, y]; Input.cx = Math.round(x); Input.cy = Math.round(y);
+    App.onLocalInput();
+  });
+  cvEl.addEventListener('mouseleave', () => { View.mouse = null; });
+  cvEl.addEventListener('mousedown', (ev) => {
+    if (!View.game || ev.button !== 0) return;
+    Sfx.unlock(); ev.preventDefault();
+    const [x, y] = toArena(ev); View.fire(x, y);
+  });
+  cvEl.addEventListener('contextmenu', (ev) => { if (View.game) ev.preventDefault(); });
 
   // ---------------------------------------------------------------- Transport
   // Interface: host -> { send(pid,msg), broadcast(msg), peers(), close() }; client -> { send(msg), close() }.
@@ -638,11 +674,13 @@
         if (this.players.size >= FX.maxPlayers && !this.players.has(pid)) { this.tr.send(pid, { t: 'full' }); return; }
         this.players.set(pid, { name: cleanName(m.name), score: 0 });
         this.broadcastLobby();
-        if (this.sim) this.tr.send(pid, Object.assign({ t: 'start', you: -1 }, this.startInfo()));
+        if (this.sim) this.tr.send(pid, Object.assign({ t: 'start', you: -1, pid }, this.startInfo()));
       } else if (m.t === 'in' && this.players.has(pid)) {
+        const num = (v) => (Number.isFinite(v) ? v : null);
         this.inputs.set(pid, {
           u: m.u ? 1 : 0, d: m.d ? 1 : 0, l: m.l ? 1 : 0, r: m.r ? 1 : 0, run: m.run ? 1 : 0,
-          strike: Number.isFinite(m.strike) ? m.strike | 0 : 0,
+          cx: num(m.cx), cy: num(m.cy), shot: Number.isFinite(m.shot) ? m.shot | 0 : 0,
+          sx: num(m.sx), sy: num(m.sy), st: Number.isInteger(m.st) ? m.st : -1,
         });
       }
     }
@@ -673,7 +711,10 @@
     resetTun() { this.tun = Object.assign({}, TUNABLES); saveTun(this.tun); this.broadcastLobby(); }
     startMatch() { for (const p of this.players.values()) p.score = 0; this.startRound(); }
     startInfo() {
-      return { mode: this.modeId, tun: this.sim.T, statues: this.sim.statues, startX: this.sim.startX, finishX: this.sim.finishX };
+      return {
+        mode: this.modeId, tun: this.sim.T, statues: this.sim.statues, startX: this.sim.startX, finishX: this.sim.finishX,
+        roster: this.sim.roster.map((pid) => [pid, (this.players.get(pid) || {}).name || '?']),
+      };
     }
     startRound() {
       this.ending = false;
@@ -682,10 +723,10 @@
       for (const pid of this.tr.peers()) {
         if (!this.players.has(pid)) continue;
         const you = this.sim.playerEnt.get(pid);
-        this.tr.send(pid, Object.assign({ t: 'start', you: you == null ? -1 : you }, info));
+        this.tr.send(pid, Object.assign({ t: 'start', you: you == null ? -1 : you, pid }, info));
       }
       this.broadcastLobby();
-      View.startGame(Object.assign({ you: this.sim.playerEnt.get(HOST_ID) }, info), 'host');
+      View.startGame(Object.assign({ you: this.sim.playerEnt.get(HOST_ID), pid: HOST_ID }, info), 'host');
       if (this.ticker) this.ticker.stop();
       this.last = performance.now(); this.snapAcc = 0;
       this.ticker = makeTicker(this.sim.T.tickRate, () => this.tick());
@@ -750,7 +791,7 @@
         onOpen: () => {
           clearTimeout(timeout);
           this.tr.send({ t: 'hello', name });
-          this.keep = setInterval(() => this.keepalive(), FX.inputKeepaliveMs);
+          this.keep = setInterval(() => this.keepalive(), FX.cursorSendMs);
         },
         onMessage: (m) => this.onMsg(m),
         onClose: () => fail('The host left the room.'),
@@ -764,10 +805,11 @@
     }
     sendInput() {
       if (!View.game) return;
-      const s = Input.state(), key = [s.u, s.d, s.l, s.r, s.run, s.strike].join();
-      const now = performance.now();
+      const s = Input.state(), key = [s.u, s.d, s.l, s.r, s.run, s.shot, s.cx, s.cy].join();
+      const now = performance.now(), urgent = s.shot !== this.lastShot;
       if (key === this.lastKey && now - this.lastAt < FX.inputKeepaliveMs) return;
-      this.lastKey = key; this.lastAt = now;
+      if (!urgent && key !== this.lastKey && now - this.lastAt < FX.cursorSendMs) return; // keepalive tick sends the rest
+      this.lastKey = key; this.lastAt = now; this.lastShot = s.shot;
       this.tr.send(Object.assign({ t: 'in' }, s));
     }
     onMsg(m) {
@@ -792,7 +834,7 @@
   // ---------------------------------------------------------------- View (canvas + HUD)
   const View = {
     cv: $('#cv'), ctx: $('#cv').getContext('2d'), scale: 1, dpr: 1, sizeKey: '',
-    game: null, attract: null, toastUntil: 0,
+    game: null, attract: null, toastUntil: 0, mouse: null, frame: null,
 
     resize() {
       const W = innerWidth, H = innerHeight, dpr = window.devicePixelRatio || 1;
@@ -819,10 +861,11 @@
       this.game = {
         role, T, mode: MODES[info.mode] || MODES.race, statues: Array.isArray(info.statues) ? info.statues : [],
         startX: +info.startX || 0, finishX: +info.finishX || 0, you: Number.isInteger(info.you) ? info.you : -1,
+        roster: Array.isArray(info.roster) ? info.roster : [], pid: info.pid,
         snaps: [], fx: [], end: null, lastCount: null,
         delay: role === 'host' ? (1000 / T.tickRate) * FX.hostInterpMult : T.interpDelayMs,
       };
-      this.attract = null;
+      this.attract = null; this.mouse = null; this.frame = null;
       UI.show('game'); UI.banner(null);
       this.resize();
     },
@@ -845,12 +888,19 @@
       const mine = m.winnerPid != null && m.winnerPid === myPid;
       let title;
       if (m.winner) title = mine ? 'You win the round' : m.winner + ' wins the round';
-      else title = m.reason === 'time' ? 'Time up. Nobody scores.' : 'Nobody survived.';
+      else title = { time: 'Time up. Nobody scores.', noBullets: 'Out of bullets. Nobody scores.', allDead: 'Everyone got shot. Nobody scores.' }[m.reason] || 'Nobody scores.';
       const lines = (m.scores || []).map(([, n, s]) => n + '  ' + s);
       if (m.champion) lines.push('', (m.champPid === myPid ? 'You win the match' : m.champion + ' wins the match') + '. Back to the lobby shortly.');
       else lines.push('', 'Rings show who was who. Next round starting soon.');
       UI.banner(title, lines);
       Sfx.play(mine ? 'win' : 'lose');
+    },
+    fire(x, y) {
+      const g = this.game, fr = this.frame;
+      if (!g || !fr || !fr.me || fr.me.bullets <= 0 || fr.ph !== 'play' || g.end) return;
+      Input.shot++; Input.sx = Math.round(x); Input.sy = Math.round(y);
+      Input.st = hitTest(fr.ents, x, y, g.T.charRadius + g.T.shotTolerance, g.you); // favour the shooter: send what you saw
+      App.onLocalInput();
     },
     toast(text) { UI.banner(text); this.toastUntil = performance.now() + FX.escConfirmMs; },
 
@@ -872,8 +922,15 @@
         const f = k < 0.5 && j + 2 < ea.length ? ea[j + 2] : fb;
         ents[i] = { x, y, dir: f & 7, alive: !!(f & 8), moving: !!(f & 16), running: !!(f & 32) };
       }
+      const xa = Array.isArray(a.s.x) ? a.s.x : [], xb = Array.isArray(b.s.x) ? b.s.x : [], cross = [];
+      for (let j = 0; j + 2 < xb.length; j += 3) {
+        let cx = xb[j], cy = xb[j + 1];
+        if (j + 2 < xa.length) { cx = xa[j] + (cx - xa[j]) * k; cy = xa[j + 1] + (cy - xa[j + 1]) * k; }
+        const f = xb[j + 2];
+        cross.push({ x: cx, y: cy, alive: !!(f & 1), bullet: !!(f & 2), present: !!(f & 4) });
+      }
       const last = S[S.length - 1];
-      return { ents, corpses: Array.isArray(b.s.c) ? b.s.c : [], ph: b.s.ph, pt: +b.s.pt || 0, tl: +b.s.tl || 0, me: last.me };
+      return { ents, cross, corpses: Array.isArray(b.s.c) ? b.s.c : [], ph: b.s.ph, pt: +b.s.pt || 0, tl: +b.s.tl || 0, me: last.me };
     },
 
     drawWorld(o) {
@@ -936,25 +993,43 @@
         });
       }
       if (o.fx) this.drawFx(o, now);
+      if (o.cross) this.drawCross(o);
+    },
+
+    drawCross(o) {
+      const ctx = this.ctx, g = this.game, R = FX.crossR;
+      ctx.font = '700 11px ui-monospace, Menlo, Consolas, monospace'; ctx.textAlign = 'left';
+      o.cross.forEach((c, i) => {
+        if (!c.present || !g.roster[i]) return;
+        const [pid, name] = g.roster[i], mine = pid === g.pid;
+        const [x, y] = mine && this.mouse ? this.mouse : [c.x, c.y];
+        const col = FX.revealColors[i % FX.revealColors.length];
+        ctx.globalAlpha = c.bullet ? 1 : FX.crossDimAlpha;
+        ctx.strokeStyle = col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, R * 0.6, 0, Math.PI * 2);
+        ctx.moveTo(x - R, y); ctx.lineTo(x - R * 0.35, y); ctx.moveTo(x + R * 0.35, y); ctx.lineTo(x + R, y);
+        ctx.moveTo(x, y - R); ctx.lineTo(x, y - R * 0.35); ctx.moveTo(x, y + R * 0.35); ctx.lineTo(x, y + R);
+        ctx.stroke();
+        ctx.fillStyle = col; ctx.fillText(String(name) + (c.alive ? '' : ' (shot)'), x + R + 3, y - R + 2);
+        ctx.globalAlpha = 1;
+      });
     },
 
     drawFx(o, now) {
       const ctx = this.ctx, T = o.T, g = this.game;
-      const dur = { slash: FX.slashSec, kill: FX.killSec, pop: FX.popSec, pulse: FX.pulseSec, go: 0, over: 0 };
+      const dur = { shot: FX.shotSec, kill: FX.killSec, pulse: FX.pulseSec, go: 0, over: 0 };
       g.fx = g.fx.filter((f) => now < f.t0 + (dur[f.k] || 0) * 1000 + 1);
       for (const f of g.fx) {
         if (now < f.t0) continue;
         if (!f.played) { f.played = true; if (f.k !== 'over') Sfx.play(f.k); }
         const p = (now - f.t0) / ((dur[f.k] || 1) * 1000);
         ctx.globalAlpha = Math.max(0, 1 - p);
-        if (f.k === 'slash') {
-          const [dx, dy] = DIRS[(f.d | 0) & 7], a = Math.atan2(dy, dx);
-          ctx.strokeStyle = FX.danger; ctx.lineWidth = 3; ctx.beginPath();
-          ctx.arc(f.x, f.y, T.strikeRange * (0.6 + 0.4 * p), a - 0.9, a + 0.9); ctx.stroke();
+        if (f.k === 'shot') {
+          const col = FX.revealColors[((f.c | 0) + FX.revealColors.length) % FX.revealColors.length];
+          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(f.x, f.y, T.charRadius * 0.8 * (1 - p), 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(f.x, f.y, T.charRadius * (1 + 2.5 * p), 0, Math.PI * 2); ctx.stroke();
         } else if (f.k === 'kill') {
           ctx.strokeStyle = FX.danger; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(f.x, f.y, T.charRadius * (1 + 2 * p), 0, Math.PI * 2); ctx.stroke();
-        } else if (f.k === 'pop') {
-          ctx.strokeStyle = FX.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(f.x, f.y, T.charRadius * (2.5 - 1.5 * p), 0, Math.PI * 2); ctx.stroke();
         } else if (f.k === 'pulse' && o.statues[f.i]) {
           const [sx, sy] = o.statues[f.i];
           ctx.strokeStyle = FX.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, T.statueRadius * (1 + 1.4 * p), 0, Math.PI * 2); ctx.stroke();
@@ -965,10 +1040,11 @@
 
     drawGame(now) {
       const g = this.game, fr = this.sample(now);
+      this.frame = fr;
       if (!fr) { this.ctx.setTransform(1, 0, 0, 1, 0, 0); this.ctx.fillStyle = FX.ground; this.ctx.fillRect(0, 0, this.cv.width, this.cv.height); return; }
       this.drawWorld({
         T: g.T, mode: g.mode, ents: fr.ents, corpses: fr.corpses, statues: g.statues, startX: g.startX, finishX: g.finishX,
-        me: fr.me, now, fx: true, reveal: g.end ? g.end.reveal : null,
+        me: fr.me, now, fx: true, cross: fr.cross, reveal: g.end ? g.end.reveal : null,
         self: g.T.selfMarker && g.you >= 0 && !g.end ? g.you : null,
       });
       if (fr.ph === 'countdown') {
@@ -1001,6 +1077,7 @@
       for (const id of ['menu', 'lobby']) $('#' + id).classList.toggle('hidden', id !== which);
       const game = which === 'game';
       $('#hud').classList.toggle('hidden', !game); $('#hudKeys').classList.toggle('hidden', !game);
+      document.body.classList.toggle('ingame', game);
       if (!game) { this.banner(null); View.game = null; }
       View.sizeKey = '';
     },
@@ -1069,14 +1146,25 @@
       set('#hudScores', ((this.lobby && this.lobby.players) || []).map(([, n, s]) => n + ' ' + s).join('  ·  '));
       const me = fr.me;
       let status = 'Spectating. You join next round.';
-      if (me) status = me.alive ? 'Alive' : (me.respawn > 0 ? 'Down. Back in ' + Math.ceil(me.respawn) + 's' : 'Out');
+      if (me) {
+        status = (me.alive ? 'You: alive' : 'You: shot') + ' · ' + (me.bullets > 0 ? me.bullets + ' bullet' + (me.bullets > 1 ? 's' : '') : 'no bullet');
+        if (g.statues.length) status += ' · statues ' + g.statues.map((_, i) => (me.claimed.includes(i) ? '◆' : '◇')).join('');
+      }
       set('#hudStatus', status);
-      let pips = '';
-      if (me && me.strikes >= 0) pips = 'Strikes ' + ('■'.repeat(me.strikes) + '□'.repeat(Math.max(0, g.T.raceStrikes - me.strikes))).split('').join(' ');
-      if (me && g.statues.length) pips = 'Statues ' + g.statues.map((_, i) => (me.claimed.includes(i) ? '◆' : '◇')).join(' ');
-      set('#hudPips', pips);
-      const pct = me ? Math.round((1 - Math.min(1, me.cd / g.T.strikeCooldown)) * 100) + '%' : '0%';
-      if (this.hudCache.cd !== pct) { this.hudCache.cd = pct; $('#hudCd').style.width = pct; }
+      const rows = fr.cross.map((c, i) => [i, c]).filter(([i, c]) => c.present && g.roster[i]);
+      const key = rows.map(([i, c]) => i + ':' + c.alive + c.bullet).join('|');
+      if (this.hudCache.roster !== key) {
+        this.hudCache.roster = key;
+        const ul = $('#hudRoster'); ul.replaceChildren();
+        for (const [i, c] of rows) {
+          const li = document.createElement('li');
+          const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = FX.revealColors[i % FX.revealColors.length];
+          const nm = document.createElement('span'); nm.textContent = g.roster[i][1] + (g.roster[i][0] === g.pid ? ' (you)' : '');
+          if (!c.alive) nm.className = 'dead';
+          const bl = document.createElement('span'); bl.className = 'bl'; bl.textContent = c.bullet ? '● loaded' : '○ spent';
+          li.append(sw, nm, bl); ul.appendChild(li);
+        }
+      }
     },
   };
 
