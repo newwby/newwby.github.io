@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crowd Cover</title>
+<title>Bullet In The Dark</title>
 <style>
   :root {
     --ground: #17201b; --surface: #0f1512; --line: #2c3a32;
@@ -77,7 +77,7 @@
 <canvas id="cv"></canvas>
 
 <main id="menu" class="panel">
-  <h1>Crowd Cover</h1>
+  <h1>Bullet In The Dark</h1>
   <p class="lede">Everyone on the plaza looks the same. Most are NPCs and a few are your friends. You get one bullet. Act like an NPC, make them waste theirs, and only shoot when you're sure.</p>
   <label>Your name <input id="name" maxlength="16" autocomplete="nickname"></label>
   <div class="split">
@@ -128,7 +128,7 @@
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-/* Crowd Cover - simulation core.
+/* Bullet In The Dark - simulation core.
  * Pure JS, no DOM. Runs on the host only; clients just render snapshots.
  * Data lives in TUNABLES / MODES; logic lives in Sim. Add a mode = add a MODES entry
  * (and a rule hook below if it needs a new win/spawn rule).
@@ -156,7 +156,7 @@
     roundSeconds: 120, countdownSeconds: 3, roundEndSeconds: 6,
     pointsToWin: 5,
     raceStartFrac: 0.14, raceFinishFrac: 0.9, raceEastBias: 0.6,
-    statueRadius: 20, npcStatuePulseChance: 0.4,
+    statueRadius: 20,
     tickRate: 30, snapshotRate: 20, interpDelayMs: 100,
     selfMarker: 1,
   };
@@ -171,7 +171,6 @@
     ['shotTolerance', 'Hit leniency (px)', 0, 15, 1],
     ['roundSeconds', 'Round length (s)', 30, 300, 10],
     ['pointsToWin', 'Points to win match', 1, 15, 1],
-    ['npcStatuePulseChance', 'Statues: NPC fake-pulse chance', 0, 1, 0.05],
     ['selfMarker', 'Show own marker (1 on / 0 off)', 0, 1, 1],
   ];
 
@@ -189,7 +188,7 @@
     },
     statues: {
       id: 'statues', name: 'Statues',
-      blurb: 'Touch all five statues to win. Every touch makes a statue pulse, and NPCs sometimes make them pulse too.',
+      blurb: 'Touch all five statues to win. Statues you touch turn your colour on your screen only. Everyone, NPCs included, shows pips for statues touched.',
       spawn: 'anywhere', npcBias: null, win: 'allStatues',
       statues: [[0.18, 0.22], [0.82, 0.22], [0.5, 0.5], [0.18, 0.78], [0.82, 0.78]],
     },
@@ -372,12 +371,11 @@
         const [sx, sy] = this.statues[i];
         if (Math.hypot(sx - e.x, sy - e.y) < T.statueRadius) { inside = i; break; }
       }
+      // Players and NPCs follow the same rule: every touch pulses and counts toward their pips,
+      // so neither the pulse nor the pip count separates a human from the crowd.
       if (inside !== -1 && inside !== e.inStatue) {
-        if (e.kind === 'player') {
-          if (!e.claimed.has(inside)) { e.claimed.add(inside); this.events.push({ k: 'pulse', i: inside }); }
-        } else if (this.rand() < T.npcStatuePulseChance) {
-          this.events.push({ k: 'pulse', i: inside });
-        }
+        e.claimed.add(inside);
+        this.events.push({ k: 'pulse', i: inside });
       }
       e.inStatue = inside;
     }
@@ -437,13 +435,13 @@
     }
 
     /** Public state, identical for every viewer.
-     *  e = [x*4, y*4, flags] per entity; x = [cx, cy, flags] per roster slot (1 alive, 2 has bullet, 4 present). */
+     *  e = [x*4, y*4, flags] per entity (flags: dir 0-2, alive 3, moving 4, running 5, statues touched 6-8); x = [cx, cy, flags] per roster slot (1 alive, 2 has bullet, 4 present). */
     snapshot() {
       const e = new Array(this.ents.length * 3);
       let i = 0;
       for (const n of this.ents) {
         e[i++] = Math.round(n.x * 4); e[i++] = Math.round(n.y * 4);
-        e[i++] = n.dir | (n.alive ? 8 : 0) | (n.moving ? 16 : 0) | (n.running ? 32 : 0);
+        e[i++] = n.dir | (n.alive ? 8 : 0) | (n.moving ? 16 : 0) | (n.running ? 32 : 0) | (Math.min(7, n.claimed.size) << 6);
       }
       const x = [];
       for (const pid of this.roster) {
@@ -473,7 +471,7 @@
 
 </script>
 <script>
-/* Crowd Cover - app layer: transport, host/client sessions, rendering, HUD, sound, lobby UI. */
+/* Bullet In The Dark - app layer: transport, host/client sessions, rendering, HUD, sound, lobby UI. */
 (() => {
   'use strict';
   const { TUNABLES, TUNABLE_META, MODES, DIRS, hitTest, Sim } = window.CC;
@@ -484,14 +482,14 @@
     ground: '#17201b', tile: '#1c2721', tileSize: 40,
     body: '#e8e4d8', notch: '#17201b', corpse: '#6b5148',
     accent: '#e0a526', danger: '#ff5a43', zone: 'rgba(224,165,38,0.07)', finishA: 'rgba(232,228,216,0.5)',
-    shotSec: 0.35, pulseSec: 0.9, killSec: 0.4, crossR: 11, crossDimAlpha: 0.4,
+    shotSec: 0.35, pulseSec: 0.7, pulseAlpha: 0.45, pipR: 1.6, pipGap: 4.5, pipLift: 6, killSec: 0.4, crossR: 11, crossDimAlpha: 0.4,
     bobAmp: 1.2, bobHz: 7, runBobHz: 12, notchOffset: 0.55, notchSize: 0.32, statueDraw: 0.75,
     revealColors: ['#e0a526', '#4fc3f7', '#ff5a43', '#9ccc65', '#ce93d8', '#ffb74d', '#4db6ac', '#f06292'],
     attractNpcs: 42, attractDim: 'rgba(10,14,12,0.35)',
     hostInterpMult: 1.5, snapKeepMs: 1500, hudTop: 64, hudBottom: 30,
     inputKeepaliveMs: 200, cursorSendMs: 33, lobbyPingMs: 1000, peerTimeoutMs: 6000, joinTimeoutMs: 12000, escConfirmMs: 1500, maxPlayers: 8,
   };
-  const ROOM_PREFIX = 'crowdcover-v1-';
+  const ROOM_PREFIX = 'bulletinthedark-v1-';
   const HOST_ID = 'host';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } },
@@ -501,7 +499,7 @@
 
   // ---------------------------------------------------------------- Sound
   const Sfx = {
-    ctx: null, muted: store.get('cc.muted', '0') === '1',
+    ctx: null, muted: store.get('bitd.muted', '0') === '1',
     unlock() {
       if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } }
       if (this.ctx.state === 'suspended') this.ctx.resume();
@@ -526,7 +524,7 @@
       switch (name) {
         case 'shot': this.noise(0.22, 1.2, 900); this.tone(110, 0.18, 'square', 0.12, 40); break;
         case 'kill': this.tone(160, 0.25, 'sawtooth', 0.12, 50); break;
-        case 'pulse': this.tone(880, 0.25, 'sine', 0.08); this.tone(1320, 0.35, 'sine', 0.06, null, 0.08); break;
+        case 'pulse': this.tone(880, 0.2, 'sine', 0.025); this.tone(1320, 0.25, 'sine', 0.018, null, 0.06); break;
         case 'tick': this.tone(440, 0.08, 'square', 0.05); break;
         case 'go': this.tone(880, 0.18, 'square', 0.06); break;
         case 'win': [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.08, null, i * 0.11)); break;
@@ -557,7 +555,7 @@
     if (!View.game) return;
     const c = ev.code;
     if (GAME_KEYS.includes(c)) ev.preventDefault();
-    if (c === 'KeyM' && !ev.repeat) { Sfx.muted = !Sfx.muted; store.set('cc.muted', Sfx.muted ? '1' : '0'); View.toast(Sfx.muted ? 'Sound off' : 'Sound on'); return; }
+    if (c === 'KeyM' && !ev.repeat) { Sfx.muted = !Sfx.muted; store.set('bitd.muted', Sfx.muted ? '1' : '0'); View.toast(Sfx.muted ? 'Sound off' : 'Sound on'); return; }
     if (c === 'Escape') {
       const now = performance.now();
       if (now - escAt < FX.escConfirmMs) App.leave(); else { escAt = now; View.toast('Press Esc again to leave the room'); }
@@ -651,7 +649,7 @@
     constructor(name, solo, onReady, onFail) {
       this.solo = solo; this.code = solo ? null : makeCode(); this.opened = false;
       this.players = new Map([[HOST_ID, { name, score: 0 }]]);
-      const m = store.get('cc.mode', 'race'); this.modeId = MODES[m] ? m : 'race';
+      const m = store.get('bitd.mode', 'race'); this.modeId = MODES[m] ? m : 'race';
       this.tun = loadTun();
       this.inputs = new Map(); this.sim = null; this.ticker = null; this.endTimer = null; this.ending = false;
       this.last = 0; this.snapAcc = 0; this.seen = new Map();
@@ -706,7 +704,7 @@
       for (const pid of this.tr.peers()) if (this.players.has(pid)) this.tr.send(pid, Object.assign({ you: pid }, s));
       UI.lobbyState(Object.assign({ you: HOST_ID }, s), true);
     }
-    setMode(id) { if (MODES[id]) { this.modeId = id; store.set('cc.mode', id); this.broadcastLobby(); } }
+    setMode(id) { if (MODES[id]) { this.modeId = id; store.set('bitd.mode', id); this.broadcastLobby(); } }
     setTun(key, val) { this.tun[key] = val; saveTun(this.tun); this.broadcastLobby(); }
     resetTun() { this.tun = Object.assign({}, TUNABLES); saveTun(this.tun); this.broadcastLobby(); }
     startMatch() { for (const p of this.players.values()) p.score = 0; this.startRound(); }
@@ -776,10 +774,10 @@
   }
   function loadTun() {
     const t = Object.assign({}, TUNABLES);
-    try { const saved = JSON.parse(store.get('cc.tun', '{}')); for (const [k] of TUNABLE_META) if (Number.isFinite(saved[k])) t[k] = saved[k]; } catch { /* ignore */ }
+    try { const saved = JSON.parse(store.get('bitd.tun', '{}')); for (const [k] of TUNABLE_META) if (Number.isFinite(saved[k])) t[k] = saved[k]; } catch { /* ignore */ }
     return t;
   }
-  function saveTun(t) { const o = {}; for (const [k] of TUNABLE_META) o[k] = t[k]; store.set('cc.tun', JSON.stringify(o)); }
+  function saveTun(t) { const o = {}; for (const [k] of TUNABLE_META) o[k] = t[k]; store.set('bitd.tun', JSON.stringify(o)); }
 
   // ---------------------------------------------------------------- Client session
   class ClientSession {
@@ -895,6 +893,10 @@
       UI.banner(title, lines);
       Sfx.play(mine ? 'win' : 'lose');
     },
+    colourOf(pid) {
+      const i = this.game ? this.game.roster.findIndex(([p]) => p === pid) : -1;
+      return i < 0 ? null : FX.revealColors[i % FX.revealColors.length];
+    },
     fire(x, y) {
       const g = this.game, fr = this.frame;
       if (!g || !fr || !fr.me || fr.me.bullets <= 0 || fr.ph !== 'play' || g.end) return;
@@ -920,7 +922,7 @@
           if (Math.abs(x - ax) < g.T.arenaW / 2) { x = ax + (x - ax) * k; y = ay + (y - ay) * k; } // skip lerp on wraps
         }
         const f = k < 0.5 && j + 2 < ea.length ? ea[j + 2] : fb;
-        ents[i] = { x, y, dir: f & 7, alive: !!(f & 8), moving: !!(f & 16), running: !!(f & 32) };
+        ents[i] = { x, y, dir: f & 7, alive: !!(f & 8), moving: !!(f & 16), running: !!(f & 32), pips: (fb >> 6) & 7 };
       }
       const xa = Array.isArray(a.s.x) ? a.s.x : [], xb = Array.isArray(b.s.x) ? b.s.x : [], cross = [];
       for (let j = 0; j + 2 < xb.length; j += 3) {
@@ -956,7 +958,7 @@
         ctx.beginPath();
         for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; ctx.lineTo(sx + Math.cos(a) * R, sy + Math.sin(a) * R); }
         ctx.closePath();
-        ctx.fillStyle = claimed.has(i) ? FX.accent : FX.ground; ctx.fill();
+        ctx.fillStyle = claimed.has(i) ? (o.myColour || FX.accent) : FX.ground; ctx.fill();
         ctx.strokeStyle = FX.accent; ctx.lineWidth = 2; ctx.stroke();
       });
 
@@ -976,6 +978,12 @@
         ctx.fillStyle = FX.body; ctx.beginPath(); ctx.arc(e.x, e.y + bob, r, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = FX.notch; ctx.beginPath();
         ctx.arc(e.x + dx * r * FX.notchOffset, e.y + bob + dy * r * FX.notchOffset, r * FX.notchSize, 0, Math.PI * 2); ctx.fill();
+        const n = e.pips || (e.claimed ? e.claimed.size : 0);
+        if (n > 0) {
+          ctx.fillStyle = FX.accent;
+          const x0 = e.x - ((n - 1) * FX.pipGap) / 2, py = e.y + bob - r - FX.pipLift;
+          for (let k = 0; k < n; k++) { ctx.beginPath(); ctx.arc(x0 + k * FX.pipGap, py, FX.pipR, 0, Math.PI * 2); ctx.fill(); }
+        }
       });
 
       if (o.self != null && ents[o.self] && ents[o.self].alive) {
@@ -1032,7 +1040,8 @@
           ctx.strokeStyle = FX.danger; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(f.x, f.y, T.charRadius * (1 + 2 * p), 0, Math.PI * 2); ctx.stroke();
         } else if (f.k === 'pulse' && o.statues[f.i]) {
           const [sx, sy] = o.statues[f.i];
-          ctx.strokeStyle = FX.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, T.statueRadius * (1 + 1.4 * p), 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha *= FX.pulseAlpha;
+          ctx.strokeStyle = FX.accent; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, T.statueRadius * (1 + 0.9 * p), 0, Math.PI * 2); ctx.stroke();
         }
         ctx.globalAlpha = 1;
       }
@@ -1044,7 +1053,7 @@
       if (!fr) { this.ctx.setTransform(1, 0, 0, 1, 0, 0); this.ctx.fillStyle = FX.ground; this.ctx.fillRect(0, 0, this.cv.width, this.cv.height); return; }
       this.drawWorld({
         T: g.T, mode: g.mode, ents: fr.ents, corpses: fr.corpses, statues: g.statues, startX: g.startX, finishX: g.finishX,
-        me: fr.me, now, fx: true, cross: fr.cross, reveal: g.end ? g.end.reveal : null,
+        me: fr.me, now, fx: true, cross: fr.cross, myColour: this.colourOf(g.pid), reveal: g.end ? g.end.reveal : null,
         self: g.T.selfMarker && g.you >= 0 && !g.end ? g.you : null,
       });
       if (fr.ph === 'countdown') {
@@ -1172,7 +1181,7 @@
   const App = {
     host: null, client: null,
     onLocalInput() { if (this.client) this.client.sendInput(); },
-    name() { const n = cleanName($('#name').value); store.set('cc.name', n); return n; },
+    name() { const n = cleanName($('#name').value); store.set('bitd.name', n); return n; },
     peerOk() {
       if (typeof window.Peer === 'function') return true;
       UI.status('#menuMsg', "The networking library didn't load (offline or blocked). Practice mode still works.", true);
@@ -1204,7 +1213,7 @@
   };
 
   // ---------------------------------------------------------------- Wire up
-  $('#name').value = store.get('cc.name', 'Player' + ((Math.random() * 90 + 10) | 0));
+  $('#name').value = store.get('bitd.name', 'Player' + ((Math.random() * 90 + 10) | 0));
   const roomParam = new URLSearchParams(location.search).get('room');
   if (roomParam) { $('#joinCode').value = roomParam.toUpperCase().slice(0, 5); $('#name').focus(); }
   $('#btnHost').addEventListener('click', () => App.hostRoom(false));
@@ -1228,7 +1237,7 @@
     if (View.game) View.drawGame(now); else View.drawAttract(now);
   }
   requestAnimationFrame(frame);
-  window.CrowdCover = { App, View, UI }; // handy for debugging in devtools
+  window.BITD = { App, View, UI }; // handy for debugging in devtools
 })();
 
 </script>
