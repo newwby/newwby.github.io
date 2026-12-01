@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Daniel Newby's software development portfolio.">
-    <meta name="theme-color" content="#12152A">
+    <meta name="theme-color" content="#070b18">
     <title>Daniel Newby's Portfolio</title>
   <!-- Open Graph: link previews (WhatsApp, Discord, LinkedIn) -->
   <meta property="og:type" content="website">
@@ -17,16 +17,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Daniel Newby's portfolio homepage">
   <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23232A49'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%23F2B544' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="index.css" type="text/css">
     <script src="index.js" defer></script>
 </head>
 
 <body>
-
-  <header>
-    <div id="navbar_container"></div>
-  </header>
 
   <div id="root">
 
@@ -43,7 +39,6 @@
 
   <footer class="site_footer">
     <div class="site_footer_inner">
-      <p class="site_footer_tagline">Thanks for stopping by &mdash; more of my work below.</p>
       <ul class="site_footer_links">
         <li><a href="https://github.com/newwby" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://dandoesathing.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
@@ -54,13 +49,8 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-        loadDiv('navbar_container', 'header.html');
-        initNavDropdowns();
-        addContentBlock('assets/block_background_1_coding.png', 'Software Developer', 'Experienced with multiple development languages');
-        addContentBlock('assets/block_background_2_data.png', 'Spreadsheet Specialist', 'Advanced spreadsheet systems for budgeting, tracking and automation');
-        addContentBlock('assets/block_background_3_gamedev.png', 'Game Developer', 'Solo-developed titles shipped on itch.io, built in Godot');
-        addContentBlock('assets/block_background_4_figma.png', 'Designer', 'Artistic and design skills');
-        addContentBlock('assets/block_background_5_writing.png', 'Writer', 'Published content writer');
+        addContentBlock('Software Developer', 'Experienced with multiple development languages');
+        addContentBlock('Game Developer', 'Solo-developed titles shipped on itch.io, built in Godot');
     });
   </script>
 </body>
