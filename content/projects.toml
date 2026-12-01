@@ -33,8 +33,7 @@ title = "Selected work"
     "Academic write-up and paper from the UROS placement",
     "[TBC: paper title, status]",
   ]
-  links = []
-  no_link = "[TBC: link]"
+  links = [ { label = "GitHub", href = "https://github.com/newwby/temporal-retrieval-strategies-for-rag" } ]
 
   [[groups.projects]]
   preview = "Dissertation"
@@ -62,9 +61,8 @@ title = "Software"
   preview = "Task Scheduler"
   meta = "Tool"
   title = "Task scheduler"
-  bullets = [ "Lives in its own repo" ]
-  links = []
-  no_link = "[TBC: repo link]"
+  bullets = [ "[TBC: one-line summary]" ]
+  links = [ { label = "Open tool", href = "https://newwby.github.io/team-scheduler/" } ]
 
   [[groups.projects]]
   preview = "NHS Lookup"
@@ -75,10 +73,7 @@ title = "Software"
     "Python scraper builds the CCG → ICB table from the NHS SBS list",
     "**PCC:** Prescribing Cost Centre lookup with a separate back end",
   ]
-  links = [
-    { label = "ICB lookup", href = "/tools/icb_lookup/" },
-    { label = "PCC lookup", href = "/tools/pcc_lookup/" },
-  ]
+  links = [ { label = "Open tool", href = "/tools/nhs-lookup/" } ]
 
   [[groups.projects]]
   image = "/assets/projects/event-sales-kit.jpg"
