@@ -151,11 +151,12 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 |---|---|
 | `Space` | Focus search if not focused; **don't type the space** unless search was already focused; ignore leading spaces |
 | `Esc` (tap) | Toggle navbar dropdown |
-| `Esc` (hold 1s) | Clear search; show a small **radial progress ring above the search bar** while held |
+| `Esc` (hold 0.5s) | Clear search; show a small **radial progress ring above the search bar** while held (hidden for the first 0.1s, then fades in over 0.1s) |
+| `H` `A` `P` `G` `B` `C` | **Menu open only**: jump to that page (first letter **underlined** in the menu). While the menu is open, typing never goes to search |
 | `←` / `→` | Home: switch focused card instantly |
 | `Enter` | Home: open focused card's page |
 
-- Tap vs hold: start timer on `keydown`; release < 1s = tap, ≥ 1s = clear (no nav toggle)
+- Tap vs hold: start timer on `keydown`; release < 0.5s = tap, ≥ 0.5s = clear (no nav toggle)
 
 ### 8.3 Footer (every page)
 - Mostly empty
@@ -163,6 +164,15 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 - **Bottom-right**: card-page **QR, small** (it's bright)
 - **Mobile**: QR bottom-centre, **even smaller**, name above
 - QR: tone down brightness (smaller size, dark padding ring; never full-white block at large size)
+
+### 8.4 Single-page navigation (JS only)
+- **Pages stay separate files**: no-JS visitors and direct links load each page normally
+- **With JS**: links between **Home, About, Projects, Blog** fetch the target page and swap in its `<main>`, title, stylesheets and page scripts; shell stays put
+  - Quick fade: ~50ms out, ~50ms in (none with reduced motion)
+  - Back/forward work; scroll position is restored
+  - Tools (NHS lookup, Event Sales Kit) and external links load normally
+- **Page scripts must be re-runnable**: pass `window.shellPage.signal` to any `window`/`document` listener so it is removed on swap
+- **Connect** opens as a modal over the current page (see §9.6)
 
 ---
 
@@ -208,6 +218,11 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 - Renamed 'Connect': lives at `connect/`; old `/card/` redirects there
 - Source of the palette; may adopt shared fonts/tokens
 - **Don't stray far** from its current look
+- **Full-height vertical modal**: card column over a dim backdrop, fades in
+  - **Home** button on the card; clicking the backdrop or `Esc` goes **Home**. Never a dead end
+  - Direct visit (QR, link): the page itself is the modal; backdrop/Home link to `/` (works without JS)
+  - From another page (JS): opens in an overlay `<iframe>` over that page and the URL becomes `/connect/`; backdrop/`Esc`/Back close it, **Home** goes Home
+  - Iframe keeps Connect's own CSS isolated from the host page
 
 ---
 
