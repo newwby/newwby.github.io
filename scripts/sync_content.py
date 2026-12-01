@@ -39,6 +39,17 @@ def esc(text):
     return "".join(out)
 
 
+BOLD = re.compile(r"\*\*(.+?)\*\*")
+LINK = re.compile(r"\[([^\]]+)\]\(([^)\s\"'<>]+)\)")
+
+
+def rich(text):
+    """esc() plus **bold** and [label](url) links."""
+    out = esc(text)
+    out = BOLD.sub(r"<strong>\1</strong>", out)
+    return LINK.sub(r'<a href="\2">\1</a>', out)
+
+
 def attr(text):
     """Escape for an HTML attribute value."""
     return html.escape(str(text), quote=True)

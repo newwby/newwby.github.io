@@ -12,6 +12,7 @@ Edit the text of the site here. No HTML needed.
 - Change the text inside the quotes, then commit (GitHub's web editor is fine)
 - On push, CI writes the text into the pages automatically
 - Write `[TBC: what's missing]` anywhere to show a visible placeholder
+- `**bold**` for bold; `[label](/path/)` for a link (only in fields that say so)
 - Order of entries in the file = order on the page
 - Use `"""triple quotes"""` for text that contains `"`
 
