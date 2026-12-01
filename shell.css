@@ -1,0 +1,361 @@
+/* Unified shell: top line (nav + search) + footer. DESIGN.md §8.
+   Markup is static in every page between <!-- shell:top --> / <!-- shell:footer --> markers.
+   Selectors are class-scoped so page element rules (input, ul, a…) don't leak in. */
+@import url("tokens.css");
+
+/* ---------- ?main=true (or <html data-main="true">): hide shell, layout as if absent ---------- */
+html[data-main="true"] .shell-top,
+html[data-main="true"] .shell-footer {
+  display: none !important;
+}
+
+/* Footer sits at the bottom of short pages */
+html:not([data-main="true"]) body:has(> .shell-footer) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+html:not([data-main="true"]) body:has(> .shell-footer) > * {
+  flex-shrink: 0;
+}
+
+/* ---------- Top line ---------- */
+.shell-top {
+  position: relative;
+  z-index: 60;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(1120px + 32px);
+  margin: 0 auto;
+  padding: 20px 16px 0; /* top gap holds the Esc-hold ring */
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.shell-bar {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: rgba(12, 19, 48, 0.85);
+  transition: border-color 120ms ease-out;
+}
+.shell-bar:focus-within {
+  border-color: #2a3f7f;
+}
+
+/* Nav button: details/summary works as plain links without JS */
+.shell-nav {
+  position: relative;
+  flex: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.shell-nav > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 36px 0 16px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-text);
+  border-radius: 3px 0 0 3px;
+  /* faded boundary into the search field: no hard divider */
+  background: linear-gradient(90deg, #1b2a5c 0%, rgba(27, 42, 92, 0.6) 55%, rgba(27, 42, 92, 0) 100%);
+  transition: color 120ms ease-out;
+}
+.shell-nav > summary::-webkit-details-marker { display: none; }
+.shell-nav > summary:hover,
+.shell-nav[open] > summary { color: var(--color-accent); }
+.shell-nav > summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+.shell-chev {
+  width: 10px;
+  height: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 120ms ease-out;
+}
+.shell-nav[open] .shell-chev { transform: rotate(180deg); }
+
+.shell-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 2;
+  min-width: 240px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  animation: shell-fade 120ms ease-out;
+}
+.shell-menu li { margin: 0; padding: 0; }
+.shell-menu a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.shell-menu a::after {
+  content: attr(href);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-faint);
+}
+.shell-menu a:hover,
+.shell-menu a:focus-visible {
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+  outline: none;
+}
+.shell-menu a[aria-current="page"] { color: var(--color-accent); }
+.shell-menu a[aria-current="page"]::after { color: var(--color-accent); }
+/* Sub-pages are search-only; the dropdown lists top-level pages */
+.shell-sub { display: none; }
+
+/* While menu open (JS only): dim background + lock page */
+html.js:has(.shell-nav[open]) { overflow: hidden; }
+.js .shell-top:has(.shell-nav[open])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(7, 11, 24, 0.6);
+  animation: shell-fade 120ms ease-out;
+}
+
+/* Search */
+.shell-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 6px;
+}
+.shell-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 120ms ease-out;
+}
+.shell-search:focus-within .shell-icon { stroke: var(--color-accent); }
+.shell-search input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-text);
+  caret-color: var(--color-accent); /* native caret blinks */
+}
+.shell-search input::placeholder { color: var(--color-text-faint); opacity: 1; }
+.shell-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+/* Hold-Esc ring: sits just above the search bar */
+.shell-ring {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 7px;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  fill: none;
+  stroke-width: 2;
+  transform: rotate(-90deg);
+  transition: opacity 120ms ease-out;
+}
+.shell-ring-track { stroke: var(--color-border); }
+.shell-ring-fill {
+  stroke: var(--color-accent);
+  stroke-dasharray: 37.7;
+  stroke-dashoffset: 37.7;
+}
+html.shell-holding .shell-ring { opacity: 1; }
+html.shell-holding .shell-ring-fill { animation: shell-ring 1s linear forwards; }
+
+/* Hotkey hints */
+.shell-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 8px 0 0;
+  padding: 0 0 0 2px;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-faint);
+}
+.shell-hints li { margin: 0; padding: 0; }
+.shell-hints li::before { content: "•"; margin-right: 6px; }
+.shell-hints kbd {
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  color: var(--color-text-muted);
+}
+
+/* Results: endless list of page links */
+.shell-results { margin-top: 20px; }
+.shell-results[hidden] { display: none; }
+.shell-count {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.shell-results ul { margin: 0; padding: 0; list-style: none; }
+.shell-results li { margin: 0; padding: 0; border-bottom: 1px solid var(--color-border); }
+.shell-results a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 12px;
+  border-radius: 4px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.shell-results a:hover,
+.shell-results a:focus-visible {
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+  outline: none;
+}
+.shell-crumb {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+/* While searching: hide current page, dim the rest */
+html.shell-searching body > :not(.shell-top):not(.shell-footer) { display: none !important; }
+html.shell-searching .shell-footer { opacity: 0.3; }
+
+/* No JS: nav links only */
+html:not(.js) .shell-search,
+html:not(.js) .shell-hints,
+html:not(.js) .shell-results { display: none; }
+html:not(.js) .shell-bar { width: max-content; }
+
+/* Touch: no keyboard, no hints */
+@media (hover: none) {
+  .shell-hints { display: none; }
+}
+
+/* ---------- Footer ---------- */
+.shell-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(1120px + 32px);
+  margin: auto auto 0;
+  padding: 64px 16px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  text-align: left;
+  transition: opacity 120ms ease-out;
+}
+.shell-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.shell-name { color: var(--color-text); font-weight: 600; }
+.shell-email {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 120ms ease-out;
+}
+.shell-email:hover { color: var(--color-accent); text-decoration: underline; }
+/* QR is bright: keep small, dark padding ring, toned down */
+.shell-qr {
+  flex: none;
+  display: block;
+  padding: 4px;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  line-height: 0;
+  transition: border-color 120ms ease-out;
+}
+.shell-qr:hover { border-color: #2a3f7f; }
+.shell-qr img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 2px;
+  filter: brightness(0.78);
+}
+
+@media (max-width: 600px) {
+  .shell-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .shell-id { align-items: center; }
+  .shell-qr img { width: 56px; height: 56px; }
+}
+
+@keyframes shell-fade { from { opacity: 0; } }
+@keyframes shell-ring { to { stroke-dashoffset: 0; } }
