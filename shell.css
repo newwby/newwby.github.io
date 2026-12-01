@@ -291,6 +291,13 @@ html.shell-holding .shell-ring-fill { animation: shell-ring 0.5s linear forwards
 html.shell-searching body > :not(.shell-top):not(.shell-footer) { display: none !important; }
 html.shell-searching .shell-footer { opacity: 0.3; }
 
+/* SPA page swap (shell.js): quick fade out, swap <main>, fade in (sub-100ms total) */
+.js main { transition: opacity 50ms ease-out; }
+html.shell-leaving main { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js main { transition: none; }
+}
+
 /* No JS: nav links only */
 html:not(.js) .shell-search,
 html:not(.js) .shell-hints,
