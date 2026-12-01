@@ -1,0 +1,150 @@
+# About page text. See content/README.md for how to edit.
+# Write [TBC: ...] anywhere to show a visible placeholder.
+
+role = "Automation & AI Integration Solutions"
+role_org = ""   # optional second line under the role; leave "" to hide
+
+# Full CV: set to a file path (e.g. "/assets/daniel-newby-cv.pdf") to turn on the link.
+cv_url = ""
+
+# ---------- 02 Skills: other skills (plain list, no evidence; e.g. coursework-level) ----------
+other_skills = ["SQL", "NumPy", "Matplotlib", "MATLAB", "Image processing"]
+
+# ---------- 02 Skills: writing (minor mention, one line) ----------
+writing = "Technical (Godoct) · report (Employer Award) · process guides (ADHD 360) · academic (UROS, dissertation) · marketing and product (content writing)"
+
+# ---------- 03 Traits (soft skills from the PhD presentation script) ----------
+traits = [
+  "[TBC: trait from PhD presentation script]",
+  "[TBC: trait]",
+  "[TBC: trait]",
+  "[TBC: trait]",
+]
+
+# ---------- Lists below: each [[name]] starts a new entry ----------
+
+# ---------- 01 Experience (employment only; no side projects, no LCASTOR) ----------
+# Order here = order on page. when = data-like dates, e.g. "2024-06 → 2024-09".
+# Wording from CV rev 08-11.
+
+[[experience]]
+when = "2026-07 → 2026-09"
+title = "Motion Capture Intern"
+org = "University of Lincoln · EPSURIS & L-CAS"
+bullets = [
+  "Designed and ran self-directed experiments on factors affecting Vicon capture performance (camera start-up temperature, physical disturbance, wand technique, marker set design, reflections), each with a written, repeatable methodology",
+  "Developed reliable calibration procedures and wrote public technical documentation (published on GitHub)",
+  "Built Python scripts for camera-temperature logging, calibration CSV parsing and screenshot cropping, plus LLM (Claude) skills that format daily calibration and temperature data and analyse camera images for reflections",
+  "Captured a demonstration dataset and supported PhD research through system training and user testing",
+]
+
+[[experience]]
+when = "2026 · Summer"
+title = "Undergraduate Researcher"
+org = "University of Lincoln · Undergraduate Research Opportunities Scheme (UROS)"
+bullets = [
+  "Evaluated retrieval strategies for fuzzy temporal queries in a dense retrieval-augmented generation (RAG) pipeline, mutating TimeQA queries into numeric, fuzzy, natural-language and deleted forms",
+  "Compared FAISS dense retrieval, BM25 and temporal metadata (re-ranking vs. filtering) using Hit@K and Mean Reciprocal Rank; showed re-ranking improves MRR while hard filtering can exclude correct answers",
+  "Built a reproducible, Dockerised Python experiment pipeline using sentence-transformers, FAISS, scikit-learn and pandas",
+  "Paper: Bridging Human and Machine Time: Temporal Strategies for Natural Language Retrieval (UROS Journal, forthcoming Jan 2027)",
+]
+
+[[experience]]
+when = "2024-08 → present"
+title = "Administrator"
+org = "ADHD 360 Ltd"
+bullets = [
+  "Administer an NHS paediatric contract and a local-authority ex-offender contract for a private ADHD clinic, including weekly NHS and ex-offender accommodation patient update meetings",
+  "Structured the NHS patient tracker; manage patient data under GDPR, including secure validation of Summary Care Records",
+  "Built a multi-tab spreadsheet tool comparing team timetables against weekly KPI data, showing task-hour allocation per staff member and weekday, and the changes between two schedules",
+  "Developed web tools integrating NHS APIs to support company processes",
+  "Identified process and data-security issues; proposed automation and digital improvements and reported on implementation",
+  "Authored process documentation for team-wide adoption; liaised with technical teams, non-technical staff, patients, advocates and partner practices",
+  "Supported patient safety and safeguarding teams with case administration, reporting and scheduling",
+]
+
+[[experience]]
+when = "[TBC: dates]"
+title = "Automation & AI Integration Solutions"
+org = "A&I Solutions · self-employed [TBC]"
+bullets = [
+  "[TBC: what you deliver]",
+]
+
+[[experience]]
+when = "2017-03 → 2024-01"
+title = "Content Writer"
+org = "Self-employed"
+bullets = [
+  "Self-managed research and web copy, written to spec",
+  "Ran A/B content tests; recommended what to deploy",
+  "Technical, product and entertainment writing",
+]
+
+# ---------- 02 Skills: team & working (shown first) ----------
+# evidence = one terse line on HOW it is evidenced.
+
+[[team_skills]]
+name = "Team lead, Lincoln Award Employer Project"
+evidence = "2025-10 → 2026-01: led a six-student multidisciplinary team delivering market development recommendations to a Lincoln-based training company; coordinated with a parallel team; presented findings to the client"
+
+[[team_skills]]
+name = "Team Software Engineering (TSE)"
+evidence = "Educational coding game (module 77%): allocated level-development tasks, ran meetings, managed submission documentation; Agile sprints, Git and GitHub issues"
+
+[[team_skills]]
+name = "Project management"
+evidence = "[TBC: evidence]"
+
+[[team_skills]]
+name = "Scheduling"
+evidence = "ADHD 360: spreadsheet tool comparing team timetables against weekly KPI data (task-hour allocation per staff member and weekday)"
+
+[[team_skills]]
+name = "Industry secretary, CSS"
+evidence = "[TBC: dates, what you ran]"
+
+# ---------- 02 Skills: technical ----------
+# Order top → bottom by evidence. tier = "Published", "Coursework" or "Learning".
+# Skills you don't want to evidence go in other_skills (top of file) instead.
+# No C#, Java, C++.
+
+[[tech_skills]]
+name = "Python, pandas, scikit-learn"
+tier = "Published"
+evidence = "UROS RAG experiment pipeline (paper forthcoming); NHS lookup data scraper; Vicon logging and parsing scripts"
+
+[[tech_skills]]
+name = "RAG: FAISS, BM25, sentence-transformers"
+tier = "Published"
+evidence = "UROS: temporal retrieval strategies, evaluated with Hit@K and MRR"
+
+[[tech_skills]]
+name = "Docker"
+tier = "Published"
+evidence = "Reproducible, Dockerised UROS experiment pipeline"
+
+[[tech_skills]]
+name = "HTML, CSS, JavaScript"
+tier = "Published"
+evidence = "This site; NHS lookup tools; Event Sales Kit"
+
+[[tech_skills]]
+name = "Godot, GDScript"
+tier = "Published"
+evidence = "Games on itch.io; Godot Prototyping Framework"
+
+[[tech_skills]]
+name = "Git, GitHub"
+tier = "Published"
+evidence = "Public repos; GitHub Foundations"
+
+[[tech_skills]]
+name = "Data reporting"
+tier = "[TBC: tier]"
+evidence = "Spreadsheet systems for budgeting, tracking and automation; ADHD 360 timetable vs KPI tool"
+
+[[tech_skills]]
+name = "Interpretable text analysis"
+tier = "Learning"
+evidence = "Dissertation, in progress [TBC: methods/tools]"

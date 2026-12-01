@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#070b18">
+    <meta name="description" content="Daniel Newby: technical writing, research, tools and frameworks.">
     <title>Projects · Daniel Newby</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="/base.css">
+    <link rel="stylesheet" href="/page.css">
+    <link rel="stylesheet" href="/projects/projects.css">
 <link rel="stylesheet" href="/shell.css">
 <script src="/shell.js"></script>
+    <script src="/projects/projects.js" defer></script>
 </head>
 
-<body>
+<body class="circuit-bg">
 <!-- shell:top (DESIGN.md §8.1; source: shell/top.html, synced by scripts/sync_shell.py) -->
 <header class="shell-top">
   <div class="shell-bar">
@@ -49,10 +53,194 @@
 </header>
 <!-- /shell:top -->
 
-  <main id="body_header_block">
-    <h1>Projects</h1>
-    <span class="hero_accent_rule" aria-hidden="true"></span>
-    <p class="placeholder_note">Coming soon</p>
+  <main class="page projects">
+    <header class="page-head">
+      <span class="label">Projects</span>
+      <h1>Projects</h1>
+      <!-- content:projects.lede -->
+      <p class="lede">Technical work only. Games live under <a href="/games/">Games</a>.</p>
+      <!-- /content:projects.lede -->
+    </header>
+
+    <!-- content:projects.groups -->
+    <section class="proj-group" aria-labelledby="selected-h">
+      <h2 id="selected-h" class="section-label label"><span class="idx">01 /</span>Selected work</h2>
+
+      <article class="proj card">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>Vicon</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Technical writing · Internship</p>
+          <h3>Vicon technical writing</h3>
+          <ul class="ticks">
+            <li>Written during the motion capture internship (EPSURIS &amp; L-CAS)</li>
+            <li>Reliable calibration procedures and public technical documentation for Vicon capture</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="https://github.com/newwby/vicon-documentation" rel="noopener">GitHub</a></li>
+        </ul>
+      </article>
+
+      <article class="proj card">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>UROS</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Academic writing · Paper</p>
+          <h3>Bridging Human and Machine Time: Temporal Strategies for Natural Language Retrieval</h3>
+          <ul class="ticks">
+            <li>University of Lincoln UROS Journal (forthcoming, Jan 2027)</li>
+            <li>Retrieval strategies for fuzzy temporal queries in a dense RAG pipeline; re-ranking improves MRR, hard filtering can exclude correct answers</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="https://github.com/newwby/temporal-retrieval-strategies-for-rag" rel="noopener">GitHub</a></li>
+        </ul>
+      </article>
+
+      <article class="proj card">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>Dissertation</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Dissertation · In progress</p>
+          <h3>Linguistic marker overlap in stress and depression</h3>
+          <ul class="ticks">
+            <li>Interpretable analysis of consent-provisioned text</li>
+            <li>Not online yet</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li class="proj-nolink">Not online yet</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="proj-group" aria-labelledby="software-h">
+      <h2 id="software-h" class="section-label label"><span class="idx">02 /</span>Software</h2>
+
+      <article class="proj card">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>Tabletop Engine</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Engine</p>
+          <h3>Tabletop Engine</h3>
+          <ul class="ticks">
+            <li>Applies software-development principles (version control, modular structure, documentation, atomic .md database structure) to running a tabletop RPG campaign</li>
+            <li>Used by active players each session; being released as an open-source workflow for other game masters</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="https://github.com/newwby/Tabletop-Engine-DND2026" rel="noopener">GitHub</a></li>
+        </ul>
+      </article>
+
+      <article class="proj card">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>Task Scheduler</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Tool</p>
+          <h3>Task scheduler</h3>
+          <ul class="ticks">
+            <li><span class="tbc">[TBC: one-line summary]</span></li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="https://newwby.github.io/team-scheduler/" rel="noopener">Open tool</a></li>
+        </ul>
+      </article>
+
+      <article class="proj card">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>NHS Lookup</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Web tool · NHS data</p>
+          <h3>NHS lookup</h3>
+          <ul class="ticks">
+            <li><strong>ICB:</strong> Integrated Care Board lookup, built on postcodes.io</li>
+            <li>Python scraper builds the CCG → ICB table from the NHS SBS list</li>
+            <li><strong>PCC:</strong> Prescribing Cost Centre lookup with a separate back end</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="/tools/nhs-lookup/">Open tool</a></li>
+        </ul>
+      </article>
+
+      <article class="proj card">
+        <div class="proj-preview">
+          <img src="/assets/projects/event-sales-kit.jpg" width="600" height="420" loading="lazy" alt="Event Sales Kit demo: lanyard-badge header with event and stand number">
+        </div>
+        <div class="proj-text">
+          <p class="proj-meta label">Web app · Used at AGS 2026, Rome</p>
+          <h3>Event Sales Kit</h3>
+          <ul class="ticks">
+            <li>Phone-first trade show sales kit</li>
+            <li>Used in Rome at AGS 2026</li>
+            <li>Public demo runs on a fictional company and data</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="/event-sales-kit/">Open demo</a></li>
+        </ul>
+      </article>
+
+      <article class="proj card">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>GPF</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Framework · Godot</p>
+          <h3>GPF: Godot Prototyping Framework</h3>
+          <ul class="ticks">
+            <li>Modular open-source framework for rapid game prototyping: debugging, logging and data management through a NoSQL database implementation</li>
+            <li>Companion Python tool (Godoct) parses GDScript annotations into Markdown docs for ReadTheDocs</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="https://github.com/newwby/Godot-Prototyping-Framework" rel="noopener">GitHub</a></li>
+        </ul>
+      </article>
+    </section>
+    <!-- /content:projects.groups -->
+
+    <!-- ========== CTA + contact form: mailto: to owner's email via the visitor's mail client ========== -->
+    <section class="cta card ring-signature" id="contact" aria-labelledby="contact-h">
+      <div class="cta-copy">
+        <span class="label">Contact</span>
+        <!-- content:projects.cta -->
+        <h2 id="contact-h">Have a project?</h2>
+        <ul class="ticks">
+          <li>Freelance automation and integration work</li>
+          <li>Research collaboration</li>
+          <li>Send a short brief; I reply by email</li>
+        </ul>
+        <!-- /content:projects.cta -->
+        <p class="cta-direct">
+          <span class="label">Direct</span>
+          <a href="mailto:automation-integration-solutions@proton.me">automation-integration-solutions@proton.me</a>
+        </p>
+      </div>
+
+      <!-- No JS: browser posts the form to the mail client (text/plain). JS composes a cleaner mailto: link. -->
+      <form class="cta-form" action="mailto:automation-integration-solutions@proton.me?subject=Enquiry%20via%20site" method="post" enctype="text/plain" data-to="automation-integration-solutions@proton.me">
+        <div class="field">
+          <label class="label" for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label class="label" for="f-email">Reply email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="label" for="f-type">Type</label>
+          <select id="f-type" name="type">
+            <option>Freelance</option>
+            <option>Research</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label class="label" for="f-msg">Brief</label>
+          <textarea id="f-msg" name="message" rows="5" required></textarea>
+        </div>
+        <div class="form-foot field-wide">
+          <button type="submit">Compose email</button>
+          <p class="form-note" aria-live="polite">Opens your mail app. Nothing is sent from this page.</p>
+        </div>
+      </form>
+    </section>
   </main>
 
 <!-- shell:footer (DESIGN.md §8.3; source: shell/footer.html, synced by scripts/sync_shell.py) -->

@@ -1,0 +1,108 @@
+/* Shared subpage layout (About, Projects, Games, Blog). DESIGN.md §6, §9.
+   Load after /base.css, before /shell.css. Tokens only; no hard-coded colours. */
+
+.page {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter) 0;
+}
+
+/* Page header: mono label above a tight display heading */
+.page-head { margin-bottom: var(--s-6); }
+.page-head .label { display: block; margin-bottom: var(--s-1); }
+.page-head h1 { margin: 0; }
+.page-head .lede {
+  max-width: 60ch;
+  margin: var(--s-2) 0 0;
+  color: var(--muted);
+}
+
+/* Section heading row: "01 / Experience" */
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-1);
+  margin: 0 0 var(--s-3);
+  padding-bottom: var(--s-1);
+  border-bottom: 1px solid var(--line);
+}
+.section-label .idx { color: var(--faint); }
+
+/* Placeholder marker for content the owner still has to supply */
+.tbc {
+  display: inline-block;
+  padding: 0 var(--s-half);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-ui);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Terse bullet lists: hairline dash instead of disc */
+.ticks { list-style: none; margin: 0; padding: 0; }
+.ticks li {
+  position: relative;
+  padding-left: var(--s-3);
+  color: var(--muted);
+}
+.ticks li + li { margin-top: var(--s-half); }
+.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.8em;
+  width: 10px;
+  border-top: 1px solid var(--line-strong);
+}
+.ticks li strong { color: var(--text); font-weight: 600; }
+
+/* Text link with trailing arrow (cyan = interactive) */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.arrow-link::after {
+  content: "→";
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.arrow-link:hover { text-decoration: none; }
+.arrow-link:hover::after { transform: translateX(3px); }
+
+/* Placeholder page panel (Games, Blog) */
+.status-panel {
+  max-width: 640px;
+  padding: var(--s-4);
+}
+.status-panel dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s-1) var(--s-3);
+  margin: 0 0 var(--s-3);
+}
+.status-panel dt { margin: 0; }
+.status-panel dd { margin: 0; font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text); }
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: var(--s-1);
+  border-radius: 50%;
+  background: var(--violet);
+  vertical-align: 0.05em;
+}
+
+@media (max-width: 720px) {
+  .page { padding-top: var(--s-5); }
+  .page-head { margin-bottom: var(--s-5); }
+  .status-panel { padding: var(--s-3); }
+}
