@@ -1,0 +1,133 @@
+# About page text. See content/README.md for how to edit.
+# Write [TBC: ...] anywhere to show a visible placeholder.
+
+role = "Automation & Integration"
+role_org = "A&I Solutions"
+
+# Full CV: set to a file path (e.g. "/assets/daniel-newby-cv.pdf") to turn on the link.
+cv_url = ""
+
+# ---------- 02 Skills: writing (minor mention, one line) ----------
+writing = "Technical (Godoct) · report (Employer Award) · process guides (ADHD 360) · academic (UROS, dissertation) · marketing and product (content writing)"
+
+# ---------- 03 Traits (soft skills from the PhD presentation script) ----------
+traits = [
+  "[TBC: trait from PhD presentation script]",
+  "[TBC: trait]",
+  "[TBC: trait]",
+  "[TBC: trait]",
+]
+
+# ---------- Lists below: each [[name]] starts a new entry ----------
+
+# ---------- 01 Experience (employment only; no side projects, no LCASTOR) ----------
+# Order here = order on page. when = data-like dates, e.g. "2024-06 → 2024-09".
+
+[[experience]]
+when = "[TBC: dates]"
+title = "Intern [TBC: title]"
+org = "Vicon · EPSURIS / L-CAS"
+bullets = [
+  "Technical writing [TBC: what, for whom]",
+  "[TBC: role summary]",
+]
+
+[[experience]]
+when = "[TBC: dates]"
+title = "Research placement [TBC: title]"
+org = "UROS"
+bullets = [
+  "Academic writing; wrote a paper [TBC: title, status]",
+]
+
+[[experience]]
+when = "[TBC: dates]"
+title = "Automation & Integration"
+org = "A&I Solutions · self-employed [TBC]"
+bullets = [
+  "[TBC: what you deliver]",
+]
+
+[[experience]]
+when = "[TBC: dates]"
+title = "Risk Assessment Administrator"
+org = "ADHD 360"
+bullets = [
+  "Screened patient referrals in Zendesk; flagged high-risk patients for priority",
+  "Onboarded patients to internal systems; managed profiles and documents",
+  "Handled risk communications with healthcare providers and patients",
+  "Kept to QA protocols, data protection and company policy",
+  "Wrote process guides",
+]
+
+[[experience]]
+when = "[TBC: dates]"
+title = "Content Writer"
+org = "Freelance"
+bullets = [
+  "Self-managed research and web copy, written to spec",
+  "Ran A/B content tests; recommended what to deploy",
+  "Technical, product and entertainment writing",
+]
+
+# ---------- 02 Skills: team & working (shown first) ----------
+# evidence = one terse line on HOW it is evidenced.
+
+[[team_skills]]
+name = "Lincoln Employer Award"
+evidence = "[TBC: how evidenced]"
+
+[[team_skills]]
+name = "TSE"
+evidence = "[TBC: what it is, your role]"
+
+[[team_skills]]
+name = "Project management"
+evidence = "[TBC: evidence]"
+
+[[team_skills]]
+name = "Scheduling"
+evidence = "[TBC: evidence]"
+
+[[team_skills]]
+name = "Industry secretary, CSS"
+evidence = "[TBC: dates, what you ran]"
+
+# ---------- 02 Skills: technical ----------
+# Order top → bottom by evidence. tier = "Published", "Coursework" or "Learning".
+# No C#, Java, C++.
+
+[[tech_skills]]
+name = "HTML, CSS, JavaScript"
+tier = "Published"
+evidence = "This site; NHS lookup tools; Event Sales Kit"
+
+[[tech_skills]]
+name = "Python, pandas"
+tier = "Published"
+evidence = "Scraper that builds the CCG → ICB table behind the ICB lookup"
+
+[[tech_skills]]
+name = "Godot, GDScript"
+tier = "Published"
+evidence = "Games on itch.io; Godot Prototyping Framework"
+
+[[tech_skills]]
+name = "Git, GitHub"
+tier = "Published"
+evidence = "Public repos; GitHub Foundations"
+
+[[tech_skills]]
+name = "Data reporting"
+tier = "[TBC: tier]"
+evidence = "Spreadsheet systems for budgeting, tracking and automation"
+
+[[tech_skills]]
+name = "SQL; NumPy, Matplotlib"
+tier = "Coursework"
+evidence = "[TBC: module]; IBM SkillsBuild data + ML foundations"
+
+[[tech_skills]]
+name = "Interpretable text analysis"
+tier = "Learning"
+evidence = "Dissertation, in progress [TBC: methods/tools]"

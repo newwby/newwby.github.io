@@ -17,6 +17,7 @@ Edit the text of the site here. No HTML needed.
 - Use `"""triple quotes"""` for text that contains `"`
 
 ## TOML in 20 seconds
+- **Plain `key = value` lines must come before the first `[[section]]`**: anything after a `[[section]]` belongs to that entry
 ```toml
 title = "Plain text value"
 items = ["a list", "of strings"]
