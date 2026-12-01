@@ -16,7 +16,7 @@
     const nav = top.querySelector('.shell-nav');
     const input = top.querySelector('.shell-search input');
     const results = top.querySelector('.shell-results');
-    const HOLD_MS = 1000;
+    const HOLD_MS = 500;
     let savedY = 0;
 
     const isTyping = el => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
@@ -124,7 +124,7 @@
       list[(i + step + list.length) % list.length].focus();
     }
 
-    // Esc: tap (< 1s) toggles menu; hold (>= 1s) clears search, with ring shown while held
+    // Esc: tap (< 0.5s) toggles menu; hold (>= 0.5s) clears search, with ring shown while held (CSS delays it 0.1s)
     let escDown = false;
     let escHeld = false;
     let escTimer;
@@ -149,6 +149,18 @@
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      // Menu open: keys never reach search. A page's first letter (underlined) jumps to it
+      if (nav.open && e.key.length === 1) {
+        e.preventDefault();
+        const key = e.key.toLowerCase();
+        const hit = menuLinks().find(a => a.textContent.trim().toLowerCase().startsWith(key));
+        if (hit) {
+          closeNav(false);
+          hit.click();
+        }
+        return;
+      }
 
       // Space: focus search without typing it; inside search, leading spaces are ignored
       if (e.key === ' ') {
