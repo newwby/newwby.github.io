@@ -298,6 +298,29 @@ html.shell-leaving main { opacity: 0; }
   .js main { transition: none; }
 }
 
+/* Connect modal (shell.js, DESIGN.md §9.6): the Connect page in a full-viewport iframe; it draws its own backdrop */
+.shell-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 150ms ease-out, visibility 0s linear 150ms;
+}
+html.shell-modal-open { overflow: hidden; }
+html.shell-modal-open .shell-modal.is-loaded {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 150ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell-modal, html.shell-modal-open .shell-modal.is-loaded { transition: none; }
+}
+
 /* No JS: nav links only */
 html:not(.js) .shell-search,
 html:not(.js) .shell-hints,
