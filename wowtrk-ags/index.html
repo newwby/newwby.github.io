@@ -251,8 +251,46 @@ dialog hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .kitem{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .kitem .meta{color:var(--muted);font-size:.8rem}
 </style>
+<link rel="stylesheet" href="/shell.css">
+<script src="/shell.js"></script>
 </head>
 <body>
+<!-- shell:top (DESIGN.md §8.1; source: shell/top.html, synced by scripts/sync_shell.py) -->
+<header class="shell-top">
+  <div class="shell-bar">
+    <details class="shell-nav">
+      <summary aria-label="Site menu">DAN<svg class="shell-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary>
+      <nav aria-label="Site">
+        <ul class="shell-menu">
+          <li><a href="/" data-keywords="home start main index">Home</a></li>
+          <li><a href="/about/" data-keywords="about bio cv resume experience skills">About</a></li>
+          <li><a href="/projects/" data-keywords="projects work portfolio tools">Projects</a>
+            <ul class="shell-sub">
+              <li><a href="/tools/icb_lookup/" data-keywords="nhs icb integrated care board postcode lookup tool">ICB lookup</a></li>
+              <li><a href="/tools/pcc_lookup/" data-keywords="nhs pcc prescribing cost centre gp postcode lookup tool">PCC lookup</a></li>
+              <li><a href="/event-sales-kit/" data-keywords="event sales kit badge expo demo crm">Event Sales Kit</a></li>
+            </ul>
+          </li>
+          <li><a href="/games/" data-keywords="games gamedev godot itch">Games</a></li>
+          <li><a href="/blog/" data-keywords="blog posts writing articles">Blog</a></li>
+          <li><a href="/connect/" data-keywords="connect contact card email linkedin vcf qr">Connect</a></li>
+        </ul>
+      </nav>
+    </details>
+    <div class="shell-search" role="search">
+      <svg class="shell-ring" viewBox="0 0 16 16" aria-hidden="true"><circle class="shell-ring-track" cx="8" cy="8" r="6"/><circle class="shell-ring-fill" cx="8" cy="8" r="6"/></svg>
+      <svg class="shell-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="search…" aria-label="Search site pages" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    </div>
+  </div>
+  <ul class="shell-hints" aria-hidden="true">
+    <li><kbd>Space</kbd> search</li>
+    <li><kbd>Esc</kbd> menu</li>
+    <li>hold <kbd>Esc</kbd> clear search</li>
+  </ul>
+  <div class="shell-results" aria-live="polite" hidden></div>
+</header>
+<!-- /shell:top -->
 <div class="wrap">
   <header class="badge" aria-label="Event badge">
     <div class="strap"></div>
@@ -348,5 +386,16 @@ dialog hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   });
 })();
 </script>
+<!-- shell:footer (DESIGN.md §8.3; source: shell/footer.html, synced by scripts/sync_shell.py) -->
+<footer class="shell-footer">
+  <div class="shell-id">
+    <span class="shell-name">Daniel Newby</span>
+    <a class="shell-email" href="mailto:automation-integration-solutions@proton.me">automation-integration-solutions@proton.me</a>
+  </div>
+  <a class="shell-qr" href="/connect/" aria-label="Contact card">
+    <img src="/connect/qr.png" width="76" height="76" loading="lazy" alt="QR code linking to Daniel Newby's contact card (.vcf)">
+  </a>
+</footer>
+<!-- /shell:footer -->
 </body>
 </html>

@@ -1,0 +1,30 @@
+# Keeps the unified shell (top line + footer) identical on every page.
+# Runs scripts/sync_shell.py on push; if any page drifted from shell/*.html, commits the fix back.
+# Commits made with GITHUB_TOKEN don't trigger new runs, so no loop.
+# (Deploy also syncs before upload, see static.yml, so the live site is always in sync.)
+name: Sync shell markup
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync shell into pages
+        run: python3 scripts/sync_shell.py
+      - name: Commit changes, if any
+        run: |
+          if git diff --quiet; then
+            echo "Shell already in sync."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Sync shell markup from shell/*.html"
+          git push
