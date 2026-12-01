@@ -20,18 +20,18 @@ title = "Selected work"
   meta = "Technical writing · Internship"
   title = "Vicon technical writing"
   bullets = [
-    "Written during the Vicon internship (EPSURIS / L-CAS)",
-    "[TBC: scope, audience]",
+    "Written during the motion capture internship (EPSURIS & L-CAS)",
+    "Reliable calibration procedures and public technical documentation for Vicon capture",
   ]
   links = [ { label = "GitHub", href = "https://github.com/newwby/vicon-documentation" } ]
 
   [[groups.projects]]
   preview = "UROS"
   meta = "Academic writing · Paper"
-  title = "UROS research paper"
+  title = "Bridging Human and Machine Time: Temporal Strategies for Natural Language Retrieval"
   bullets = [
-    "Academic write-up and paper from the UROS placement",
-    "[TBC: paper title, status]",
+    "University of Lincoln UROS Journal (forthcoming, Jan 2027)",
+    "Retrieval strategies for fuzzy temporal queries in a dense RAG pipeline; re-ranking improves MRR, hard filtering can exclude correct answers",
   ]
   links = [ { label = "GitHub", href = "https://github.com/newwby/temporal-retrieval-strategies-for-rag" } ]
 
@@ -54,7 +54,10 @@ title = "Software"
   preview = "Tabletop Engine"
   meta = "Engine"
   title = "Tabletop Engine"
-  bullets = [ "[TBC: one-line summary, stack]" ]
+  bullets = [
+    "Applies software-development principles (version control, modular structure, documentation, atomic .md database structure) to running a tabletop RPG campaign",
+    "Used by active players each session; being released as an open-source workflow for other game masters",
+  ]
   links = [ { label = "GitHub", href = "https://github.com/newwby/Tabletop-Engine-DND2026" } ]
 
   [[groups.projects]]
@@ -91,7 +94,10 @@ title = "Software"
   preview = "GPF"
   meta = "Framework · Godot"
   title = "GPF: Godot Prototyping Framework"
-  bullets = [ "[TBC: one-line summary]" ]
+  bullets = [
+    "Modular open-source framework for rapid game prototyping: debugging, logging and data management through a NoSQL database implementation",
+    "Companion Python tool (Godoct) parses GDScript annotations into Markdown docs for ReadTheDocs",
+  ]
   links = [ { label = "GitHub", href = "https://github.com/newwby/Godot-Prototyping-Framework" } ]
 
 # ---------- Contact (end of page) ----------
