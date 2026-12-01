@@ -79,7 +79,7 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 
 ## 5. Typography
 
-**Proposed, owner to confirm.** Three roles, max three families.
+**Implemented (#25) with this pairing; owner can still swap.** Files: `tokens.css` (tokens + `@font-face`), `base.css` (element defaults + utilities), `assets/fonts/`, `assets/circuit.svg`.
 
 | Role | Font | Notes |
 |---|---|---|
