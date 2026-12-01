@@ -7,12 +7,13 @@
     <meta name="theme-color" content="#070b18">
     <title>Games · Daniel Newby</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="/base.css">
+    <link rel="stylesheet" href="/page.css">
 <link rel="stylesheet" href="/shell.css">
 <script src="/shell.js"></script>
 </head>
 
-<body>
+<body class="circuit-bg">
 <!-- shell:top (DESIGN.md §8.1; source: shell/top.html, synced by scripts/sync_shell.py) -->
 <header class="shell-top">
   <div class="shell-bar">
@@ -49,10 +50,23 @@
 </header>
 <!-- /shell:top -->
 
-  <main id="body_header_block">
-    <h1>Games</h1>
-    <span class="hero_accent_rule" aria-hidden="true"></span>
-    <p class="placeholder_note">Coming soon</p>
+  <main class="page">
+    <header class="page-head">
+      <span class="label">Games</span>
+      <h1>Games</h1>
+      <p class="lede">Placeholder. Games will move to their own page; this one will redirect there.</p>
+    </header>
+
+    <!-- TODO(owner): replace with a redirect once the games page URL is final (issue #32). -->
+    <div class="status-panel card">
+      <dl>
+        <dt class="label">Status</dt>
+        <dd><span class="status-dot" aria-hidden="true"></span>Placeholder</dd>
+        <dt class="label">Next</dt>
+        <dd>Redirect to the games site</dd>
+      </dl>
+      <a class="arrow-link" href="/projects/">Technical work is under Projects</a>
+    </div>
   </main>
 
 <!-- shell:footer (DESIGN.md §8.3; source: shell/footer.html, synced by scripts/sync_shell.py) -->

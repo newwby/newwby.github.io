@@ -1,0 +1,110 @@
+# Projects page text. See content/README.md for how to edit.
+# Write [TBC: ...] anywhere to show a visible placeholder.
+# In lede and bullets: **text** = bold, [label](/path/) = link.
+
+lede = "Technical work only. Games live under [Games](/games/)."   # links/bold allowed
+
+# ---------- Groups and project cards ----------
+# Order here = order on page. Section numbers (01 /) are automatic.
+# Per project:
+#   preview   = short text shown as a typographic logo when there is no image
+#   image     = image path (optional; replaces the typographic logo) + image_alt
+#   links     = list of { label, href }; leave empty and set no_link to show text instead
+
+[[groups]]
+id = "selected"
+title = "Selected work"
+
+  [[groups.projects]]
+  preview = "Vicon"
+  meta = "Technical writing · Internship"
+  title = "Vicon technical writing"
+  bullets = [
+    "Written during the motion capture internship (EPSURIS & L-CAS)",
+    "Reliable calibration procedures and public technical documentation for Vicon capture",
+  ]
+  links = [ { label = "GitHub", href = "https://github.com/newwby/vicon-documentation" } ]
+
+  [[groups.projects]]
+  preview = "UROS"
+  meta = "Academic writing · Paper"
+  title = "Bridging Human and Machine Time: Temporal Strategies for Natural Language Retrieval"
+  bullets = [
+    "University of Lincoln UROS Journal (forthcoming, Jan 2027)",
+    "Retrieval strategies for fuzzy temporal queries in a dense RAG pipeline; re-ranking improves MRR, hard filtering can exclude correct answers",
+  ]
+  links = [ { label = "GitHub", href = "https://github.com/newwby/temporal-retrieval-strategies-for-rag" } ]
+
+  [[groups.projects]]
+  preview = "Dissertation"
+  meta = "Dissertation · In progress"
+  title = "Linguistic marker overlap in stress and depression"
+  bullets = [
+    "Interpretable analysis of consent-provisioned text",
+    "Not online yet",
+  ]
+  links = []
+  no_link = "Not online yet"
+
+[[groups]]
+id = "software"
+title = "Software"
+
+  [[groups.projects]]
+  preview = "Tabletop Engine"
+  meta = "Engine"
+  title = "Tabletop Engine"
+  bullets = [
+    "Applies software-development principles (version control, modular structure, documentation, atomic .md database structure) to running a tabletop RPG campaign",
+    "Used by active players each session; being released as an open-source workflow for other game masters",
+  ]
+  links = [ { label = "GitHub", href = "https://github.com/newwby/Tabletop-Engine-DND2026" } ]
+
+  [[groups.projects]]
+  preview = "Task Scheduler"
+  meta = "Tool"
+  title = "Task scheduler"
+  bullets = [ "[TBC: one-line summary]" ]
+  links = [ { label = "Open tool", href = "https://newwby.github.io/team-scheduler/" } ]
+
+  [[groups.projects]]
+  preview = "NHS Lookup"
+  meta = "Web tool · NHS data"
+  title = "NHS lookup"
+  bullets = [
+    "**ICB:** Integrated Care Board lookup, built on postcodes.io",
+    "Python scraper builds the CCG → ICB table from the NHS SBS list",
+    "**PCC:** Prescribing Cost Centre lookup with a separate back end",
+  ]
+  links = [ { label = "Open tool", href = "/tools/nhs-lookup/" } ]
+
+  [[groups.projects]]
+  image = "/assets/projects/event-sales-kit.jpg"
+  image_alt = "Event Sales Kit demo: lanyard-badge header with event and stand number"
+  meta = "Web app · Used at AGS 2026, Rome"
+  title = "Event Sales Kit"
+  bullets = [
+    "Phone-first trade show sales kit",
+    "Used in Rome at AGS 2026",
+    "Public demo runs on a fictional company and data",
+  ]
+  links = [ { label = "Open demo", href = "/event-sales-kit/" } ]
+
+  [[groups.projects]]
+  preview = "GPF"
+  meta = "Framework · Godot"
+  title = "GPF: Godot Prototyping Framework"
+  bullets = [
+    "Modular open-source framework for rapid game prototyping: debugging, logging and data management through a NoSQL database implementation",
+    "Companion Python tool (Godoct) parses GDScript annotations into Markdown docs for ReadTheDocs",
+  ]
+  links = [ { label = "GitHub", href = "https://github.com/newwby/Godot-Prototyping-Framework" } ]
+
+# ---------- Contact (end of page) ----------
+[cta]
+heading = "Have a project?"
+bullets = [
+  "Freelance automation and integration work",
+  "Research collaboration",
+  "Send a short brief; I reply by email",
+]

@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#070b18">
+    <meta name="description" content="Daniel Newby: experience, skills and traits.">
     <title>About · Daniel Newby</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="/base.css">
+    <link rel="stylesheet" href="/page.css">
+    <link rel="stylesheet" href="/about/about.css">
 <link rel="stylesheet" href="/shell.css">
 <script src="/shell.js"></script>
+    <script src="/about/about.js" defer></script>
 </head>
 
-<body>
+<body class="circuit-bg">
 <!-- shell:top (DESIGN.md §8.1; source: shell/top.html, synced by scripts/sync_shell.py) -->
 <header class="shell-top">
   <div class="shell-bar">
@@ -49,10 +53,216 @@
 </header>
 <!-- /shell:top -->
 
-  <main id="body_header_block">
-    <h1>About</h1>
-    <span class="hero_accent_rule" aria-hidden="true"></span>
-    <p class="placeholder_note">Coming soon</p>
+  <main class="page about">
+    <aside class="about-side">
+      <div class="about-side-inner">
+        <span class="label">About</span>
+        <h1 class="about-name">Daniel Newby</h1>
+        <!-- content:about.role -->
+        <p class="about-role">Automation &amp; AI Integration Solutions</p>
+        <!-- /content:about.role -->
+
+        <nav class="about-nav" aria-label="On this page">
+          <ol>
+            <li><a href="#experience"><span class="idx">01</span>Experience</a></li>
+            <li><a href="#skills"><span class="idx">02</span>Skills</a></li>
+            <li><a href="#traits"><span class="idx">03</span>Traits</a></li>
+            <li><a href="#more"><span class="idx">04</span>Projects</a></li>
+          </ol>
+        </nav>
+
+        <div class="about-links">
+          <!-- content:about.cv -->
+          <span class="about-cv">Full CV <span class="tbc">[TBC: CV file]</span></span>
+          <!-- /content:about.cv -->
+          <a class="arrow-link" href="/connect/">Contact card</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="about-main">
+
+      <!-- ========== 01 Experience: employment only (no side projects, no LCASTOR) ========== -->
+      <section id="experience" class="about-section" aria-labelledby="experience-h">
+        <h2 id="experience-h" class="section-label label"><span class="idx">01 /</span>Experience</h2>
+
+        <!-- content:about.experience -->
+        <article class="xp">
+          <p class="xp-when label"><span class="nw">2026-07</span> <span class="nw">→</span> <span class="nw">2026-09</span></p>
+          <div class="xp-body">
+            <h3>Motion Capture Intern</h3>
+            <p class="xp-org">University of Lincoln · EPSURIS &amp; L-CAS</p>
+            <ul class="ticks">
+              <li>Designed and ran self-directed experiments on factors affecting Vicon capture performance (camera start-up temperature, physical disturbance, wand technique, marker set design, reflections), each with a written, repeatable methodology</li>
+              <li>Developed reliable calibration procedures and wrote public technical documentation (published on GitHub)</li>
+              <li>Built Python scripts for camera-temperature logging, calibration CSV parsing and screenshot cropping, plus LLM (Claude) skills that format daily calibration and temperature data and analyse camera images for reflections</li>
+              <li>Captured a demonstration dataset and supported PhD research through system training and user testing</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp">
+          <p class="xp-when label"><span class="nw">2026</span> <span class="nw">·</span> <span class="nw">Summer</span></p>
+          <div class="xp-body">
+            <h3>Undergraduate Researcher</h3>
+            <p class="xp-org">University of Lincoln · Undergraduate Research Opportunities Scheme (UROS)</p>
+            <ul class="ticks">
+              <li>Evaluated retrieval strategies for fuzzy temporal queries in a dense retrieval-augmented generation (RAG) pipeline, mutating TimeQA queries into numeric, fuzzy, natural-language and deleted forms</li>
+              <li>Compared FAISS dense retrieval, BM25 and temporal metadata (re-ranking vs. filtering) using Hit@K and Mean Reciprocal Rank; showed re-ranking improves MRR while hard filtering can exclude correct answers</li>
+              <li>Built a reproducible, Dockerised Python experiment pipeline using sentence-transformers, FAISS, scikit-learn and pandas</li>
+              <li>Paper: Bridging Human and Machine Time: Temporal Strategies for Natural Language Retrieval (UROS Journal, forthcoming Jan 2027)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp">
+          <p class="xp-when label"><span class="nw">2024-08</span> <span class="nw">→</span> <span class="nw">present</span></p>
+          <div class="xp-body">
+            <h3>Administrator</h3>
+            <p class="xp-org">ADHD 360 Ltd</p>
+            <ul class="ticks">
+              <li>Administer an NHS paediatric contract and a local-authority ex-offender contract for a private ADHD clinic, including weekly NHS and ex-offender accommodation patient update meetings</li>
+              <li>Structured the NHS patient tracker; manage patient data under GDPR, including secure validation of Summary Care Records</li>
+              <li>Built a multi-tab spreadsheet tool comparing team timetables against weekly KPI data, showing task-hour allocation per staff member and weekday, and the changes between two schedules</li>
+              <li>Developed web tools integrating NHS APIs to support company processes</li>
+              <li>Identified process and data-security issues; proposed automation and digital improvements and reported on implementation</li>
+              <li>Authored process documentation for team-wide adoption; liaised with technical teams, non-technical staff, patients, advocates and partner practices</li>
+              <li>Supported patient safety and safeguarding teams with case administration, reporting and scheduling</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp">
+          <p class="xp-when label"><span class="nw">[TBC:</span> <span class="nw">dates]</span></p>
+          <div class="xp-body">
+            <h3>Automation &amp; AI Integration Solutions</h3>
+            <p class="xp-org">A&amp;I Solutions · self-employed <span class="tbc">[TBC]</span></p>
+            <ul class="ticks">
+              <li><span class="tbc">[TBC: what you deliver]</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp">
+          <p class="xp-when label"><span class="nw">2017-03</span> <span class="nw">→</span> <span class="nw">2024-01</span></p>
+          <div class="xp-body">
+            <h3>Content Writer</h3>
+            <p class="xp-org">Self-employed</p>
+            <ul class="ticks">
+              <li>Self-managed research and web copy, written to spec</li>
+              <li>Ran A/B content tests; recommended what to deploy</li>
+              <li>Technical, product and entertainment writing</li>
+            </ul>
+          </div>
+        </article>
+        <!-- /content:about.experience -->
+
+      </section>
+
+      <!-- ========== 02 Skills: team/working first, then technical by evidence tier ========== -->
+      <section id="skills" class="about-section" aria-labelledby="skills-h">
+        <h2 id="skills-h" class="section-label label"><span class="idx">02 /</span>Skills</h2>
+
+        <h3 class="skills-group">Team &amp; working</h3>
+        <!-- content:about.team_skills -->
+        <dl class="skills">
+          <div class="skill">
+            <dt>Team lead, Lincoln Award Employer Project</dt>
+            <dd>2025-10 → 2026-01: led a six-student multidisciplinary team delivering market development recommendations to a Lincoln-based training company; coordinated with a parallel team; presented findings to the client</dd>
+          </div>
+          <div class="skill">
+            <dt>Team Software Engineering (TSE)</dt>
+            <dd>Educational coding game (module 77%): allocated level-development tasks, ran meetings, managed submission documentation; Agile sprints, Git and GitHub issues</dd>
+          </div>
+          <div class="skill">
+            <dt>Project management</dt>
+            <dd><span class="tbc">[TBC: evidence]</span></dd>
+          </div>
+          <div class="skill">
+            <dt>Scheduling</dt>
+            <dd>ADHD 360: spreadsheet tool comparing team timetables against weekly KPI data (task-hour allocation per staff member and weekday)</dd>
+          </div>
+          <div class="skill">
+            <dt>Industry secretary, CSS</dt>
+            <dd><span class="tbc">[TBC: dates, what you ran]</span></dd>
+          </div>
+        </dl>
+        <!-- /content:about.team_skills -->
+
+        <h3 class="skills-group">Technical <span class="skills-key label">by evidence: published → coursework → learning</span></h3>
+        <!-- content:about.tech_skills -->
+        <dl class="skills">
+          <div class="skill">
+            <dt>Python, pandas, scikit-learn <span class="tier label">Published</span></dt>
+            <dd>UROS RAG experiment pipeline (paper forthcoming); NHS lookup data scraper; Vicon logging and parsing scripts</dd>
+          </div>
+          <div class="skill">
+            <dt>RAG: FAISS, BM25, sentence-transformers <span class="tier label">Published</span></dt>
+            <dd>UROS: temporal retrieval strategies, evaluated with Hit@K and MRR</dd>
+          </div>
+          <div class="skill">
+            <dt>Docker <span class="tier label">Published</span></dt>
+            <dd>Reproducible, Dockerised UROS experiment pipeline</dd>
+          </div>
+          <div class="skill">
+            <dt>HTML, CSS, JavaScript <span class="tier label">Published</span></dt>
+            <dd>This site; NHS lookup tools; Event Sales Kit</dd>
+          </div>
+          <div class="skill">
+            <dt>Godot, GDScript <span class="tier label">Published</span></dt>
+            <dd>Games on itch.io; Godot Prototyping Framework</dd>
+          </div>
+          <div class="skill">
+            <dt>Git, GitHub <span class="tier label">Published</span></dt>
+            <dd>Public repos; GitHub Foundations</dd>
+          </div>
+          <div class="skill">
+            <dt>Data reporting <span class="tier label"><span class="tbc">[TBC: tier]</span></span></dt>
+            <dd>Spreadsheet systems for budgeting, tracking and automation; ADHD 360 timetable vs KPI tool</dd>
+          </div>
+          <div class="skill">
+            <dt>Interpretable text analysis <span class="tier label">Learning</span></dt>
+            <dd>Dissertation, in progress <span class="tbc">[TBC: methods/tools]</span></dd>
+          </div>
+        </dl>
+        <!-- /content:about.tech_skills -->
+
+        <!-- content:about.other_skills -->
+        <p class="writing"><span class="label">Other</span>
+          SQL · NumPy · Matplotlib · MATLAB · Image processing
+        </p>
+        <!-- /content:about.other_skills -->
+        <!-- content:about.writing -->
+        <p class="writing"><span class="label">Writing</span>
+          Technical (Godoct) · report (Employer Award) · process guides (ADHD 360) · academic (UROS, dissertation) · marketing and product (content writing)
+        </p>
+        <!-- /content:about.writing -->
+      </section>
+
+      <!-- ========== 03 Traits: from the PhD presentation script ========== -->
+      <section id="traits" class="about-section" aria-labelledby="traits-h">
+        <h2 id="traits-h" class="section-label label"><span class="idx">03 /</span>Traits</h2>
+        <!-- content:about.traits -->
+        <ul class="ticks traits">
+          <li><span class="tbc">[TBC: trait from PhD presentation script]</span></li>
+          <li><span class="tbc">[TBC: trait]</span></li>
+          <li><span class="tbc">[TBC: trait]</span></li>
+          <li><span class="tbc">[TBC: trait]</span></li>
+        </ul>
+        <!-- /content:about.traits -->
+      </section>
+
+      <!-- ========== 04 See more ========== -->
+      <section id="more" class="about-section about-more" aria-labelledby="more-h">
+        <h2 id="more-h" class="section-label label"><span class="idx">04 /</span>Projects</h2>
+        <a class="more-card card" href="/projects/">
+          <span class="more-title">See projects</span>
+          <span class="more-sub">Technical writing, research, tools and frameworks</span>
+          <span class="arrow-link more-go">/projects/</span>
+        </a>
+      </section>
+
+    </div>
   </main>
 
 <!-- shell:footer (DESIGN.md §8.3; source: shell/footer.html, synced by scripts/sync_shell.py) -->
