@@ -9,3 +9,16 @@
 
 - **No work and no PR** on an issue unless it has the **Approved** label, or the user explicitly overrides.
 - **Pending** must be removed before any work or PR on that issue.
+
+## Unified shell (top line + footer): must always be respected
+
+> **Edit `shell/top.html` / `shell/footer.html` only, never the copies inside pages. Then run the sync script.**
+
+| Command | Use |
+|---|---|
+| `python3 scripts/sync_shell.py` | Copy `shell/*.html` into every page between the `<!-- shell:… -->` markers |
+| `python3 scripts/sync_shell.py --check` | **Run before every commit** touching HTML; exit 1 = drift or missing markers/head tags |
+
+- New page → paste both blocks (with markers) + the `/shell.css` and `/shell.js` head tags, then run the script
+- CI backstop: `.github/workflows/sync-shell.yml` syncs on every push and commits any fix; deploy syncs before upload
+- Hide shell by default on a page: `<html data-main="true">` (`?main=false` overrides). Currently Connect only
