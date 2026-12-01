@@ -1,0 +1,252 @@
+# DESIGN.md — Site Design Rules (for Claude)
+
+> Read this before any UI work on this repo.
+> Rules here override generic defaults. If a request conflicts with this file, ask.
+
+---
+
+## 1. Goal
+
+- **Slick, smooth, tactile**; navigating should feel pleasant in the hand
+- **Carbon · futuristic · minimalist · modern**
+- **Must not look AI-generated** (see §11)
+- **One unified theme**; topic pages may vary layout, never tokens
+
+---
+
+## 2. Non-negotiables
+
+| Rule | Why |
+|---|---|
+| **Dark only**: no light mode, no light sections | Owner rejects "light-mode flashbang" |
+| **No runtime layout injection** (no `fetch()` of HTML partials into `innerHTML`) | Pages must work without JS; markup lives in each HTML file |
+| **Progressive enhancement**: HTML/CSS first, JS adds behaviour | Gives the no-JS grid fallback for free |
+| **Fast in**: no intro/load fade over **200ms** | Owner found slow fade-ins on reference sites irritating |
+| **Respect `prefers-reduced-motion`** | Accessibility |
+| **No web links or third-party identities in design docs** | Owner requirement |
+
+---
+
+## 3. Site map
+
+```
+Home (master navpage: carousel)
+├── About      → recruiter-scannable bio      (split sticky column)
+├── Projects   → serious technical work + CTA (scrolling sections)
+│   └── NHS Lookup (tool subpage)
+├── Games      → placeholder / future redirect
+└── Blog       → placeholder (infinite scroll + search)
+Connect           → standalone contact card (shares tokens)
+```
+
+- **Every page**: unified top line (nav + search) + unified footer
+- **`?main=true`**: hide top line + footer; lay out as if they don't exist
+
+---
+
+## 4. Colour tokens
+
+Derived from the existing **card page** (to be renamed 'Connect') palette (owner likes it), pushed toward carbon.
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | `#070b18` | Page background |
+| `--bg-2` | `#0c1330` | Raised areas, radial centre |
+| `--surface` | `rgba(12,19,48,.6)` | Cards, rows, inputs |
+| `--line` | `#1b2a5c` | Borders, hairlines, circuit art |
+| `--line-strong` | `#2a3f7f` | Hover borders, node dots |
+| `--text` | `#eef2ff` | Primary text |
+| `--muted` | `#93a0c8` | Secondary text, labels |
+| `--faint` | `#5b6894` | Hotkey hints, meta (check contrast ≥ 4.5:1 for body use) |
+| `--cyan` | `#22d3ee` | **Primary accent**: focus, active, icons |
+| `--blue` | `#3b82f6` | Gradient midpoint only |
+| `--violet` | `#8b5cf6` | **Secondary accent**: sparing, one highlight per view |
+
+### Accent rules
+- **Cyan = interactive.** If it's cyan, it can be clicked or is focused
+- **Violet = rare emphasis** (one per view max)
+- **Gradient `cyan → blue → violet`** = signature; **one element per view** (e.g. focused carousel card ring, QR ring)
+- **Never**: gradient text, gradient page backgrounds, coloured blobs
+
+### Glow rules
+- Glow only on the focused/active element
+- Max glow alpha **.25**; spread ≤ 40px
+- Any cursor-follow light: **≤ 4% opacity**, dull, no bright spotlight (reference review: tracking lights too intense)
+
+---
+
+## 5. Typography
+
+**Proposed, owner to confirm.** Three roles, max three families.
+
+| Role | Font | Notes |
+|---|---|---|
+| **Display / headings** | **Chakra Petch** (600–700) | Squared terminals: sci-fi, gaming and code feel, still readable at small sizes |
+| **Wordmark / big moments** | **Michroma** (optional) | Wide extended "sci-fi signage" look most people have seen (Eurostile-style); **≤ 3 words**, uppercase, logo/name only |
+| **Body** | **IBM Plex Sans** | Carbon-telemetry pick; neutral, very readable |
+| **Data labels / mono** | **IBM Plex Mono** | Small caps-style labels, hotkeys, metadata, code |
+
+- Self-host `.woff2` in `assets/fonts/` with `font-display: swap`; avoids a third-party request and load delay
+- **Avoid**: Inter, Space Grotesk, Poppins, Montserrat (default AI-site fonts)
+- Label style (from card): mono, `.72–.8rem`, `letter-spacing: .12–.14em`, uppercase, `--muted`
+- Scale: fluid `clamp()`; body ≥ 16px
+
+---
+
+## 6. Shape, space, grid
+
+| Item | Rule |
+|---|---|
+| Radius: **data/UI** (inputs, rows, tags, nav) | `4px`: carbon feel |
+| Radius: **cards** (carousel, project) | `14px`: soft edges ("card edges aren't sharp") |
+| Pills / fully round | Avoid except status dots |
+| Borders | 1px `--line`; hover → `--line-strong` |
+| Grid | Strict 8px spacing scale; content max width ~1120px |
+| Hairlines | Allowed as structure (carbon) but **not** wiki-style docs layout |
+| Background art | Card-page **circuit lines** at very low opacity; reusable as page texture |
+
+---
+
+## 7. Motion
+
+| Use | Duration | Easing |
+|---|---|---|
+| Info appear/disappear | **120–180ms** fade | `ease-out` |
+| Hover/focus | 120ms | `ease-out` |
+| Carousel snap | Spring-like: **drag, then flick** to centre | custom (see §9.1) |
+| Page load | ≤ 200ms, content visible immediately | none |
+
+- Fade, don't slide-in-from-below on every element
+- `prefers-reduced-motion`: disable autoscroll, snap instantly, no glow pulse
+
+---
+
+## 8. Unified shell
+
+### 8.1 Top line (every page)
+- **One contiguous bar**: `[DAN ▾] │ 🔍 search…`
+  - Left: **navbar button** with name/logo (placeholder **"DAN"**), must look clickable
+  - **Faded boundary** between nav button and search (no hard divider)
+  - Search starts with a small search icon; **blinking text cursor** when focused
+- **Navbar dropdown**: spills downward like a modern "File" menu
+  - Items = every subpage, plus **Home**
+  - While open: background **dims slightly**, page is **locked**; any outside click **only closes** it
+- **Search**:
+  - Focused by default; responds to any typing
+  - Results = **endless scrolling list of subpage links** (topics + their subpages)
+  - While searching: **hide current page, dim the rest**
+  - Clearing restores the nav view **at the remembered position**
+- **Hotkey hints**: faint, left-aligned, bullet list below the bar
+
+### 8.2 Keyboard map
+
+| Key | Action |
+|---|---|
+| `Space` | Focus search if not focused; **don't type the space** unless search was already focused; ignore leading spaces |
+| `Esc` (tap) | Toggle navbar dropdown |
+| `Esc` (hold 1s) | Clear search; show a small **radial progress ring above the search bar** while held |
+| `←` / `→` | Home: switch focused card instantly |
+| `Enter` | Home: open focused card's page |
+
+- Tap vs hold: start timer on `keydown`; release < 1s = tap, ≥ 1s = clear (no nav toggle)
+
+### 8.3 Footer (every page)
+- Mostly empty
+- **Bottom-left**: name + **email only**
+- **Bottom-right**: card-page **QR, small** (it's bright)
+- **Mobile**: QR bottom-centre, **even smaller**, name above
+- QR: tone down brightness (smaller size, dark padding ring; never full-white block at large size)
+
+---
+
+## 9. Page designs
+
+### 9.1 Home: master navpage (unique, owner's own)
+- Layout sized to one standard display: **above** (name only) / **carousel** / **below** (detail)
+- **Infinite looping card timeline**, one card per topic page (few cards, loops quickly)
+- Off-centre cards: **soft edges, fade out** with distance from centre
+- Click side card → auto-scroll it to centre
+- Touchpad/phone swipe = controlled scroll
+- **Below section**: full detail for the focused card; side cards get **one-line tagline max**; text aligned to its card
+- All info changes **fade in/out rapidly**
+- **Autoscroll** (toggle):
+  - Faint, small checkbox, **bottom-right of the centre card**
+  - Default **off**; `?autoscroll=true` defaults it on
+  - Only in left/right **10%** of width; speed ramps toward the edge, only fast **at** the edge
+  - No scroll when cursor is above/below the card band
+  - Near centre: **drag, then flick** so something always settles in the middle
+
+### 9.2 About: split sticky column
+- **Left (sticky)**: name, role line, section nav; **active item updates on scroll** (reference flaw to fix)
+- **Right (scroll)**: Experience → Skills → Traits → "See projects" link
+- Carbon-telemetry details: mono labels, data-like dates, strict alignment
+- Link to full CV/resume
+
+### 9.3 Projects: scrolling sections
+- Calm scroll, sectioned, minimal card use (reference strength)
+- **One unified card per project**, laid out left-to-right: image preview → text → links
+- **Image previews fade at the edges into the text** (mask gradient), no hard frame
+- No image → **typographic placeholder** (title as logo) and flag it to the owner
+- Ends on **call to action + contact form**
+
+### 9.4 Tools (NHS lookup)
+- Carbon "telemetry readout": labelled fields, mono values, clear status states
+- Every async action shows **idle / loading / failed / done**; never a blank element
+
+### 9.5 Games / Blog
+- Placeholder pages in unified shell; blog later = infinite scroll + search
+
+### 9.6 'Card'
+- Page should be renamed 'Connect'
+- Source of the palette; may adopt shared fonts/tokens
+- **Don't stray far** from its current look
+
+---
+
+## 10. No-JS fallback
+- Default HTML = **simple grid of cards** (one per topic/subpage), plain CSS
+- JS adds a class (e.g. `html.js`) and upgrades to carousel/search/nav dropdown
+- Nav must still work as plain links without JS
+
+---
+
+## 11. Preference Checklist
+
+**Don't use:**
+- Gradient headline text; purple-blue blobs; mesh backgrounds
+- Glassmorphism everywhere; heavy blur panels
+- Emoji as icons; sparkle ✨ icons
+- Generic 3-card "feature" grid with icons
+- Centred hero + two buttons + "Hi, I'm X 👋"
+- "Passionate developer" style copy; buzzword taglines
+- Fade-up-on-scroll for every element
+- Pill badges on everything; bento grids by default
+- Rounded-2xl + drop shadow on every box
+- Inter / Space Grotesk / Poppins defaults
+
+**Do use:**
+- Real evidence, dates and numbers in mono labels
+- Asymmetry where it helps (sticky column, aligned detail text)
+- One signature element per view (gradient ring)
+- Circuit-line texture from the card page
+- Terse copy in the owner's voice; bullets over prose
+
+| Reference style | Score | Keep | Avoid | Applies to |
+|---|---|---|---|---|
+| **Split sticky column portfolio** | 4/5 | Single scrollable page; well-contained info; CV history + full-resume link; project links beneath; blog at bottom | Bright cursor-tracking light; bright background; sidebar not tracking scroll position | About |
+| **Linear-style dark product site** | 4/5 | Scrolling layout; top bar; colour scheme; interactive section elements; limited card use; bottom CTA | Load fade too slow; professional but forgettable | Projects, top bar |
+| **Carbon telemetry (dark g100)** | liked | Plex Sans/Mono; square corners; strict grid; small mono data labels | Its light mode | Tokens, tools, labels |
+| **Monochrome system docs (Geist-like)** | 2/5 | Information delivery; contrast on black | Boring; **wiki-style layout unacceptable** | Contrast only |
+| **Light design-system docs / listing roundups** | 1/5 | — | Light mode flashbang | — |
+| **Academic template (al-folio-like)** | — | Professional | Dull; fine as landing, not as company page | — |
+| **University comms-lab guide** | 2/5 | Not bright | Stale, old-fashioned | — |
+| **Terminal-aesthetic personal page** | — | Cool personal feel | Not a company page | Optional flavour only |
+
+| Phrasing | Interpretation |
+|---|---|
+| "tactile, slick" | "Snappy 120–180ms fades, spring snap on carousel, immediate response to input; no laggy intros" |
+| "carbon telemetry" | "Mono uppercase labels, strict 8px grid, 4px radii on UI, data shown like instrument readouts" |
+| "Linear-like" | "Near-black, faint gradient border glow on focused element only, tight heading type, sectioned scroll, CTA at end" |
+| "split sticky" | "Sticky left column with scroll-spy nav; right column scrolls content" |
+| "tracking light too bright" | "If cursor light exists: ≤4% opacity, dull, darker background" |
+| "fade edges into text" | "CSS `mask-image` linear/radial gradient on preview images; no borders on images" |
