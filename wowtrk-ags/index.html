@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="../tokens.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);line-height:1.5}
-main{width:100%;max-width:420px;display:grid;gap:var(--space-4);padding:var(--space-5);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);line-height:1.5}
+main{width:calc(100% - 32px);max-width:420px;margin:var(--space-7) auto;display:grid;gap:var(--space-4);padding:var(--space-5);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md)}
 h1{margin:0;font-size:1.25rem}
 p{margin:0;color:var(--color-text-muted);font-size:var(--text-sm)}
 button{font:600 1rem var(--font-sans);padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-bg);cursor:pointer}
@@ -18,8 +18,46 @@ button:hover{background:var(--color-accent-hover)}
 button:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
 #msg:empty{display:none}
 </style>
+<link rel="stylesheet" href="/shell.css">
+<script src="/shell.js"></script>
 </head>
 <body>
+<!-- shell:top (DESIGN.md §8.1; source: shell/top.html, synced by scripts/sync_shell.py) -->
+<header class="shell-top">
+  <div class="shell-bar">
+    <details class="shell-nav">
+      <summary aria-label="Site menu">DAN<svg class="shell-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary>
+      <nav aria-label="Site">
+        <ul class="shell-menu">
+          <li><a href="/" data-keywords="home start main index">Home</a></li>
+          <li><a href="/about/" data-keywords="about bio cv resume experience skills">About</a></li>
+          <li><a href="/projects/" data-keywords="projects work portfolio tools">Projects</a>
+            <ul class="shell-sub">
+              <li><a href="/tools/icb_lookup/" data-keywords="nhs icb integrated care board postcode lookup tool">ICB lookup</a></li>
+              <li><a href="/tools/pcc_lookup/" data-keywords="nhs pcc prescribing cost centre gp postcode lookup tool">PCC lookup</a></li>
+              <li><a href="/event-sales-kit/" data-keywords="event sales kit badge expo demo crm">Event Sales Kit</a></li>
+            </ul>
+          </li>
+          <li><a href="/games/" data-keywords="games gamedev godot itch">Games</a></li>
+          <li><a href="/blog/" data-keywords="blog posts writing articles">Blog</a></li>
+          <li><a href="/connect/" data-keywords="connect contact card email linkedin vcf qr">Connect</a></li>
+        </ul>
+      </nav>
+    </details>
+    <div class="shell-search" role="search">
+      <svg class="shell-ring" viewBox="0 0 16 16" aria-hidden="true"><circle class="shell-ring-track" cx="8" cy="8" r="6"/><circle class="shell-ring-fill" cx="8" cy="8" r="6"/></svg>
+      <svg class="shell-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="search…" aria-label="Search site pages" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    </div>
+  </div>
+  <ul class="shell-hints" aria-hidden="true">
+    <li><kbd>Space</kbd> search</li>
+    <li><kbd>Esc</kbd> menu</li>
+    <li>hold <kbd>Esc</kbd> clear search</li>
+  </ul>
+  <div class="shell-results" aria-live="polite" hidden></div>
+</header>
+<!-- /shell:top -->
 <main>
   <h1>AGS study pack: data export</h1>
   <p>The study pack has been retired. Download the data it saved in this browser (name, leads, progress, saved login) as a CSV file.</p>
@@ -79,13 +117,24 @@ var WTKCSV=(function(){
 })();
 (function(){
   var msg=document.getElementById("msg");
-  var n=WTKCSV.rows().length;
-  msg.textContent=n?n+" saved entries found on this device.":"No saved data found in this browser.";
+  var n=WTKCSV.rows().length, pl=function(c){return c+(c===1?" entry":" entries")};
+  msg.textContent=n?pl(n)+" saved on this device.":"No saved data found in this browser.";
   document.getElementById("go").addEventListener("click",function(){
     var c=WTKCSV.download();
-    msg.textContent=c?"Exported "+c+" entries. Keep the file private: it holds your saved login.":"No saved data found; the file is empty.";
+    msg.textContent=c?"Exported "+pl(c)+". Keep the file private: it holds your saved login.":"No saved data found; the file is empty.";
   });
 })();
 </script>
+<!-- shell:footer (DESIGN.md §8.3; source: shell/footer.html, synced by scripts/sync_shell.py) -->
+<footer class="shell-footer">
+  <div class="shell-id">
+    <span class="shell-name">Daniel Newby</span>
+    <a class="shell-email" href="mailto:automation-integration-solutions@proton.me">automation-integration-solutions@proton.me</a>
+  </div>
+  <a class="shell-qr" href="/connect/" aria-label="Contact card">
+    <img src="/connect/qr.png" width="76" height="76" loading="lazy" alt="QR code linking to Daniel Newby's contact card (.vcf)">
+  </a>
+</footer>
+<!-- /shell:footer -->
 </body>
 </html>
