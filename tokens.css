@@ -1,21 +1,23 @@
 :root {
-  --color-bg: #12152A;
-  --color-bg-alt: #171B33;
-  --color-surface: #232A49;
-  --color-surface-2: #2E3661;
-  --color-surface-raised: #3A4472;
-  --color-border: #333C66;
+  /* Colours: DESIGN.md §4 (carbon + cyan). Old navy/amber dropped.
+     Names kept so existing pages/tools keep working; #25 replaces this file. */
+  --color-bg: #070b18;
+  --color-bg-alt: #0c1330;
+  --color-surface: rgba(12, 19, 48, 0.6);
+  --color-surface-2: #0c1330;
+  --color-surface-raised: #1b2a5c;
+  --color-border: #1b2a5c;
   --color-border-subtle: rgba(255, 255, 255, 0.08);
 
-  --color-text: #F2F4FA;
-  --color-text-muted: #AEB5D6;
-  --color-text-faint: #7C84AC;
+  --color-text: #eef2ff;
+  --color-text-muted: #93a0c8;
+  --color-text-faint: #5b6894;
 
-  --color-accent: #F2B544;
-  --color-accent-hover: #F7C669;
-  --color-accent-muted: rgba(242, 181, 68, 0.12);
+  --color-accent: #22d3ee;
+  --color-accent-hover: #67e8f9;
+  --color-accent-muted: rgba(34, 211, 238, 0.12);
 
-  --color-overlay-scrim: rgba(18, 21, 42, 0.85);
+  --color-overlay-scrim: rgba(7, 11, 24, 0.85);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -35,7 +37,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.28);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.35);
-  --shadow-focus: 0 0 0 3px rgba(242, 181, 68, 0.45);
+  --shadow-focus: 0 0 0 3px rgba(34, 211, 238, 0.25);
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
