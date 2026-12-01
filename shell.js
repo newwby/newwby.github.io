@@ -144,6 +144,10 @@
     };
 
     document.addEventListener('keydown', e => {
+      if (frame && modalOpen()) { // focus slipped out of the modal: Esc closes it, nothing else reacts
+        if (e.key === 'Escape') leaveConnect();
+        return;
+      }
       if (e.key === 'Escape') {
         e.preventDefault(); // also stops type=search clearing itself on tap
         if (escDown) return; // ignore auto-repeat
@@ -254,9 +258,68 @@
       });
     }
 
+    /* ---------- Connect modal (DESIGN.md §9.6) ----------
+       From an SPA page, /connect/ opens in an overlay iframe (keeps its own CSS isolated) and the
+       URL becomes /connect/. Its backdrop/Esc close it (Back does too); its Home button goes Home. */
+    const CONNECT = '/connect/';
+    let frame = null;
+    const modalOpen = () => root.classList.contains('shell-modal-open');
+
+    function openConnect(push = true) {
+      resetShell();
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.className = 'shell-modal';
+        frame.title = 'Contact card';
+        frame.src = CONNECT;
+        frame.addEventListener('load', () => {
+          frame.classList.add('is-loaded');
+          if (modalOpen()) frame.focus();
+        });
+        document.body.append(frame);
+      }
+      root.classList.add('shell-modal-open');
+      frame.focus();
+      if (push) {
+        history.replaceState({ ...history.state, y: window.scrollY }, '');
+        history.pushState({ connect: true }, '', CONNECT);
+      }
+    }
+
+    function closeConnect() {
+      if (!modalOpen()) return;
+      root.classList.remove('shell-modal-open');
+      if (window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+    }
+
+    function leaveConnect() {
+      if (history.state && history.state.connect) {
+        history.back(); // popstate closes it
+      } else {
+        closeConnect();
+        history.replaceState({ y: window.scrollY }, '', current);
+      }
+    }
+
+    window.addEventListener('message', e => {
+      if (!frame || e.source !== frame.contentWindow) return;
+      const what = e.data && e.data.connect;
+      if (what === 'close') leaveConnect();
+      if (what === 'home') {
+        closeConnect();
+        if (current === '/') {
+          history.replaceState({ y: 0 }, '', '/');
+          scrollToY(0);
+        } else {
+          go(new URL('/', location.href), { replace: true });
+        }
+      }
+    });
+
     // replace: swap the current history entry instead of adding one (y = scroll to restore)
     async function go(url, { push = true, replace = false, y = 0 } = {}) {
       const seq = ++navSeq;
+      closeConnect();
       const fromY = root.classList.contains('shell-searching') ? savedY : window.scrollY; // search scrolls to top
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       resetShell();
@@ -324,7 +387,13 @@
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin) return;
       const path = norm(a.pathname);
-      if (!SPA.has(current) || !SPA.has(path)) return; // tools and other pages load normally
+      if (!SPA.has(current)) return;                   // tools and other pages: no SPA
+      if (path === CONNECT) {
+        e.preventDefault();
+        openConnect();
+        return;
+      }
+      if (!SPA.has(path)) return;                      // tools load normally
       if (path === current && a.hash) return;          // in-page anchor: native
       e.preventDefault();
       if (path === current) {
@@ -340,7 +409,12 @@
       history.replaceState({ ...history.state, y: window.scrollY }, '');
       window.addEventListener('popstate', e => {
         const path = norm(location.pathname);
-        if (path === current) return; // hash change within the page
+        if (path === CONNECT) {
+          openConnect(false);
+          return;
+        }
+        closeConnect();
+        if (path === current) return; // hash change within the page, or the modal closing
         if (SPA.has(path)) go(new URL(location.href), { push: false, y: (e.state && e.state.y) || 0 });
         else location.reload();
       });
