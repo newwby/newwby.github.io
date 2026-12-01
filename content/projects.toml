@@ -2,7 +2,7 @@
 # Write [TBC: ...] anywhere to show a visible placeholder.
 # In lede and bullets: **text** = bold, [label](/path/) = link.
 
-lede = "Technical work only. Games live under [Games](/games/)."   # links/bold allowed
+lede = "Technical work only. Games live under [Games](https://dandoesgamedev.github.io/)."   # links/bold allowed
 
 # ---------- Groups and project cards ----------
 # Order here = order on page. Section numbers (01 /) are automatic.
