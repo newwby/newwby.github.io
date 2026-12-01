@@ -1,11 +1,14 @@
 # About page text. See content/README.md for how to edit.
 # Write [TBC: ...] anywhere to show a visible placeholder.
 
-role = "Automation & Integration"
-role_org = "A&I Solutions"
+role = "Automation & AI Integration Solutions"
+role_org = ""   # optional second line under the role; leave "" to hide
 
 # Full CV: set to a file path (e.g. "/assets/daniel-newby-cv.pdf") to turn on the link.
 cv_url = ""
+
+# ---------- 02 Skills: other skills (plain list, no evidence; e.g. coursework-level) ----------
+other_skills = ["SQL", "NumPy", "Matplotlib", "MATLAB", "Image processing"]
 
 # ---------- 02 Skills: writing (minor mention, one line) ----------
 writing = "Technical (Godoct) · report (Employer Award) · process guides (ADHD 360) · academic (UROS, dissertation) · marketing and product (content writing)"
@@ -34,7 +37,7 @@ bullets = [
 
 [[experience]]
 when = "[TBC: dates]"
-title = "Research placement [TBC: title]"
+title = "Research placement [TBC: CV wording]"
 org = "UROS"
 bullets = [
   "Academic writing; wrote a paper [TBC: title, status]",
@@ -95,6 +98,7 @@ evidence = "[TBC: dates, what you ran]"
 
 # ---------- 02 Skills: technical ----------
 # Order top → bottom by evidence. tier = "Published", "Coursework" or "Learning".
+# Skills you don't want to evidence go in other_skills (top of file) instead.
 # No C#, Java, C++.
 
 [[tech_skills]]
@@ -121,11 +125,6 @@ evidence = "Public repos; GitHub Foundations"
 name = "Data reporting"
 tier = "[TBC: tier]"
 evidence = "Spreadsheet systems for budgeting, tracking and automation"
-
-[[tech_skills]]
-name = "SQL; NumPy, Matplotlib"
-tier = "Coursework"
-evidence = "[TBC: module]; IBM SkillsBuild data + ML foundations"
 
 [[tech_skills]]
 name = "Interpretable text analysis"

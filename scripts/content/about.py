@@ -3,7 +3,9 @@ from sync_content import attr, esc
 
 
 def role(d):
-    return f'<p class="about-role">{esc(d["role"])}<span class="about-role-org">{esc(d["role_org"])}</span></p>'
+    org = d.get("role_org", "")
+    org_html = f'<span class="about-role-org">{esc(org)}</span>' if org else ""
+    return f'<p class="about-role">{esc(d["role"])}{org_html}</p>'
 
 
 def cv(d):
@@ -45,6 +47,10 @@ def tech_skills(d):
     return f'<dl class="skills">\n{items}\n</dl>'
 
 
+def other_skills(d):
+    return f'<p class="writing"><span class="label">Other</span>\n  {esc(" · ".join(d["other_skills"]))}\n</p>'
+
+
 def writing(d):
     return f'<p class="writing"><span class="label">Writing</span>\n  {esc(d["writing"])}\n</p>'
 
@@ -60,6 +66,7 @@ BLOCKS = {
     "about.experience": experience,
     "about.team_skills": team_skills,
     "about.tech_skills": tech_skills,
+    "about.other_skills": other_skills,
     "about.writing": writing,
     "about.traits": traits,
 }
