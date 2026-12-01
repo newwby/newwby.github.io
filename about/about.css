@@ -90,20 +90,6 @@
   font-size: var(--text-sm);
   color: var(--muted);
 }
-.xp-earlier { border-bottom: 0; }
-.earlier { list-style: none; margin: 0; padding: 0; }
-.earlier li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--s-2);
-  padding: var(--s-1) 0;
-  border-bottom: 1px dashed var(--line);
-  color: var(--muted);
-}
-.earlier li:last-child { border-bottom: 0; }
-.earlier strong { color: var(--text); font-weight: 600; }
-.earlier span { font-family: var(--font-mono); font-size: var(--text-sm); }
 
 /* Skills */
 .skills-group {
