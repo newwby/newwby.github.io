@@ -36,7 +36,7 @@ Home (master navpage: carousel)
 │   └── NHS Lookup (tool subpage)
 ├── Games      → placeholder / future redirect
 └── Blog       → placeholder (infinite scroll + search)
-Card           → standalone contact card (shares tokens)
+Connect           → standalone contact card (shares tokens)
 ```
 
 - **Every page**: unified top line (nav + search) + unified footer
@@ -46,7 +46,7 @@ Card           → standalone contact card (shares tokens)
 
 ## 4. Colour tokens
 
-Derived from the existing **card page** palette (owner likes it), pushed toward carbon.
+Derived from the existing **card page** (to be renamed 'Connect') palette (owner likes it), pushed toward carbon.
 
 | Token | Value | Use |
 |---|---|---|
@@ -103,7 +103,7 @@ Derived from the existing **card page** palette (owner likes it), pushed toward 
 | Borders | 1px `--line`; hover → `--line-strong` |
 | Grid | Strict 8px spacing scale; content max width ~1120px |
 | Hairlines | Allowed as structure (carbon) but **not** wiki-style docs layout |
-| Background art | Card-page **circuit lines** at low opacity; reusable as page texture |
+| Background art | Card-page **circuit lines** at very low opacity; reusable as page texture |
 
 ---
 
@@ -116,7 +116,7 @@ Derived from the existing **card page** palette (owner likes it), pushed toward 
 | Carousel snap | Spring-like: **drag, then flick** to centre | custom (see §9.1) |
 | Page load | ≤ 200ms, content visible immediately | none |
 
-- Fade, don't slide-in-from-below on every element (AI-slop tell)
+- Fade, don't slide-in-from-below on every element
 - `prefers-reduced-motion`: disable autoscroll, snap instantly, no glow pulse
 
 ---
@@ -196,7 +196,8 @@ Derived from the existing **card page** palette (owner likes it), pushed toward 
 ### 9.5 Games / Blog
 - Placeholder pages in unified shell; blog later = infinite scroll + search
 
-### 9.6 Card
+### 9.6 'Card'
+- Page should be renamed 'Connect'
 - Source of the palette; may adopt shared fonts/tokens
 - **Don't stray far** from its current look
 
@@ -209,7 +210,7 @@ Derived from the existing **card page** palette (owner likes it), pushed toward 
 
 ---
 
-## 11. Anti-slop checklist
+## 11. Preference Checklist
 
 **Don't use:**
 - Gradient headline text; purple-blue blobs; mesh backgrounds
@@ -230,10 +231,6 @@ Derived from the existing **card page** palette (owner likes it), pushed toward 
 - Circuit-line texture from the card page
 - Terse copy in the owner's voice; bullets over prose
 
----
-
-## 12. Reference review digest (anonymised)
-
 | Reference style | Score | Keep | Avoid | Applies to |
 |---|---|---|---|---|
 | **Split sticky column portfolio** | 4/5 | Single scrollable page; well-contained info; CV history + full-resume link; project links beneath; blog at bottom | Bright cursor-tracking light; bright background; sidebar not tracking scroll position | About |
@@ -245,22 +242,11 @@ Derived from the existing **card page** palette (owner likes it), pushed toward 
 | **University comms-lab guide** | 2/5 | Not bright | Stale, old-fashioned | — |
 | **Terminal-aesthetic personal page** | — | Cool personal feel | Not a company page | Optional flavour only |
 
-### Translating reviews into prompts
-
-| Owner phrase | Prompt it as |
+| Phrasing | Interpretation |
 |---|---|
 | "tactile, slick" | "Snappy 120–180ms fades, spring snap on carousel, immediate response to input; no laggy intros" |
-| "not AI slop" | "Follow DESIGN.md §11; no gradient text, blobs, emoji icons or default fonts" |
 | "carbon telemetry" | "Mono uppercase labels, strict 8px grid, 4px radii on UI, data shown like instrument readouts" |
 | "Linear-like" | "Near-black, faint gradient border glow on focused element only, tight heading type, sectioned scroll, CTA at end" |
 | "split sticky" | "Sticky left column with scroll-spy nav; right column scrolls content" |
 | "tracking light too bright" | "If cursor light exists: ≤4% opacity, dull, darker background" |
 | "fade edges into text" | "CSS `mask-image` linear/radial gradient on preview images; no borders on images" |
-
----
-
-## 13. Open decisions
-
-- [ ] Confirm font pairing (§5): Chakra Petch + Plex Sans + Plex Mono (+ optional Michroma wordmark)
-- [ ] Logo/wordmark to replace "DAN" placeholder
-- [ ] Contact form transport: `mailto:` composition (no backend) vs form service
