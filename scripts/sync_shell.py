@@ -30,7 +30,7 @@ def main():
 
     for page in sorted(ROOT.rglob("*.html")):
         rel = page.relative_to(ROOT)
-        if rel.parts[0] in ("shell", ".git"):
+        if rel.parts[0] in ("shell", ".git", ".claude"):
             continue
         text = page.read_text()
         if "<!-- shell:" not in text:
