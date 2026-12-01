@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#070b18">
+    <meta name="description" content="Daniel Newby: experience, skills and traits.">
     <title>About · Daniel Newby</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="/base.css">
+    <link rel="stylesheet" href="/page.css">
+    <link rel="stylesheet" href="/about/about.css">
 <link rel="stylesheet" href="/shell.css">
 <script src="/shell.js"></script>
+    <script src="/about/about.js" defer></script>
 </head>
 
-<body>
+<body class="circuit-bg">
 <!-- shell:top (DESIGN.md §8.1; source: shell/top.html, synced by scripts/sync_shell.py) -->
 <header class="shell-top">
   <div class="shell-bar">
@@ -50,10 +54,210 @@
 </header>
 <!-- /shell:top -->
 
-  <main id="body_header_block">
-    <h1>About</h1>
-    <span class="hero_accent_rule" aria-hidden="true"></span>
-    <p class="placeholder_note">Coming soon</p>
+  <main class="page about">
+    <aside class="about-side">
+      <div class="about-side-inner">
+        <span class="label">About</span>
+        <h1 class="about-name">Daniel Newby</h1>
+        <!-- TODO(owner): confirm role line. Current text is the TITLE/ORG from connect/daniel-newby.vcf. -->
+        <p class="about-role">Automation &amp; Integration<span class="about-role-org">A&amp;I Solutions</span></p>
+
+        <nav class="about-nav" aria-label="On this page">
+          <ol>
+            <li><a href="#experience"><span class="idx">01</span>Experience</a></li>
+            <li><a href="#skills"><span class="idx">02</span>Skills</a></li>
+            <li><a href="#traits"><span class="idx">03</span>Traits</a></li>
+            <li><a href="#more"><span class="idx">04</span>Projects</a></li>
+          </ol>
+        </nav>
+
+        <div class="about-links">
+          <!-- TODO(owner): add the full CV file (e.g. /assets/daniel-newby-cv.pdf) and turn this into a link. -->
+          <span class="about-cv">Full CV <span class="tbc">[TBC: CV file]</span></span>
+          <a class="arrow-link" href="/connect/">Contact card</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="about-main">
+
+      <!-- ========== 01 Experience: employment only (no side projects, no LCASTOR) ========== -->
+      <section id="experience" class="about-section" aria-labelledby="experience-h">
+        <h2 id="experience-h" class="section-label label"><span class="idx">01 /</span>Experience</h2>
+
+        <!-- TODO(owner): dates for every role. Data-like format, e.g. 2024-06 → 2024-09. -->
+        <article class="xp">
+          <p class="xp-when label"><span class="tbc">[TBC: dates]</span></p>
+          <div class="xp-body">
+            <h3>Intern <span class="tbc">[TBC: title]</span></h3>
+            <p class="xp-org">Vicon · EPSURIS / L-CAS</p>
+            <!-- TODO(owner): 2–4 bullets on what you did at Vicon. -->
+            <ul class="ticks">
+              <li>Technical writing <span class="tbc">[TBC: what, for whom]</span></li>
+              <li><span class="tbc">[TBC: role summary]</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp">
+          <p class="xp-when label"><span class="tbc">[TBC: dates]</span></p>
+          <div class="xp-body">
+            <h3>Research placement <span class="tbc">[TBC: title]</span></h3>
+            <p class="xp-org">UROS</p>
+            <!-- TODO(owner): project title + what the paper covered. -->
+            <ul class="ticks">
+              <li>Academic writing; wrote a paper <span class="tbc">[TBC: title, status]</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TODO(owner): confirm A&I Solutions belongs under employment (taken from the VCF ORG/TITLE). -->
+        <article class="xp">
+          <p class="xp-when label"><span class="tbc">[TBC: dates]</span></p>
+          <div class="xp-body">
+            <h3>Automation &amp; Integration</h3>
+            <p class="xp-org">A&amp;I Solutions · self-employed <span class="tbc">[TBC]</span></p>
+            <ul class="ticks">
+              <li><span class="tbc">[TBC: what you deliver]</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp">
+          <p class="xp-when label"><span class="tbc">[TBC: dates]</span></p>
+          <div class="xp-body">
+            <h3>Risk Assessment Administrator</h3>
+            <p class="xp-org">ADHD 360</p>
+            <ul class="ticks">
+              <li>Screened patient referrals in Zendesk; flagged high-risk patients for priority</li>
+              <li>Onboarded patients to internal systems; managed profiles and documents</li>
+              <li>Handled risk communications with healthcare providers and patients</li>
+              <li>Kept to QA protocols, data protection and company policy</li>
+              <li>Wrote process guides</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp">
+          <p class="xp-when label"><span class="tbc">[TBC: dates]</span></p>
+          <div class="xp-body">
+            <h3>Content Writer</h3>
+            <p class="xp-org">Freelance</p>
+            <ul class="ticks">
+              <li>Self-managed research and web copy, written to spec</li>
+              <li>Ran A/B content tests; recommended what to deploy</li>
+              <li>Technical, product and entertainment writing</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TODO(owner): keep or drop these older roles (from the removed cv/ pages). Dates needed if kept. -->
+        <div class="xp xp-earlier">
+          <p class="xp-when label">Earlier</p>
+          <div class="xp-body">
+            <ul class="earlier">
+              <li><strong>Software Developer</strong><span>Adaptive Applications</span></li>
+              <li><strong>Web Designer &amp; IT Solutions</strong><span>Freelance</span></li>
+              <li><strong>Web Database Manager</strong><span>Demon FM</span></li>
+              <li><strong>Student Representative &amp; Manager</strong><span>De Montfort Students' Union</span></li>
+              <li><strong>IT &amp; Digital Art Technician</strong><span>Screens Printing</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 02 Skills: team/working first, then technical by evidence tier ========== -->
+      <section id="skills" class="about-section" aria-labelledby="skills-h">
+        <h2 id="skills-h" class="section-label label"><span class="idx">02 /</span>Skills</h2>
+
+        <h3 class="skills-group">Team &amp; working</h3>
+        <!-- TODO(owner): one terse line per item on HOW it is evidenced, in your words. -->
+        <dl class="skills">
+          <div class="skill">
+            <dt>Lincoln Employer Award</dt>
+            <dd><span class="tbc">[TBC: how evidenced]</span></dd>
+          </div>
+          <div class="skill">
+            <dt>TSE</dt>
+            <dd><span class="tbc">[TBC: what it is, your role]</span></dd>
+          </div>
+          <div class="skill">
+            <dt>Project management</dt>
+            <dd><span class="tbc">[TBC: evidence]</span></dd>
+          </div>
+          <div class="skill">
+            <dt>Scheduling</dt>
+            <dd><span class="tbc">[TBC: evidence]</span></dd>
+          </div>
+          <div class="skill">
+            <dt>Industry secretary, CSS</dt>
+            <dd><span class="tbc">[TBC: dates, what you ran]</span></dd>
+          </div>
+        </dl>
+
+        <h3 class="skills-group">Technical <span class="skills-key label">by evidence: published → coursework → learning</span></h3>
+        <dl class="skills">
+          <div class="skill">
+            <dt>HTML, CSS, JavaScript <span class="tier label">Published</span></dt>
+            <dd>This site; NHS lookup tools; Event Sales Kit</dd>
+          </div>
+          <div class="skill">
+            <dt>Python, pandas <span class="tier label">Published</span></dt>
+            <dd>Scraper that builds the CCG → ICB table behind the ICB lookup</dd>
+          </div>
+          <div class="skill">
+            <dt>Godot, GDScript <span class="tier label">Published</span></dt>
+            <dd>Games on itch.io; Godot Prototyping Framework</dd>
+          </div>
+          <div class="skill">
+            <dt>Git, GitHub <span class="tier label">Published</span></dt>
+            <dd>Public repos; GitHub Foundations</dd>
+          </div>
+          <!-- TODO(owner): confirm tier + evidence for data reporting (replaces "spreadsheet specialist"). -->
+          <div class="skill">
+            <dt>Data reporting <span class="tier label"><span class="tbc">[TBC: tier]</span></span></dt>
+            <dd>Spreadsheet systems for budgeting, tracking and automation</dd>
+          </div>
+          <!-- TODO(owner): confirm tier (from old CV skills list) and which modules evidence these. -->
+          <div class="skill">
+            <dt>SQL; NumPy, Matplotlib <span class="tier label">Coursework</span></dt>
+            <dd><span class="tbc">[TBC: module]</span>; IBM SkillsBuild data + ML foundations</dd>
+          </div>
+          <div class="skill">
+            <dt>Interpretable text analysis <span class="tier label">Learning</span></dt>
+            <dd>Dissertation, in progress <span class="tbc">[TBC: methods/tools]</span></dd>
+          </div>
+        </dl>
+
+        <!-- Writing: minor mention only -->
+        <p class="writing"><span class="label">Writing</span>
+          Technical (Godoct) · report (Employer Award) · process guides (ADHD 360) · academic (UROS, dissertation) · marketing and product (content writing)
+        </p>
+      </section>
+
+      <!-- ========== 03 Traits: from the PhD presentation script ========== -->
+      <section id="traits" class="about-section" aria-labelledby="traits-h">
+        <h2 id="traits-h" class="section-label label"><span class="idx">03 /</span>Traits</h2>
+        <!-- TODO(owner): replace with the soft skills from your PhD presentation script (3–6 bullets). -->
+        <ul class="ticks traits">
+          <li><span class="tbc">[TBC: trait from PhD presentation script]</span></li>
+          <li><span class="tbc">[TBC: trait]</span></li>
+          <li><span class="tbc">[TBC: trait]</span></li>
+          <li><span class="tbc">[TBC: trait]</span></li>
+        </ul>
+      </section>
+
+      <!-- ========== 04 See more ========== -->
+      <section id="more" class="about-section about-more" aria-labelledby="more-h">
+        <h2 id="more-h" class="section-label label"><span class="idx">04 /</span>Projects</h2>
+        <a class="more-card card" href="/projects/">
+          <span class="more-title">See projects</span>
+          <span class="more-sub">Technical writing, research, tools and frameworks</span>
+          <span class="arrow-link more-go">/projects/</span>
+        </a>
+      </section>
+
+    </div>
   </main>
 
 <!-- shell:footer (DESIGN.md §8.3; source: shell/footer.html, synced by scripts/sync_shell.py) -->
