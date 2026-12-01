@@ -1,5 +1,13 @@
 """Home page blocks (content/home.toml)."""
+from urllib.parse import urlparse
+
 from sync_content import attr, esc
+
+
+def shown(href):
+    """Card path label: site paths as-is, external links as their host + arrow."""
+    host = urlparse(href).netloc
+    return f"{host} \u2197" if host else href
 
 
 def name(d):
@@ -13,7 +21,7 @@ def cards(d):
     for i, c in enumerate(items, 1):
         out.append(f"""<li class="deck-item">
   <a class="deck-card card" href="{attr(c['href'])}" draggable="false">
-    <span class="deck-meta" aria-hidden="true"><span>{i:02d} / {total:02d}</span><span>{esc(c['href'])}</span></span>
+    <span class="deck-meta" aria-hidden="true"><span>{i:02d} / {total:02d}</span><span>{esc(shown(c['href']))}</span></span>
     <h2 class="deck-title">{esc(c['title'])}</h2>
   </a>
   <div class="deck-info">
