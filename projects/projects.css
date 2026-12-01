@@ -1,0 +1,165 @@
+/* Projects: calm sectioned scroll, one unified card per project (DESIGN.md §9.3). Tokens only. */
+
+.proj-group { margin-bottom: var(--s-7); }
+
+/* Card: preview → text → links, left to right */
+.proj {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 184px;
+  align-items: stretch;
+  min-height: 184px;
+  overflow: hidden;
+}
+.proj + .proj { margin-top: var(--s-2); }
+
+/* Preview: no frame; edges fade into the text via mask */
+.proj-preview {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%);
+          mask-image: linear-gradient(90deg, #000 55%, transparent 100%);
+}
+.proj-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.85;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.proj:hover .proj-preview img { opacity: 1; }
+
+/* No image: typographic placeholder, title as logo */
+.proj-type {
+  display: flex;
+  align-items: center;
+  padding: var(--s-3);
+  background: url("/assets/circuit.svg") center / 520px auto no-repeat, var(--bg-2);
+}
+.proj-type span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--line-strong);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.proj:hover .proj-type span { color: var(--muted); }
+
+.proj-text { padding: var(--s-3) var(--s-3) var(--s-3) var(--s-1); }
+.proj-meta { margin: 0 0 var(--s-half); }
+.proj-text h3 { margin: 0 0 var(--s-1); font-size: var(--text-xl); }
+.proj-text .ticks { font-size: var(--text-sm); }
+
+.proj-links {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-1);
+  border-left: 1px solid var(--line);
+}
+.proj-nolink { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
+
+/* ---------- CTA + form ---------- */
+.cta {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--s-5);
+  padding: var(--s-5);
+  background: var(--bg-2);
+}
+.cta h2 { margin: var(--s-1) 0 var(--s-2); font-size: var(--text-3xl); }
+.cta-direct { margin: var(--s-3) 0 0; display: flex; flex-direction: column; gap: var(--s-half); }
+.cta-direct a { font-family: var(--font-mono); font-size: var(--text-sm); overflow-wrap: anywhere; }
+
+.cta-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  align-content: start;
+}
+.field { display: flex; flex-direction: column; gap: var(--s-half); min-width: 0; }
+.field-wide { grid-column: 1 / -1; }
+
+.cta-form input,
+.cta-form select,
+.cta-form textarea {
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: var(--text-base);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ui);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.cta-form textarea { resize: vertical; min-height: 128px; }
+.cta-form select { appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: var(--s-4);
+}
+.cta-form input:hover,
+.cta-form select:hover,
+.cta-form textarea:hover { border-color: var(--line-strong); }
+.cta-form input:focus,
+.cta-form select:focus,
+.cta-form textarea:focus { outline: none; border-color: var(--cyan); }
+
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+.cta-form button {
+  padding: 10px var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  border: 1px solid var(--cyan);
+  border-radius: var(--radius-ui);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.cta-form button:hover { background: var(--cyan); color: var(--bg); }
+.form-note { margin: 0; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
+
+/* ---------- Narrow ---------- */
+@media (max-width: 900px) {
+  .proj { grid-template-columns: 200px minmax(0, 1fr); }
+  .proj-links {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--s-1) var(--s-3);
+    padding: var(--s-2) var(--s-3);
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .cta { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+}
+
+@media (max-width: 600px) {
+  .proj { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  /* Stacked: preview fades down into the text */
+  .proj-preview {
+    height: 104px;
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  }
+  .proj-text { padding: var(--s-1) var(--s-3) var(--s-2); }
+  .proj-group { margin-bottom: var(--s-6); }
+  .cta { padding: var(--s-3); }
+  .cta-form { grid-template-columns: minmax(0, 1fr); }
+}
