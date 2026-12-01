@@ -41,6 +41,8 @@ Connect           → standalone contact card (shares tokens)
 
 - **Every page**: unified top line (nav + search) + unified footer
 - **`?main=true`**: hide top line + footer; lay out as if they don't exist
+- **Per-page default**: a page may hide the shell by default with `<html data-main="true">` (currently **Connect** only); `?main=false` overrides and shows it
+- **Subpages** = About, Projects, Games, Blog, Connect. Tools and Event Sales Kit sit **under Projects** (search only, not in the dropdown)
 
 ---
 
@@ -137,6 +139,10 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
   - While searching: **hide current page, dim the rest**
   - Clearing restores the nav view **at the remembered position**
 - **Hotkey hints**: faint, left-aligned, bullet list below the bar
+- **Implementation**: `shell.css` + `shell.js` at root; markup copied into each page between `<!-- shell:top -->` / `<!-- shell:footer -->` markers (edit all copies together)
+  - Dropdown = `<details>`, so nav works as plain links without JS; search, hints and results need JS
+  - Search index = the dropdown's own links (+ `data-keywords`); sub-pages live in a hidden nested `.shell-sub` list
+  - Search auto-focus and hotkey hints are skipped on touch devices (no keyboard; avoids popping the on-screen keyboard)
 
 ### 8.2 Keyboard map
 
