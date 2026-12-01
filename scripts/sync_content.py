@@ -32,10 +32,10 @@ def esc(text):
     out, last = [], 0
     text = str(text)
     for m in TBC.finditer(text):
-        out.append(html.escape(text[last:m.start()]))
-        out.append('<span class="tbc">%s</span>' % html.escape(m.group(0)))
+        out.append(html.escape(text[last:m.start()], quote=False))
+        out.append('<span class="tbc">%s</span>' % html.escape(m.group(0), quote=False))
         last = m.end()
-    out.append(html.escape(text[last:]))
+    out.append(html.escape(text[last:], quote=False))
     return "".join(out)
 
 
