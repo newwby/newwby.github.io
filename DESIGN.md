@@ -46,7 +46,7 @@ Connect           → standalone contact card (shares tokens)
 
 ## 4. Colour tokens
 
-Derived from the existing **card page** (to be renamed 'Connect') palette (owner likes it), pushed toward carbon.
+Derived from the existing **Connect page** (formerly 'card') palette (owner likes it), pushed toward carbon.
 
 | Token | Value | Use |
 |---|---|---|
@@ -196,8 +196,8 @@ Derived from the existing **card page** (to be renamed 'Connect') palette (owner
 ### 9.5 Games / Blog
 - Placeholder pages in unified shell; blog later = infinite scroll + search
 
-### 9.6 'Card'
-- Page should be renamed 'Connect'
+### 9.6 Connect
+- Renamed 'Connect': lives at `connect/`; old `/card/` redirects there
 - Source of the palette; may adopt shared fonts/tokens
 - **Don't stray far** from its current look
 
