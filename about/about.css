@@ -169,3 +169,4 @@
   .more-card { grid-template-columns: minmax(0, 1fr); padding: var(--s-3); }
   .more-go { grid-column: 1; grid-row: auto; }
 }
+.xp-when .nw { white-space: nowrap; }

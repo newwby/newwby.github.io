@@ -14,12 +14,17 @@ def cv(d):
     return '<span class="about-cv">Full CV <span class="tbc">[TBC: CV file]</span></span>'
 
 
+def _when(text):
+    # Each word unbreakable so "2026-07" never splits at its hyphen; lines break at spaces only.
+    return " ".join(f'<span class="nw">{esc(w)}</span>' for w in str(text).split())
+
+
 def experience(d):
     out = []
     for x in d["experience"]:
         lis = "\n".join(f"      <li>{esc(b)}</li>" for b in x.get("bullets", []))
         out.append(f"""<article class="xp">
-  <p class="xp-when label">{esc(x['when'])}</p>
+  <p class="xp-when label">{_when(x['when'])}</p>
   <div class="xp-body">
     <h3>{esc(x['title'])}</h3>
     <p class="xp-org">{esc(x['org'])}</p>
