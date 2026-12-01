@@ -139,7 +139,11 @@ html:not([data-main="true"]) body:has(> .shell-footer) > * {
   color: var(--color-accent);
   outline: none;
 }
+.shell-menu a[href^="http"]::after { content: "\2197"; } /* external: arrow, not the full URL */
 .shell-menu a[aria-current="page"] { color: var(--color-accent); }
+/* Hotkey hint: first letter of each page jumps there while the menu is open (JS, keyboard only) */
+.shell-label { display: inline-block; }
+.js .shell-label::first-letter { text-decoration: underline; text-underline-offset: 3px; }
 .shell-menu a[aria-current="page"]::after { color: var(--color-accent); }
 /* Sub-pages are search-only; the dropdown lists top-level pages */
 .shell-sub { display: none; }
@@ -217,8 +221,9 @@ html.js:has(.shell-nav[open]) { overflow: hidden; }
   stroke-dasharray: 37.7;
   stroke-dashoffset: 37.7;
 }
-html.shell-holding .shell-ring { opacity: 1; }
-html.shell-holding .shell-ring-fill { animation: shell-ring 1s linear forwards; }
+/* Hidden for the first 0.1s (so a quick Esc tap for the menu shows nothing), then fades in over 0.1s */
+html.shell-holding .shell-ring { opacity: 1; transition: opacity 100ms linear 100ms; }
+html.shell-holding .shell-ring-fill { animation: shell-ring 0.5s linear forwards; }
 
 /* Hotkey hints */
 .shell-hints {
@@ -295,6 +300,7 @@ html:not(.js) .shell-bar { width: max-content; }
 /* Touch: no keyboard, no hints */
 @media (hover: none) {
   .shell-hints { display: none; }
+  .js .shell-label::first-letter { text-decoration: none; }
 }
 
 /* ---------- Footer ---------- */
