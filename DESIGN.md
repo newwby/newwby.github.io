@@ -34,7 +34,7 @@ Home (master navpage: carousel)
 ├── About      → recruiter-scannable bio      (split sticky column)
 ├── Projects   → serious technical work + CTA (scrolling sections)
 │   └── NHS Lookup (tool subpage)
-├── Games      → placeholder / future redirect
+├── Games      → redirects to dandoesgamedev.github.io (games are search-only sub-items)
 └── Blog       → placeholder (infinite scroll + search)
 Connect           → standalone contact card (shares tokens)
 ```
@@ -200,7 +200,8 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 - Every async action shows **idle / loading / failed / done**; never a blank element
 
 ### 9.5 Games / Blog
-- Placeholder pages in unified shell; blog later = infinite scroll + search
+- **Games**: `/games/` redirects to dandoesgamedev.github.io; each game is a search-only sub-item in `shell/top.html`
+- **Blog**: placeholder in unified shell; later = infinite scroll + search
 
 ### 9.6 Connect
 - Renamed 'Connect': lives at `connect/`; old `/card/` redirects there
