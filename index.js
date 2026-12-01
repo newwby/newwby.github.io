@@ -7,6 +7,8 @@
   if (!deck) return;
 
   const root = document.documentElement;
+  // SPA: global listeners end when shell.js swaps this page out (DESIGN.md §8.4)
+  const signal = window.shellPage && window.shellPage.signal;
   const items = [...deck.querySelectorAll('.deck-item')];
   const cards = items.map(it => it.querySelector('.deck-card'));
   const N = items.length;
@@ -90,7 +92,7 @@
       }
     }
     render();
-    raf = mode === 'idle' ? 0 : requestAnimationFrame(tick);
+    raf = mode === 'idle' || (signal && signal.aborted) ? 0 : requestAnimationFrame(tick);
   }
 
   function run() {
@@ -259,9 +261,9 @@
     if (e.pointerType !== 'mouse') return;
     cursor = { x: e.clientX, y: e.clientY };
     maybeAuto();
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => { cursor = null; });
-  window.addEventListener('blur', () => { cursor = null; });
+  }, { passive: true, signal });
+  document.addEventListener('mouseleave', () => { cursor = null; }, { signal });
+  window.addEventListener('blur', () => { cursor = null; }, { signal });
 
   if (autoBox) {
     autoBox.checked = new URLSearchParams(location.search).get('autoscroll') === 'true';
@@ -283,12 +285,12 @@
     }
     e.preventDefault();
     if (e.key === 'Enter') {
-      location.href = cards[focus].href;
+      cards[focus].click(); // a click, so shell.js can load it in place
       return;
     }
     jump(e.key === 'ArrowRight' ? 1 : -1);
     if (t.closest && t.closest('.deck-card')) cards[focus].focus({ preventScroll: true });
-  });
+  }, { signal });
 
   // Tabbing onto a card centres it
   deck.addEventListener('focusin', e => {
@@ -298,7 +300,7 @@
     if (i !== focus) jumpTo(i);
   });
 
-  window.addEventListener('resize', () => { measure(); render(); });
+  window.addEventListener('resize', () => { measure(); render(); }, { signal });
 
   measure();
   render();

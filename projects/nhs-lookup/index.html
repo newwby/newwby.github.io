@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <title>NHS Lookup · Daniel Newby</title>
+  <meta name="description" content="Look up the Integrated Care Board and Prescribing Cost Centre codes for a UK postcode.">
+  <!-- Open Graph: link previews (WhatsApp, Discord, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daniel Newby's Portfolio">
+  <meta property="og:title" content="NHS Lookup">
+  <meta property="og:description" content="Integrated Care Board and Prescribing Cost Centre codes by postcode.">
+  <meta property="og:url" content="https://newwby.github.io/projects/nhs-lookup/">
+  <meta property="og:image" content="https://newwby.github.io/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daniel Newby's portfolio homepage">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="nhs_lookup.css">
+<link rel="stylesheet" href="/shell.css">
+<script src="/shell.js"></script>
+</head>
+
+<body>
+<!-- shell:top (DESIGN.md §8.1; source: shell/top.html, synced by scripts/sync_shell.py) -->
+<header class="shell-top">
+  <div class="shell-bar">
+    <details class="shell-nav">
+      <summary aria-label="Site menu">DAN<svg class="shell-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary>
+      <nav aria-label="Site">
+        <ul class="shell-menu">
+          <li><a href="/" data-keywords="home start main index"><span class="shell-label">Home</span></a></li>
+          <li><a href="/about/" data-keywords="about bio cv resume experience skills"><span class="shell-label">About</span></a></li>
+          <li><a href="/projects/" data-keywords="projects work portfolio tools"><span class="shell-label">Projects</span></a>
+            <ul class="shell-sub">
+              <li><a href="/projects/nhs-lookup/" data-keywords="nhs icb integrated care board pcc prescribing cost centre gp postcode lookup tool">NHS lookup</a></li>
+              <li><a href="/projects/event-sales-kit/" data-keywords="event sales kit badge expo demo crm">Event Sales Kit</a></li>
+            </ul>
+          </li>
+          <li><a href="https://dandoesgamedev.github.io/" data-keywords="games gamedev godot itch"><span class="shell-label">Games</span></a>
+            <ul class="shell-sub">
+              <li><a href="https://dandoesgamedev.github.io/bullet-in-the-dark/" data-keywords="bullet in the dark bitd game multiplayer party shooter npc crowd play">Bullet In The Dark</a></li>
+              <li><a href="https://dandoesgamedev.github.io/tumbits/" data-keywords="tumbits game puzzle walker burrow lemmings play">Tumbits</a></li>
+            </ul>
+          </li>
+          <li><a href="/blog/" data-keywords="blog posts writing articles"><span class="shell-label">Blog</span></a></li>
+          <li><a href="/connect/" data-keywords="connect contact card email linkedin vcf qr"><span class="shell-label">Connect</span></a></li>
+        </ul>
+      </nav>
+    </details>
+    <div class="shell-search" role="search">
+      <svg class="shell-ring" viewBox="0 0 16 16" aria-hidden="true"><circle class="shell-ring-track" cx="8" cy="8" r="6"/><circle class="shell-ring-fill" cx="8" cy="8" r="6"/></svg>
+      <svg class="shell-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="search…" aria-label="Search site pages" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    </div>
+  </div>
+  <ul class="shell-hints" aria-hidden="true">
+    <li><kbd>Space</kbd> search</li>
+    <li><kbd>Esc</kbd> menu</li>
+    <li>hold <kbd>Esc</kbd> clear search</li>  </ul>
+  <div class="shell-results" aria-live="polite" hidden></div>
+</header>
+<!-- /shell:top -->
+  <main class="lookup">
+    <header class="lookup-head">
+      <p class="label">Tools / NHS</p>
+      <h1>NHS lookup</h1>
+      <p class="lede">Integrated Care Board and nearest Prescribing Cost Centre codes for a postcode.</p>
+    </header>
+
+    <form id="lookup-form" class="lookup-form" novalidate>
+      <label class="label" for="postcode">Postcode</label>
+      <div class="lookup-row">
+        <input type="text" id="postcode" name="postcode" placeholder="e.g. SW1A 2AA" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" required autofocus>
+        <button type="submit">Search</button>
+      </div>
+      <div class="toggles">
+        <label class="toggle">
+          <input type="checkbox" id="pcc-toggle" role="switch" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span class="label">PCC lookup</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="gp-toggle" role="switch" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span class="label">GP practices only</span>
+        </label>
+      </div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </form>
+
+    <noscript><p class="note">This tool needs JavaScript to query postcodes.io and the NHS ODS API.</p></noscript>
+
+    <section id="area-panel" class="panel" data-state="idle" aria-labelledby="area-title">
+      <div class="panel-head">
+        <h2 id="area-title" class="label">ICB / area</h2>
+        <span class="status">idle</span>
+      </div>
+      <div class="readout" aria-live="polite"></div>
+    </section>
+
+    <section id="pcc-panel" class="panel" data-state="idle" aria-labelledby="pcc-title">
+      <div class="panel-head">
+        <h2 id="pcc-title" class="label">Nearest prescribing cost centres</h2>
+        <span class="status">idle</span>
+      </div>
+      <div class="readout" aria-live="polite"></div>
+    </section>
+
+    <p class="credits label">Data: postcodes.io · NHS ODS ORD API</p>
+  </main>
+  <script src="nhs_lookup.js"></script>
+<!-- shell:footer (DESIGN.md §8.3; source: shell/footer.html, synced by scripts/sync_shell.py) -->
+<footer class="shell-footer">
+  <div class="shell-id">
+    <span class="shell-name">Daniel Newby</span>
+    <a class="shell-email" href="mailto:automation-integration-solutions@proton.me">automation-integration-solutions@proton.me</a>
+  </div>
+  <a class="shell-qr" href="/connect/" aria-label="Contact card">
+    <img src="/connect/qr.png" width="76" height="76" loading="lazy" alt="QR code linking to Daniel Newby's contact card (.vcf)">
+  </a>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

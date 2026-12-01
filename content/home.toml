@@ -17,7 +17,7 @@ detail = "Builds and how they work. NHS postcode lookups, Event Sales Kit."
 
 [[cards]]
 title = "Games"
-href = "/games/"
+href = "https://dandoesgamedev.github.io/"
 tagline = "Made in Godot"
 detail = "Solo-built games, made in Godot and released on itch.io."
 

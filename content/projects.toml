@@ -2,7 +2,7 @@
 # Write [TBC: ...] anywhere to show a visible placeholder.
 # In lede and bullets: **text** = bold, [label](/path/) = link.
 
-lede = "Technical work only. Games live under [Games](/games/)."   # links/bold allowed
+lede = "Technical work only. Games live under [Games](https://dandoesgamedev.github.io/)."   # links/bold allowed
 
 # ---------- Groups and project cards ----------
 # Order here = order on page. Section numbers (01 /) are automatic.
@@ -76,7 +76,7 @@ title = "Software"
     "Python scraper builds the CCG → ICB table from the NHS SBS list",
     "**PCC:** Prescribing Cost Centre lookup with a separate back end",
   ]
-  links = [ { label = "Open tool", href = "/tools/nhs-lookup/" } ]
+  links = [ { label = "Open tool", href = "/projects/nhs-lookup/" } ]
 
   [[groups.projects]]
   image = "/assets/projects/event-sales-kit.jpg"
@@ -88,7 +88,7 @@ title = "Software"
     "Used in Rome at AGS 2026",
     "Public demo runs on a fictional company and data",
   ]
-  links = [ { label = "Open demo", href = "/event-sales-kit/" } ]
+  links = [ { label = "Open demo", href = "/projects/event-sales-kit/" } ]
 
   [[groups.projects]]
   preview = "GPF"

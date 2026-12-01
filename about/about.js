@@ -6,6 +6,8 @@
     .map(a => [a, document.getElementById(a.hash.slice(1))])
     .filter(([, s]) => s);
   if (!pairs.length) return;
+  // SPA: global listeners end when shell.js swaps this page out (DESIGN.md §8.4)
+  const signal = window.shellPage && window.shellPage.signal;
 
   let current = null;
   function setActive(a) {
@@ -38,7 +40,7 @@
   links.forEach(a => a.addEventListener('click', () => { locked = true; setActive(a); }));
   const unlock = () => { locked = false; };
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t =>
-    window.addEventListener(t, e => { if (!e.target.closest || !e.target.closest('.about-nav')) unlock(); }, { passive: true }));
+    window.addEventListener(t, e => { if (!e.target.closest || !e.target.closest('.about-nav')) unlock(); }, { passive: true, signal }));
 
   let queued = false;
   function onScroll() {
@@ -46,7 +48,7 @@
     queued = true;
     requestAnimationFrame(() => { queued = false; update(); });
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('scroll', onScroll, { passive: true, signal });
+  window.addEventListener('resize', onScroll, { signal });
   update();
 })();
