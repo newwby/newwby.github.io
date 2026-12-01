@@ -1,0 +1,28 @@
+# Home page text. See content/README.md for how to edit.
+# Card order here = carousel order. Numbers (01 / 04) are automatic.
+
+name = "Daniel Newby"
+
+[[cards]]
+title = "About"
+href = "/about/"
+tagline = "Experience, skills, CV"           # one line, shown under side cards
+detail = "Where I've worked, what I work with, and the full CV."
+
+[[cards]]
+title = "Projects"
+href = "/projects/"
+tagline = "Technical work and tools"
+detail = "Builds and how they work. NHS postcode lookups, Event Sales Kit."
+
+[[cards]]
+title = "Games"
+href = "/games/"
+tagline = "Made in Godot"
+detail = "Solo-built games, made in Godot and released on itch.io."
+
+[[cards]]
+title = "Blog"
+href = "/blog/"
+tagline = "Notes and write-ups"
+detail = "Write-ups on builds and tools. First posts in progress."

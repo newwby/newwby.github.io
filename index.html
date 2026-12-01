@@ -66,10 +66,15 @@
 <!-- Home: master navpage (DESIGN.md §9.1). Without JS this is a plain grid of links (§10);
      index.js upgrades it to the looping carousel. -->
 <main class="home">
-  <h1 class="home-name">Daniel Newby</h1>
+  <h1 class="home-name">
+    <!-- content:home.name -->
+    Daniel Newby
+    <!-- /content:home.name -->
+  </h1>
 
   <section class="deck" aria-roledescription="carousel" aria-label="Pages">
     <ul class="deck-list">
+      <!-- content:home.cards -->
       <li class="deck-item">
         <a class="deck-card card" href="/about/" draggable="false">
           <span class="deck-meta" aria-hidden="true"><span>01 / 04</span><span>/about/</span></span>
@@ -110,6 +115,7 @@
           <p class="deck-detail">Write-ups on builds and tools. First posts in progress.</p>
         </div>
       </li>
+      <!-- /content:home.cards -->
     </ul>
     <label class="deck-auto" title="Scroll when the cursor is near the left or right edge">
       <input type="checkbox" autocomplete="off"><span>auto</span>
