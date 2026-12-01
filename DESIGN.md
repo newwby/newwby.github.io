@@ -33,8 +33,9 @@
 Home (master navpage: carousel)
 ├── About      → recruiter-scannable bio      (split sticky column)
 ├── Projects   → serious technical work + CTA (scrolling sections)
-│   └── NHS Lookup (tool subpage)
-├── Games      → placeholder / future redirect
+│   ├── NHS Lookup (projects/nhs-lookup/)
+│   └── Event Sales Kit (projects/event-sales-kit/)
+├── Games      → redirects to the separate games site
 └── Blog       → placeholder (infinite scroll + search)
 Connect           → standalone contact card (shares tokens)
 ```
@@ -200,6 +201,7 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 - Every async action shows **idle / loading / failed / done**; never a blank element
 
 ### 9.5 Games / Blog
+- Games: `games/` is a redirect stub; nav + home card link straight to the games site
 - Placeholder pages in unified shell; blog later = infinite scroll + search
 
 ### 9.6 Connect
