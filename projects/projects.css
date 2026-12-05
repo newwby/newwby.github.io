@@ -165,3 +165,18 @@
   .cta { padding: var(--s-3); }
   .cta-form { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Sticky sub-header: section jump bar under the shell header */
+.proj-nav {
+  position: sticky;
+  top: var(--shell-h, 96px);
+  z-index: 50;
+  margin: 0 calc(-1 * var(--gutter)) var(--s-4);
+  padding: var(--s-1) var(--gutter) calc(var(--s-1) + 8px);
+  background: linear-gradient(180deg, var(--bg) calc(100% - 8px), transparent);
+}
+.proj-nav ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); margin: 0; padding: 0; list-style: none; }
+.proj-nav a { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted); }
+.proj-nav a:hover { color: var(--cyan); text-decoration: none; }
+.proj-nav .idx { color: var(--faint); }
+.proj-group, .proj, #contact-h { scroll-margin-top: calc(var(--shell-h, 96px) + 48px); }
