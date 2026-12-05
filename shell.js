@@ -24,6 +24,11 @@
     const HOLD_MS = 500;
     let savedY = 0;
 
+    // Header height for sticky sub-bars
+    const setH = () => root.style.setProperty('--shell-h', top.offsetHeight + 'px');
+    setH();
+    new ResizeObserver(setH).observe(top);
+
     const isTyping = el => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
     const scrollToY = y => window.scrollTo({ top: y, behavior: 'instant' });
 
@@ -51,9 +56,24 @@
       };
     });
 
+    // Headings and cards on the current page are searchable too (read live, so SPA swaps stay current)
+    function pageItems() {
+      const seen = new Set(items.map(it => it.label.toLowerCase()));
+      const out = [];
+      document.querySelectorAll('main h1, main h2, main h3').forEach(h => {
+        const label = h.textContent.replace(/\s+/g, ' ').replace(/^\d+ \/\s*/, '').trim();
+        const id = h.id || (h.closest('[id]') || {}).id;
+        if (!label || !id || seen.has(label.toLowerCase())) return;
+        seen.add(label.toLowerCase());
+        const card = h.closest('article, section');
+        out.push({ href: location.pathname + '#' + id, label, parentLabel: 'This page', text: `${label} ${card ? card.textContent : ''}`.replace(/\s+/g, ' ').toLowerCase() });
+      });
+      return out;
+    }
+
     function render(query) {
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-      const hits = items.filter(it => words.every(w => it.text.includes(w)));
+      const hits = [...items, ...pageItems()].filter(it => words.every(w => it.text.includes(w)));
       const count = document.createElement('p');
       count.className = 'shell-count';
       count.textContent = hits.length ? `${hits.length} result${hits.length > 1 ? 's' : ''}` : 'No matches';
@@ -266,11 +286,16 @@
     const modalOpen = () => root.classList.contains('shell-modal-open');
 
     function openConnect(push = true) {
+      navSeq++; // cancel any in-flight page swap so history stays in order
+      root.classList.remove('shell-leaving');
       resetShell();
       if (!frame) {
         frame = document.createElement('iframe');
         frame.className = 'shell-modal';
         frame.title = 'Contact card';
+        frame.setAttribute('role', 'dialog');
+        frame.setAttribute('aria-modal', 'true');
+        frame.setAttribute('aria-label', 'Contact card');
         frame.src = CONNECT;
         frame.addEventListener('load', () => {
           frame.classList.add('is-loaded');
@@ -279,6 +304,7 @@
         document.body.append(frame);
       }
       root.classList.add('shell-modal-open');
+      document.querySelectorAll('body > :not(.shell-modal)').forEach(el => { el.inert = true; }); // focus trap
       frame.focus();
       if (push) {
         history.replaceState({ ...history.state, y: window.scrollY }, '');
@@ -289,6 +315,7 @@
     function closeConnect() {
       if (!modalOpen()) return;
       root.classList.remove('shell-modal-open');
+      document.querySelectorAll('body > [inert]').forEach(el => { el.inert = false; });
       if (window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
     }
 
@@ -394,7 +421,7 @@
         return;
       }
       if (!SPA.has(path)) return;                      // tools load normally
-      if (path === current && a.hash) return;          // in-page anchor: native
+      if (path === current && a.hash) { resetShell(); return; } // in-page anchor: native jump, search closed
       e.preventDefault();
       if (path === current) {
         resetShell();

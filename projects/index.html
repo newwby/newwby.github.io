@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#070b18">
+    <meta name="theme-color" content="#04060f">
     <meta name="description" content="Daniel Newby: technical writing, research, tools and frameworks.">
     <title>Projects · Daniel Newby</title>
     <meta property="og:type" content="website">
@@ -35,9 +35,21 @@
       <nav aria-label="Site">
         <ul class="shell-menu">
           <li><a href="/" data-keywords="home start main index"><span class="shell-label">Home</span></a></li>
-          <li><a href="/about/" data-keywords="about bio cv resume experience skills"><span class="shell-label">About</span></a></li>
+          <li><a href="/about/" data-keywords="about bio cv resume experience skills"><span class="shell-label">About</span></a>
+            <ul class="shell-sub">
+              <li><a href="/about/#experience" data-keywords="experience jobs work history employment intern adhd 360 administrator content writer">Experience</a></li>
+              <li><a href="/about/#skills" data-keywords="skills python pandas docker rag faiss git godot html css javascript sql team lead scheduling data reporting writing">Skills</a></li>
+              <li><a href="/about/#traits" data-keywords="traits soft skills strengths">Traits</a></li>
+            </ul>
+          </li>
           <li><a href="/projects/" data-keywords="projects work portfolio tools"><span class="shell-label">Projects</span></a>
             <ul class="shell-sub">
+              <li><a href="/projects/#vicon" data-keywords="vicon motion capture mocap calibration technical writing documentation epsuris l-cas internship nexus">Vicon technical writing</a></li>
+              <li><a href="/projects/#uros" data-keywords="uros paper journal research rag retrieval temporal faiss bm25 academic">UROS paper</a></li>
+              <li><a href="/projects/#dissertation" data-keywords="dissertation stress depression linguistic text analysis">Dissertation</a></li>
+              <li><a href="/projects/#tabletop-engine" data-keywords="tabletop engine dnd rpg campaign markdown">Tabletop Engine</a></li>
+              <li><a href="/projects/#task-scheduler" data-keywords="task scheduler team scheduler timetable">Task scheduler</a></li>
+              <li><a href="/projects/#gpf" data-keywords="gpf godot prototyping framework godoct gdscript docs">GPF</a></li>
               <li><a href="/projects/nhs-lookup/" data-keywords="nhs icb integrated care board pcc prescribing cost centre gp postcode lookup tool">NHS lookup</a></li>
               <li><a href="/projects/event-sales-kit/" data-keywords="event sales kit badge expo demo crm">Event Sales Kit</a></li>
             </ul>
@@ -76,11 +88,21 @@
       <!-- /content:projects.lede -->
     </header>
 
+    <!-- content:projects.nav -->
+    <nav class="proj-nav" aria-label="Project sections">
+    <ul>
+      <li><a href="#selected-h"><span class="idx">01</span> Selected work</a></li>
+      <li><a href="#software-h"><span class="idx">02</span> Software</a></li>
+      <li><a href="#contact-h">Contact</a></li>
+    </ul>
+    </nav>
+    <!-- /content:projects.nav -->
+
     <!-- content:projects.groups -->
     <section class="proj-group" aria-labelledby="selected-h">
       <h2 id="selected-h" class="section-label label"><span class="idx">01 /</span>Selected work</h2>
 
-      <article class="proj card">
+      <article class="proj card" id="vicon">
         <div class="proj-preview proj-type" aria-hidden="true"><span>Vicon</span></div>
         <div class="proj-text">
           <p class="proj-meta label">Technical writing · Internship</p>
@@ -95,7 +117,7 @@
         </ul>
       </article>
 
-      <article class="proj card">
+      <article class="proj card" id="uros">
         <div class="proj-preview proj-type" aria-hidden="true"><span>UROS</span></div>
         <div class="proj-text">
           <p class="proj-meta label">Academic writing · Paper</p>
@@ -110,7 +132,7 @@
         </ul>
       </article>
 
-      <article class="proj card">
+      <article class="proj card" id="dissertation">
         <div class="proj-preview proj-type" aria-hidden="true"><span>Dissertation</span></div>
         <div class="proj-text">
           <p class="proj-meta label">Dissertation · In progress</p>
@@ -129,7 +151,7 @@
     <section class="proj-group" aria-labelledby="software-h">
       <h2 id="software-h" class="section-label label"><span class="idx">02 /</span>Software</h2>
 
-      <article class="proj card">
+      <article class="proj card" id="tabletop-engine">
         <div class="proj-preview proj-type" aria-hidden="true"><span>Tabletop Engine</span></div>
         <div class="proj-text">
           <p class="proj-meta label">Engine</p>
@@ -144,7 +166,7 @@
         </ul>
       </article>
 
-      <article class="proj card">
+      <article class="proj card" id="task-scheduler">
         <div class="proj-preview proj-type" aria-hidden="true"><span>Task Scheduler</span></div>
         <div class="proj-text">
           <p class="proj-meta label">Tool</p>
@@ -158,7 +180,7 @@
         </ul>
       </article>
 
-      <article class="proj card">
+      <article class="proj card" id="nhs-lookup">
         <div class="proj-preview proj-type" aria-hidden="true"><span>NHS Lookup</span></div>
         <div class="proj-text">
           <p class="proj-meta label">Web tool · NHS data</p>
@@ -174,7 +196,7 @@
         </ul>
       </article>
 
-      <article class="proj card">
+      <article class="proj card" id="event-sales-kit">
         <div class="proj-preview">
           <img src="/assets/projects/event-sales-kit.jpg" width="600" height="420" loading="lazy" alt="Event Sales Kit demo: lanyard-badge header with event and stand number">
         </div>
@@ -192,7 +214,7 @@
         </ul>
       </article>
 
-      <article class="proj card">
+      <article class="proj card" id="gpf">
         <div class="proj-preview proj-type" aria-hidden="true"><span>GPF</span></div>
         <div class="proj-text">
           <p class="proj-meta label">Framework · Godot</p>
