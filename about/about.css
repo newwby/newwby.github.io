@@ -8,7 +8,7 @@
 }
 
 /* ---------- Left: sticky identity + section nav ---------- */
-.about-side { position: sticky; top: var(--s-4); }
+.about-side { position: sticky; top: 96px; }
 
 .about-name {
   margin: var(--s-1) 0 var(--s-1);
@@ -70,7 +70,7 @@
 .about-cv { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted); }
 
 /* ---------- Right: content ---------- */
-.about-section { scroll-margin-top: var(--s-4); padding-bottom: var(--s-7); }
+.about-section { scroll-margin-top: 96px; padding-bottom: var(--s-7); }
 .about-section:last-child { padding-bottom: 0; }
 
 /* Experience row: data-like date column | body */
@@ -170,3 +170,9 @@
   .more-go { grid-column: 1; grid-row: auto; }
 }
 .xp-when .nw { white-space: nowrap; }
+
+/* Other skills / writing: terse bullets in columns */
+.skill-cols { margin-top: var(--s-4); }
+.skill-cols .label { margin: 0 0 var(--s-1); }
+.skill-cols .ticks { columns: 2 220px; column-gap: var(--s-4); font-size: var(--text-sm); }
+.skill-cols .ticks li { break-inside: avoid; }

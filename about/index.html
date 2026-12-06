@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#070b18">
+    <meta name="theme-color" content="#04060f">
     <meta name="description" content="Daniel Newby: experience, skills and traits.">
     <title>About · Daniel Newby</title>
     <meta property="og:type" content="website">
@@ -35,9 +35,21 @@
       <nav aria-label="Site">
         <ul class="shell-menu">
           <li><a href="/" data-keywords="home start main index"><span class="shell-label">Home</span></a></li>
-          <li><a href="/about/" data-keywords="about bio cv resume experience skills"><span class="shell-label">About</span></a></li>
+          <li><a href="/about/" data-keywords="about bio cv resume experience skills"><span class="shell-label">About</span></a>
+            <ul class="shell-sub">
+              <li><a href="/about/#experience" data-keywords="experience jobs work history employment intern adhd 360 administrator content writer">Experience</a></li>
+              <li><a href="/about/#skills" data-keywords="skills python pandas docker rag faiss git godot html css javascript sql team lead scheduling data reporting writing">Skills</a></li>
+              <li><a href="/about/#traits" data-keywords="traits soft skills strengths">Traits</a></li>
+            </ul>
+          </li>
           <li><a href="/projects/" data-keywords="projects work portfolio tools"><span class="shell-label">Projects</span></a>
             <ul class="shell-sub">
+              <li><a href="/projects/#vicon" data-keywords="vicon motion capture mocap calibration technical writing documentation epsuris l-cas internship nexus">Vicon technical writing</a></li>
+              <li><a href="/projects/#uros" data-keywords="uros paper journal research rag retrieval temporal faiss bm25 academic">UROS paper</a></li>
+              <li><a href="/projects/#dissertation" data-keywords="dissertation stress depression linguistic text analysis">Dissertation</a></li>
+              <li><a href="/projects/#tabletop-engine" data-keywords="tabletop engine dnd rpg campaign markdown">Tabletop Engine</a></li>
+              <li><a href="/projects/#task-scheduler" data-keywords="task scheduler team scheduler timetable">Task scheduler</a></li>
+              <li><a href="/projects/#gpf" data-keywords="gpf godot prototyping framework godoct gdscript docs">GPF</a></li>
               <li><a href="/projects/nhs-lookup/" data-keywords="nhs icb integrated care board pcc prescribing cost centre gp postcode lookup tool">NHS lookup</a></li>
               <li><a href="/projects/event-sales-kit/" data-keywords="event sales kit badge expo demo crm">Event Sales Kit</a></li>
             </ul>
@@ -203,7 +215,7 @@
         </dl>
         <!-- /content:about.team_skills -->
 
-        <h3 class="skills-group">Technical <span class="skills-key label">by evidence: published → coursework → learning</span></h3>
+        <h3 class="skills-group">Technical</h3>
         <!-- content:about.tech_skills -->
         <dl class="skills">
           <div class="skill">
@@ -242,14 +254,28 @@
         <!-- /content:about.tech_skills -->
 
         <!-- content:about.other_skills -->
-        <p class="writing"><span class="label">Other</span>
-          SQL · NumPy · Matplotlib · MATLAB · Image processing
-        </p>
+        <div class="skill-cols">
+          <p class="label">Other</p>
+          <ul class="ticks">
+            <li>SQL</li>
+            <li>NumPy</li>
+            <li>Matplotlib</li>
+            <li>MATLAB</li>
+            <li>Image processing</li>
+          </ul>
+        </div>
         <!-- /content:about.other_skills -->
         <!-- content:about.writing -->
-        <p class="writing"><span class="label">Writing</span>
-          Technical (Godoct) · report (Employer Award) · process guides (ADHD 360) · academic (UROS, dissertation) · marketing and product (content writing)
-        </p>
+        <div class="skill-cols">
+          <p class="label">Writing</p>
+          <ul class="ticks">
+            <li>Technical (Godoct)</li>
+            <li>report (Employer Award)</li>
+            <li>process guides (ADHD 360)</li>
+            <li>academic (UROS, dissertation)</li>
+            <li>marketing and product (content writing)</li>
+          </ul>
+        </div>
         <!-- /content:about.writing -->
       </section>
 

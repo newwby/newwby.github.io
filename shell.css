@@ -23,13 +23,17 @@ html:not([data-main="true"]) body:has(> .shell-footer) > * {
 
 /* ---------- Top line ---------- */
 .shell-top {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 60;
+  background: linear-gradient(180deg, rgba(4, 6, 15, 0.88) calc(100% - 8px), rgba(4, 6, 15, 0));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px); /* page scrolls under, not through */
   box-sizing: border-box;
   width: 100%;
   max-width: calc(1120px + 32px);
   margin: 0 auto;
-  padding: 20px 16px 0; /* top gap holds the Esc-hold ring */
+  padding: 20px 16px 10px; /* top gap holds the Esc-hold ring */
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.4;
@@ -44,7 +48,7 @@ html:not([data-main="true"]) body:has(> .shell-footer) > * {
   height: 44px;
   border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: rgba(12, 19, 48, 0.85);
+  background: rgba(9, 14, 36, 0.85);
   transition: border-color 120ms ease-out;
 }
 .shell-bar:focus-within {
@@ -155,7 +159,7 @@ html.js:has(.shell-nav[open]) { overflow: hidden; }
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: rgba(7, 11, 24, 0.6);
+  background: rgba(4, 6, 15, 0.6);
   animation: shell-fade 120ms ease-out;
 }
 
@@ -286,6 +290,9 @@ html.shell-holding .shell-ring-fill { animation: shell-ring 0.5s linear forwards
   text-transform: uppercase;
   color: var(--color-text-faint);
 }
+
+/* While searching the header grows with results: let it scroll with the page */
+html.shell-searching .shell-top { position: relative; }
 
 /* While searching: hide current page, dim the rest */
 html.shell-searching body > :not(.shell-top):not(.shell-footer) { display: none !important; }
