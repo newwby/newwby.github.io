@@ -1,0 +1,51 @@
+# Extra search entries (things that aren't cards or sections on a page: games, tools, old pages).
+# Projects, About sections, skills and experience are indexed automatically from their own TOML.
+# Per entry: label (shown), crumb (small text before it), href, keywords (space-separated; anything you'd type).
+
+[[entries]]
+label = "Bullet In The Dark"
+crumb = "Games"
+href = "https://dandoesgamedev.github.io/bullet-in-the-dark/"
+keywords = "bitd game multiplayer party shooter npc crowd hidden in plain sight play browser"
+
+[[entries]]
+label = "Tumbits"
+crumb = "Games"
+href = "https://dandoesgamedev.github.io/tumbits/"
+keywords = "game puzzle walker burrow lemmings play browser"
+
+[[entries]]
+label = "Games: all games"
+crumb = "Games"
+href = "https://dandoesgamedev.github.io/"
+keywords = "games gamedev godot itch.io dan does gamedev browser play"
+
+[[entries]]
+label = "ICB lookup"
+crumb = "Projects / Web Tools"
+href = "/projects/nhs-lookup/"
+keywords = "icb integrated care board postcode ccg nhs lookup postcodes.io"
+
+[[entries]]
+label = "PCC lookup"
+crumb = "Projects / Web Tools"
+href = "/projects/nhs-lookup/"
+keywords = "pcc prescribing cost centre gp practice nhs lookup"
+
+[[entries]]
+label = "Task scheduler tool"
+crumb = "Projects / Web Tools"
+href = "https://newwby.github.io/team-scheduler/"
+keywords = "task scheduler team scheduler timetable rota open tool"
+
+[[entries]]
+label = "Contact form"
+crumb = "Projects"
+href = "/projects/#contact-h"
+keywords = "contact form email brief freelance enquiry hire"
+
+[[entries]]
+label = "Contact card"
+crumb = "Connect"
+href = "/connect/"
+keywords = "connect vcf qr linkedin email card contact"

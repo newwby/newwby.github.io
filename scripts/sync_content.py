@@ -113,6 +113,9 @@ def main():
             if not check:
                 page.write_text(new)
 
+    import content_search
+    if content_search.sync(check):
+        drift.append("search-index.json")
     for name in sorted(set(blocks) - used):
         problems.append(f"renderer block content:{name} not found in any page")
     for p in problems:
