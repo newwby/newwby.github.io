@@ -62,33 +62,54 @@ def groups(d):
     return "\n\n".join(out)
 
 
+LINK_SVG = ('<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>'
+            '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>')
+
+
+def _sym(sym):
+    """symbol = "link" draws the link-chain icon; anything else is shown as text."""
+    return LINK_SVG if sym == "link" else esc(sym)
+
+
 def nav(d):
-    """Sub-nav: words on wide screens, symbols on phones (never wraps)."""
+    """Sub-nav: words on wide screens; symbols + tiny words on phones (never wraps)."""
     entries = [(f'{g["id"]}-h', g["title"], g.get("symbol", "·")) for g in d["groups"]]
-    if "games" in d:
-        g = d["games"]
-        entries.append(("games", g["title"], g.get("symbol", "·")))
+    if "links" in d:
+        l = d["links"]
+        entries.append(("links-h", l["title"], l.get("symbol", "link")))
     c = d["cta"]
-    entries.append(("contact-h", c.get("nav", c["label"] if "label" in c else "Contact"), c.get("symbol", "·")))
+    entries.append(("contact-h", c.get("nav", c.get("label", "Contact")), c.get("symbol", "·")))
     items = "\n".join(
-        f'  <li><a href="#{attr(a)}" aria-label="{attr(w)}"><span class="nav-sym" aria-hidden="true">{esc(sym)}</span>'
+        f'  <li><a href="#{attr(a)}" aria-label="{attr(w)}"><span class="nav-sym" aria-hidden="true">{_sym(sym)}</span>'
         f'<span class="nav-word">{esc(w)}</span></a></li>' for a, w, sym in entries)
     return f'<nav class="proj-nav" aria-label="Project sections">\n<ul>\n{items}\n</ul>\n</nav>'
 
 
-def games(d):
-    g = d["games"]
-    ext = ' rel="noopener"' if g["href"].startswith("http") else ""
-    return (f'<a class="games-bar card" id="games" href="{attr(g["href"])}"{ext}>\n'
-            f'  <span class="label">{esc(g["title"])}</span>\n'
-            f'  <span class="games-text">{esc(g["text"])}</span>\n'
-            f'  <span class="games-go">{esc(g["link_label"])}</span>\n</a>')
+def links(d):
+    l = d["links"]
+    n = len(d["groups"]) + 1
+    cards = []
+    for it in l["items"]:
+        ext = ' rel="noopener"' if it["href"].startswith("http") else ""
+        cards.append(f'''<a class="games-bar card" href="{attr(it['href'])}"{ext}>
+  <span class="label">{esc(it['title'])}</span>
+  <span class="games-text">{esc(it['text'])}</span>
+  <span class="games-go">{esc(it['link_label'])}</span>
+</a>''')
+    return (f'<section class="proj-group links-group" aria-labelledby="links-h">\n'
+            f'  <h2 id="links-h" class="section-label label"><span class="idx">{n:02d} /</span>{esc(l["title"])}</h2>\n'
+            + "\n".join("  " + c.replace("\n", "\n  ") for c in cards) + '\n</section>')
+
+
+def contact_head(d):
+    n = len(d["groups"]) + 2
+    return f'<h2 id="contact-h" class="section-label label"><span class="idx">{n:02d} /</span>{esc(d["cta"].get("label", "Contact"))}</h2>'
 
 
 def cta(d):
     c = d["cta"]
     lis = "\n".join(f"  <li>{rich(b)}</li>" for b in c["bullets"])
-    return f'<span class="label">{esc(c.get("label", "Contact"))}</span>\n<h2 id="contact-h">{esc(c["heading"])}</h2>\n<ul class="ticks">\n{lis}\n</ul>'
+    return f'<h2 id="contact-title">{esc(c["heading"])}</h2>\n<ul class="ticks">\n{lis}\n</ul>'
 
 
-BLOCKS = {"projects.head": head, "projects.nav": nav, "projects.games": games, "projects.groups": groups, "projects.cta": cta}
+BLOCKS = {"projects.head": head, "projects.nav": nav, "projects.links": links, "projects.groups": groups, "projects.contact_head": contact_head, "projects.cta": cta}
