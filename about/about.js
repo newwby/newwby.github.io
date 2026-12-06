@@ -24,6 +24,7 @@
   // Active = last section whose top has passed the marker line. The line sits at 35% of the
   // viewport, then slides down to the bottom over the last half-screen of scroll, so short
   // closing sections still get their turn.
+  const bar = document.querySelector('.about-nav');
   function update() {
     const vh = window.innerHeight;
     const remaining = document.documentElement.scrollHeight - (window.scrollY + vh);
@@ -43,12 +44,17 @@
     window.addEventListener(t, e => { if (!e.target.closest || !e.target.closest('.about-nav')) unlock(); }, { passive: true, signal }));
 
   let queued = false;
+  function showBar() {
+    if (bar) bar.classList.toggle('is-visible', window.scrollY > (bar.classList.contains('is-visible') ? 24 : 80));
+  }
   function onScroll() {
+    showBar();
     if (locked || queued) return;
     queued = true;
     requestAnimationFrame(() => { queued = false; update(); });
   }
   window.addEventListener('scroll', onScroll, { passive: true, signal });
   window.addEventListener('resize', onScroll, { signal });
+  showBar();
   update();
 })();
