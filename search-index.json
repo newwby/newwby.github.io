@@ -15,7 +15,7 @@
 "label": "NHS lookup",
 "crumb": "Projects / Web Tools",
 "href": "/projects/#nhs-lookup",
-"text": "nhs lookup projects / web tools nhs lookup web tool · nhs data icb: integrated care board lookup, built on postcodes.io python scraper builds the ccg → icb table from the nhs sbs list pcc: prescribing cost centre lookup with a separate back end open tool"
+"text": "nhs lookup projects / web tools web tool · nhs data icb: integrated care board lookup, built on postcodes.io python scraper builds the ccg → icb table from the nhs sbs list pcc: prescribing cost centre lookup with a separate back end open tool"
 },
 {
 "label": "Event Sales Kit",
