@@ -39,8 +39,8 @@ def build():
             links = " ".join(l["label"] for l in p.get("links", []))
             add(p["title"], f"Projects / {g['title']}", f"/projects/#{_slug(p)}",
                 " ".join([p.get("preview", ""), p.get("meta", ""), " ".join(p.get("bullets", [])), links]))
-    if "games" in proj:
-        add(proj["games"]["title"], "Projects", "/projects/#games", proj["games"]["text"])
+    if "links" in proj:
+        add(proj["links"]["title"], "Projects", "/projects/#links-h", " ".join(i["title"] + " " + i["text"] for i in proj["links"]["items"]))
 
     about = _load("about")
     for x in about["experience"]:
