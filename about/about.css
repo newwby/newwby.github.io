@@ -175,12 +175,35 @@
   }
   .about-nav ol::-webkit-scrollbar { display: none; }
   .about-nav li { flex: none; }
-  .about-nav a { padding: var(--s-1); white-space: nowrap; }
+  .about-nav a { display: inline-flex; flex-direction: column; align-items: center; padding: var(--s-1); white-space: nowrap; }
   .about-nav a::before { left: var(--s-1); right: var(--s-1); top: auto; bottom: -1px; width: auto; height: 2px; }
-  .about-nav .idx, .about-nav .nav-word { display: none; }
-  .about-nav .nav-sym { display: inline; font-size: var(--text-lg); }
+  .about-nav .idx { display: none; }
+  .about-nav .nav-sym { display: inline-flex; align-items: center; justify-content: center; height: 1.5rem; font-size: var(--text-lg); line-height: 1; }
+  .about-nav .nav-word { order: 2; font-size: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  /* Out of the flow; slides in under the header once scrolled (about.js adds .is-visible) */
+  .js .about-nav {
+    position: fixed;
+    top: calc(var(--shell-h, 96px) - 8px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 90ms ease-out, transform 90ms ease-out, visibility 0s linear 90ms;
+  }
+  .js .about-nav.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 90ms ease-out, transform 90ms ease-out;
+  }
   .about-links { flex-direction: row; flex-wrap: wrap; gap: var(--s-1) var(--s-3); margin-bottom: var(--s-4); }
   .about-section { padding-bottom: var(--s-6); scroll-margin-top: calc(var(--shell-h, 96px) + 48px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .about-nav, .js .about-nav.is-visible { transition: none; }
 }
 
 @media (max-width: 560px) {
