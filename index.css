@@ -30,6 +30,7 @@
   --ch: calc(var(--cw) * 0.66);      /* card height */
   --step: calc(var(--cw) * 1.1);     /* distance between card centres; = STEP_RATIO in index.js */
   position: relative;
+  isolation: isolate; /* card z-indexes (set by index.js) stay below the shell header + menu (#59) */
 }
 
 .deck-list {
