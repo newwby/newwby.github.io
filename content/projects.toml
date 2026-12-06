@@ -34,7 +34,9 @@ symbol = "</>"
 
 
   [[groups.projects]]
-  preview = "NHS Lookup"
+  id = "nhs-lookup"
+  image = "/assets/projects/nhs-lookup.jpg"
+  image_alt = "NHS lookup tool: postcode field with ICB and nearest Prescribing Cost Centre panels"
   meta = "Web tool · NHS data"
   title = "NHS lookup"
   bullets = [
@@ -46,6 +48,7 @@ symbol = "</>"
 
 
   [[groups.projects]]
+  id = "event-sales-kit"
   image = "/assets/projects/event-sales-kit.jpg"
   image_alt = "Event Sales Kit demo: lanyard-badge header with event and stand number"
   meta = "Web app · Used at AGS 2026, Rome"
