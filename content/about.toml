@@ -1,11 +1,16 @@
 # About page text. See content/README.md for how to edit.
 # Write [TBC: ...] anywhere to show a visible placeholder.
 
+eyebrow = "About"          # small label above the name
+name = "Daniel Newby"
 role = "Automation & AI Integration Solutions"
 role_org = ""   # optional second line under the role; leave "" to hide
 
 # Full CV: set to a file path (e.g. "/assets/daniel-newby-cv.pdf") to turn on the link.
 cv_url = ""
+cv_label = "Full CV"
+contact_card_label = "Contact card"   # link under the CV link
+contact_card_href = "/connect/"
 
 # ---------- Section nav (left column; one-line bar on phones) ----------
 # label = word (wide screens); symbol = shown instead of the word on phones so the bar never wraps.
@@ -23,6 +28,12 @@ my_work = [
   { title = "Projects", sub = "Technical writing, research, tools and frameworks", href = "/projects/" },
   { title = "Games",    sub = "Solo-built games, made in Godot",                   href = "https://dandoesgamedev.github.io/" },
 ]
+
+# ---------- 02 Skills: sub-headings (the section titles 01-04 come from the nav labels above) ----------
+skills_team_title = "Team & working"
+skills_tech_title = "Technical"
+other_skills_title = "Other"
+writing_title = "Writing"
 
 # ---------- 02 Skills: other skills (plain list, no evidence; e.g. coursework-level) ----------
 other_skills = ["SQL", "NumPy", "Matplotlib", "MATLAB", "Image processing"]

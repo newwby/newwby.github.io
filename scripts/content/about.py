@@ -32,9 +32,37 @@ def role(d):
 
 
 def cv(d):
+    label = esc(d.get("cv_label", "Full CV"))
+    card = f'\n<a class="arrow-link" href="{attr(d.get("contact_card_href", "/connect/"))}">{esc(d.get("contact_card_label", "Contact card"))}</a>'
     if d.get("cv_url"):
-        return f'<a class="arrow-link about-cv" href="{attr(d["cv_url"])}">Full CV</a>'
-    return '<span class="about-cv">Full CV <span class="tbc">[TBC: CV file]</span></span>'
+        return f'<a class="arrow-link about-cv" href="{attr(d["cv_url"])}">{label}</a>' + card
+    return f'<span class="about-cv">{label} <span class="tbc">[TBC: CV file]</span></span>' + card
+
+
+def side_head(d):
+    return f'<span class="label">{esc(d.get("eyebrow", "About"))}</span>\n<h1 class="about-name">{esc(d["name"])}</h1>'
+
+
+def _nav_label(d, id_):
+    for i, n in enumerate(d["nav"], 1):
+        if n["id"] == id_:
+            return i, n["label"]
+    raise KeyError(id_)
+
+
+def _section_head(id_):
+    def fn(d):
+        i, label = _nav_label(d, id_)
+        return f'<h2 id="{id_}-h" class="section-label label"><span class="idx">{i:02d} /</span>{esc(label)}</h2>'
+    return fn
+
+
+def skills_team_head(d):
+    return f'<h3 class="skills-group">{esc(d.get("skills_team_title", "Team & working"))}</h3>'
+
+
+def skills_tech_head(d):
+    return f'<h3 class="skills-group">{esc(d.get("skills_tech_title", "Technical"))}</h3>'
 
 
 def _when(text):
@@ -81,13 +109,13 @@ def _cols(label, items):
 
 
 def other_skills(d):
-    return _cols("Other", d["other_skills"])
+    return _cols(d.get("other_skills_title", "Other"), d["other_skills"])
 
 
 def writing(d):
     w = d["writing"]
     items = w if isinstance(w, list) else [p.strip() for p in w.split(" · ")]
-    return _cols("Writing", items)
+    return _cols(d.get("writing_title", "Writing"), items)
 
 
 def traits(d):
@@ -96,6 +124,12 @@ def traits(d):
 
 
 BLOCKS = {
+    "about.side_head": side_head,
+    "about.h_experience": _section_head("experience"),
+    "about.h_skills": _section_head("skills"),
+    "about.h_traits": _section_head("traits"),
+    "about.skills_team_head": skills_team_head,
+    "about.skills_tech_head": skills_tech_head,
     "about.nav": nav,
     "about.my_work": my_work,
     "about.role": role,

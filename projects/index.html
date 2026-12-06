@@ -271,13 +271,16 @@
           <li>Send a short brief; I reply by email</li>
         </ul>
         <!-- /content:projects.cta -->
+        <!-- content:projects.cta_direct -->
         <p class="cta-direct">
           <span class="label">Direct</span>
           <a href="mailto:automation-integration-solutions@proton.me">automation-integration-solutions@proton.me</a>
         </p>
+        <!-- /content:projects.cta_direct -->
       </div>
 
       <!-- No JS: browser posts the form to the mail client (text/plain). JS composes a cleaner mailto: link. -->
+      <!-- content:projects.form -->
       <form class="cta-form" action="mailto:automation-integration-solutions@proton.me?subject=Enquiry%20via%20site" method="post" enctype="text/plain" data-to="automation-integration-solutions@proton.me">
         <div class="field">
           <label class="label" for="f-name">Name</label>
@@ -290,9 +293,9 @@
         <div class="field">
           <label class="label" for="f-type">Type</label>
           <select id="f-type" name="type">
-            <option>Freelance</option>
-            <option>Research</option>
-            <option>Other</option>
+              <option>Freelance</option>
+              <option>Research</option>
+              <option>Other</option>
           </select>
         </div>
         <div class="field field-wide">
@@ -304,6 +307,7 @@
           <p class="form-note" aria-live="polite">Opens your mail app. Nothing is sent from this page.</p>
         </div>
       </form>
+      <!-- /content:projects.form -->
     </section>
   </main>
 
