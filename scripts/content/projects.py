@@ -2,8 +2,10 @@
 from sync_content import attr, esc, rich
 
 
-def lede(d):
-    return f'<p class="lede">{rich(d["lede"])}</p>'
+def head(d):
+    return (f'<span class="label">{esc(d.get("label", "Projects"))}</span>\n'
+            f'<h1>{esc(d.get("title", "Projects"))}</h1>\n'
+            f'<p class="lede">{rich(d["lede"])}</p>')
 
 
 def _link(l):
@@ -61,15 +63,32 @@ def groups(d):
 
 
 def nav(d):
-    items = "\n".join(f'  <li><a href="#{attr(g["id"])}-h"><span class="idx">{i:02d}</span> {esc(g["title"])}</a></li>'
-                      for i, g in enumerate(d["groups"], 1))
-    return f'<nav class="proj-nav" aria-label="Project sections">\n<ul>\n{items}\n  <li><a href="#contact-h">Contact</a></li>\n</ul>\n</nav>'
+    """Sub-nav: words on wide screens, symbols on phones (never wraps)."""
+    entries = [(f'{g["id"]}-h', g["title"], g.get("symbol", "·")) for g in d["groups"]]
+    if "games" in d:
+        g = d["games"]
+        entries.append(("games", g["title"], g.get("symbol", "·")))
+    c = d["cta"]
+    entries.append(("contact-h", c.get("nav", c["label"] if "label" in c else "Contact"), c.get("symbol", "·")))
+    items = "\n".join(
+        f'  <li><a href="#{attr(a)}" aria-label="{attr(w)}"><span class="nav-sym" aria-hidden="true">{esc(sym)}</span>'
+        f'<span class="nav-word">{esc(w)}</span></a></li>' for a, w, sym in entries)
+    return f'<nav class="proj-nav" aria-label="Project sections">\n<ul>\n{items}\n</ul>\n</nav>'
+
+
+def games(d):
+    g = d["games"]
+    ext = ' rel="noopener"' if g["href"].startswith("http") else ""
+    return (f'<a class="games-bar card" id="games" href="{attr(g["href"])}"{ext}>\n'
+            f'  <span class="label">{esc(g["title"])}</span>\n'
+            f'  <span class="games-text">{esc(g["text"])}</span>\n'
+            f'  <span class="games-go">{esc(g["link_label"])}</span>\n</a>')
 
 
 def cta(d):
     c = d["cta"]
     lis = "\n".join(f"  <li>{rich(b)}</li>" for b in c["bullets"])
-    return f'<h2 id="contact-h">{esc(c["heading"])}</h2>\n<ul class="ticks">\n{lis}\n</ul>'
+    return f'<span class="label">{esc(c.get("label", "Contact"))}</span>\n<h2 id="contact-h">{esc(c["heading"])}</h2>\n<ul class="ticks">\n{lis}\n</ul>'
 
 
-BLOCKS = {"projects.nav": nav, "projects.lede": lede, "projects.groups": groups, "projects.cta": cta}
+BLOCKS = {"projects.head": head, "projects.nav": nav, "projects.games": games, "projects.groups": groups, "projects.cta": cta}
