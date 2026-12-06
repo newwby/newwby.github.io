@@ -1,4 +1,4 @@
-/* Theme tokens: DESIGN.md §4–§7. Dark only; no light mode.
+/* Theme tokens: DESIGN.md §4–§7. Dark by default; muted light theme is opt-in (data-theme="light").
    Every page imports this (directly or via base.css / shell.css).
    Rebuilt pages also import base.css for element defaults. */
 
@@ -52,6 +52,10 @@
   --blue: #3b82f6;           /* gradient midpoint only */
   --violet: #8b5cf6;         /* rare emphasis: one per view */
   --scrim: rgba(4, 6, 15, 0.6);
+  --bg-rgb: 4, 6, 15;          /* for rgba(var(--bg-rgb), a) */
+  --bg-2-rgb: 9, 14, 36;
+  --line-rgb: 27, 42, 92;
+  --shadow-rgb: 0, 0, 0;
 
   /* Signature gradient: ONE element per view (focused card ring, QR ring) */
   --gradient-signature: linear-gradient(135deg, var(--cyan), var(--blue) 55%, var(--violet));
@@ -133,6 +137,34 @@
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.28);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.35);
   --shadow-focus: 0 0 0 3px rgba(34, 211, 238, 0.25);
+}
+
+/* ---------- Light theme (opt-in only, DESIGN.md §2): muted, never forced ----------
+   Applied by shell.js via <html data-theme="light"> (footer dropdown: System / Light / Dark; default Dark). */
+:where(:root[data-theme="light"]) {
+  --bg: #e4e8f0;
+  --bg-2: #d8deea;
+  --surface: rgba(255, 255, 255, 0.5);
+  --line: #c0c9dc;
+  --line-strong: #98a6c4;
+  --text: #141b33;
+  --muted: #45507a;
+  --faint: #66719a;
+  --cyan: #0a7389;
+  --cyan-hover: #07586a;
+  --cyan-soft: rgba(10, 115, 137, 0.12);
+  --blue: #2f5fc4;
+  --violet: #6d4fc2;
+  --scrim: rgba(228, 232, 240, 0.7);
+  --bg-rgb: 228, 232, 240;
+  --bg-2-rgb: 216, 222, 234;
+  --line-rgb: 192, 201, 220;
+  --shadow-rgb: 40, 52, 90;
+  --glow: 0 0 24px rgba(10, 115, 137, 0.1);
+  --glow-violet: 0 0 30px rgba(109, 79, 194, 0.08);
+  --color-border-subtle: rgba(20, 27, 51, 0.1);
+  --color-overlay-scrim: rgba(228, 232, 240, 0.85);
+  --shadow-focus: 0 0 0 3px rgba(10, 115, 137, 0.25);
 }
 
 /* Reduced motion: zero the motion tokens + kill stray animations */
