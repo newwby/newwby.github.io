@@ -89,12 +89,14 @@
         <!-- /content:about.role -->
 
         <nav class="about-nav" aria-label="On this page">
+          <!-- content:about.nav -->
           <ol>
-            <li><a href="#experience"><span class="idx">01</span>Experience</a></li>
-            <li><a href="#skills"><span class="idx">02</span>Skills</a></li>
-            <li><a href="#traits"><span class="idx">03</span>Traits</a></li>
-            <li><a href="#more"><span class="idx">04</span>Projects</a></li>
+            <li><a href="#experience" aria-label="Experience"><span class="idx">01</span><span class="nav-word">Experience</span><span class="nav-sym" aria-hidden="true">▤</span></a></li>
+            <li><a href="#skills" aria-label="Skills"><span class="idx">02</span><span class="nav-word">Skills</span><span class="nav-sym" aria-hidden="true">#</span></a></li>
+            <li><a href="#traits" aria-label="Traits"><span class="idx">03</span><span class="nav-word">Traits</span><span class="nav-sym" aria-hidden="true">◎</span></a></li>
+            <li><a href="#my-work" aria-label="My Work"><span class="idx">04</span><span class="nav-word">My Work</span><span class="nav-sym" aria-hidden="true">↗</span></a></li>
           </ol>
+          <!-- /content:about.nav -->
         </nav>
 
         <div class="about-links">
@@ -292,14 +294,23 @@
         <!-- /content:about.traits -->
       </section>
 
-      <!-- ========== 04 See more ========== -->
-      <section id="more" class="about-section about-more" aria-labelledby="more-h">
-        <h2 id="more-h" class="section-label label"><span class="idx">04 /</span>Projects</h2>
+      <!-- ========== 04 My Work ========== -->
+      <section id="my-work" class="about-section about-more" aria-labelledby="my-work-h">
+        <!-- content:about.my_work -->
+        <h2 id="my-work-h" class="section-label label"><span class="idx">04 /</span>My Work</h2>
+        <div class="more-grid">
         <a class="more-card card" href="/projects/">
-          <span class="more-title">See projects</span>
+          <span class="more-title">Projects</span>
           <span class="more-sub">Technical writing, research, tools and frameworks</span>
           <span class="arrow-link more-go">/projects/</span>
         </a>
+        <a class="more-card card" href="https://dandoesgamedev.github.io/" rel="noopener">
+          <span class="more-title">Games</span>
+          <span class="more-sub">Solo-built games, made in Godot</span>
+          <span class="arrow-link more-go">dandoesgamedev.github.io</span>
+        </a>
+        </div>
+        <!-- /content:about.my_work -->
       </section>
 
     </div>

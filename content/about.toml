@@ -7,6 +7,23 @@ role_org = ""   # optional second line under the role; leave "" to hide
 # Full CV: set to a file path (e.g. "/assets/daniel-newby-cv.pdf") to turn on the link.
 cv_url = ""
 
+# ---------- Section nav (left column; one-line bar on phones) ----------
+# label = word (wide screens); symbol = shown instead of the word on phones so the bar never wraps.
+# id must match the section: experience, skills, traits, my-work.
+nav = [
+  { id = "experience", label = "Experience", symbol = "▤" },
+  { id = "skills",     label = "Skills",     symbol = "#" },
+  { id = "traits",     label = "Traits",     symbol = "◎" },
+  { id = "my-work",    label = "My Work",    symbol = "↗" },
+]
+
+# ---------- 04 My Work: card links (heading is the section title) ----------
+my_work_title = "My Work"
+my_work = [
+  { title = "Projects", sub = "Technical writing, research, tools and frameworks", href = "/projects/" },
+  { title = "Games",    sub = "Solo-built games, made in Godot",                   href = "https://dandoesgamedev.github.io/" },
+]
+
 # ---------- 02 Skills: other skills (plain list, no evidence; e.g. coursework-level) ----------
 other_skills = ["SQL", "NumPy", "Matplotlib", "MATLAB", "Image processing"]
 
