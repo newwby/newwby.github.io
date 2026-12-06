@@ -52,12 +52,19 @@ def tech_skills(d):
     return f'<dl class="skills">\n{items}\n</dl>'
 
 
+def _cols(label, items):
+    lis = "\n".join(f"    <li>{esc(i)}</li>" for i in items)
+    return f'<div class="skill-cols">\n  <p class="label">{label}</p>\n  <ul class="ticks">\n{lis}\n  </ul>\n</div>'
+
+
 def other_skills(d):
-    return f'<p class="writing"><span class="label">Other</span>\n  {esc(" · ".join(d["other_skills"]))}\n</p>'
+    return _cols("Other", d["other_skills"])
 
 
 def writing(d):
-    return f'<p class="writing"><span class="label">Writing</span>\n  {esc(d["writing"])}\n</p>'
+    w = d["writing"]
+    items = w if isinstance(w, list) else [p.strip() for p in w.split(" · ")]
+    return _cols("Writing", items)
 
 
 def traits(d):

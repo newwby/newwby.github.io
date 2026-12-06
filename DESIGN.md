@@ -53,8 +53,8 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#070b18` | Page background |
-| `--bg-2` | `#0c1330` | Raised areas, radial centre |
+| `--bg` | `#04060f` | Page background |
+| `--bg-2` | `#090e24` | Raised areas, radial centre |
 | `--surface` | `rgba(12,19,48,.6)` | Cards, rows, inputs |
 | `--line` | `#1b2a5c` | Borders, hairlines, circuit art |
 | `--line-strong` | `#2a3f7f` | Hover borders, node dots |
@@ -73,7 +73,7 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 
 ### Glow rules
 - Glow only on the focused/active element
-- Max glow alpha **.25**; spread ≤ 40px
+- Max glow alpha **.12** (softened, #46); spread ≤ 40px
 - Any cursor-follow light: **≤ 4% opacity**, dull, no bright spotlight (reference review: tracking lights too intense)
 
 ---
@@ -85,7 +85,7 @@ Derived from the existing **Connect page** (formerly 'card') palette (owner like
 | Role | Font | Notes |
 |---|---|---|
 | **Display / headings** | **Chakra Petch** (600–700) | Squared terminals: sci-fi, gaming and code feel, still readable at small sizes |
-| **Wordmark / big moments** | **Michroma** (optional) | Wide extended "sci-fi signage" look most people have seen (Eurostile-style); **≤ 3 words**, uppercase, logo/name only |
+| **Wordmark / big moments** | **Chakra Petch** (same as display) | Michroma rejected (#46); no separate wordmark font; **≤ 3 words**, uppercase, logo/name only |
 | **Body** | **IBM Plex Sans** | Carbon-telemetry pick; neutral, very readable |
 | **Data labels / mono** | **IBM Plex Mono** | Small caps-style labels, hotkeys, metadata, code |
 
