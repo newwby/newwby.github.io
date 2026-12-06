@@ -129,45 +129,64 @@
 /* Traits */
 .traits li { padding-block: var(--s-half); }
 
-/* See projects */
+/* My Work: two card links */
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+.about-nav .nav-sym { display: none; }
 .more-card {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--s-half) var(--s-3);
-  align-items: center;
-  padding: var(--s-3) var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-half);
+  align-content: start;
+  padding: var(--s-3);
   color: var(--text);
 }
 .more-card:hover { text-decoration: none; color: var(--text); }
 .more-title { font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); }
 .more-sub { grid-column: 1; color: var(--muted); font-size: var(--text-sm); }
-.more-go { grid-column: 2; grid-row: 1 / span 2; color: var(--cyan); }
+.more-go { grid-column: 1; margin-top: var(--s-1); color: var(--cyan); overflow-wrap: anywhere; }
 .more-card:hover .more-go::after { transform: translateX(3px); }
 
-/* ---------- Phone / narrow: single column, nav becomes a row ---------- */
+/* ---------- Phone / narrow: single column; section nav = sticky one-line symbol bar ---------- */
 @media (max-width: 860px) {
-  .about { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
-  .about-side { position: static; }
+  .about { display: block; }
+  .about-side, .about-side-inner { display: contents; }
+  .about-name { margin-top: var(--s-1); }
   .about-role { margin-bottom: var(--s-3); }
+  .about-nav {
+    position: sticky;
+    top: calc(var(--shell-h, 96px) - 8px);
+    z-index: 50;
+    margin: 0 calc(-1 * var(--gutter)) var(--s-3);
+    padding: var(--s-1) var(--gutter) calc(var(--s-1) + 8px);
+    background: linear-gradient(180deg, var(--bg) calc(100% - 8px), transparent);
+  }
   .about-nav ol {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--s-1);
-    margin-bottom: var(--s-3);
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--s-2);
+    margin: 0;
+    padding: 0 var(--s-3) 0 0;
     border-left: 0;
-    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
   }
-  .about-nav a { padding: var(--s-1); }
+  .about-nav ol::-webkit-scrollbar { display: none; }
+  .about-nav li { flex: none; }
+  .about-nav a { padding: var(--s-1); white-space: nowrap; }
   .about-nav a::before { left: var(--s-1); right: var(--s-1); top: auto; bottom: -1px; width: auto; height: 2px; }
-  .about-links { flex-direction: row; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
-  .about-section { padding-bottom: var(--s-6); }
+  .about-nav .idx, .about-nav .nav-word { display: none; }
+  .about-nav .nav-sym { display: inline; font-size: var(--text-lg); }
+  .about-links { flex-direction: row; flex-wrap: wrap; gap: var(--s-1) var(--s-3); margin-bottom: var(--s-4); }
+  .about-section { padding-bottom: var(--s-6); scroll-margin-top: calc(var(--shell-h, 96px) + 48px); }
 }
 
 @media (max-width: 560px) {
   .xp { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
   .skill { grid-template-columns: minmax(0, 1fr); }
-  .more-card { grid-template-columns: minmax(0, 1fr); padding: var(--s-3); }
-  .more-go { grid-column: 1; grid-row: auto; }
+  .more-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .xp-when .nw { white-space: nowrap; }
 
