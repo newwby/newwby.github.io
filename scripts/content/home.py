@@ -19,8 +19,11 @@ def cards(d):
     total = len(items)
     out = []
     for i, c in enumerate(items, 1):
+        img = c.get("image", "")
+        style = f' style="--card-img: url(\'{attr(img)}\')"' if img else ""
+        cls = " has-img" if img else ""
         out.append(f"""<li class="deck-item">
-  <a class="deck-card card" href="{attr(c['href'])}" draggable="false">
+  <a class="deck-card card{cls}" href="{attr(c['href'])}" draggable="false"{style}>
     <span class="deck-meta" aria-hidden="true"><span>{i:02d} / {total:02d}</span><span>{esc(shown(c['href']))}</span></span>
     <h2 class="deck-title">{esc(c['title'])}</h2>
   </a>
