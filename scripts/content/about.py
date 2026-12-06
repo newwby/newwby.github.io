@@ -2,6 +2,29 @@
 from sync_content import attr, esc
 
 
+def nav(d):
+    items = "\n".join(
+        f'  <li><a href="#{attr(n["id"])}" aria-label="{attr(n["label"])}"><span class="idx">{i:02d}</span>'
+        f'<span class="nav-word">{esc(n["label"])}</span><span class="nav-sym" aria-hidden="true">{esc(n["symbol"])}</span></a></li>'
+        for i, n in enumerate(d["nav"], 1))
+    return f'<ol>\n{items}\n</ol>'
+
+
+def my_work(d):
+    cards = []
+    for c in d["my_work"]:
+        ext = c["href"].startswith("http")
+        go = c["href"].split("//")[-1].rstrip("/") if ext else c["href"]
+        cards.append(f'''<a class="more-card card" href="{attr(c['href'])}"{' rel="noopener"' if ext else ''}>
+  <span class="more-title">{esc(c['title'])}</span>
+  <span class="more-sub">{esc(c['sub'])}</span>
+  <span class="arrow-link more-go">{esc(go)}</span>
+</a>''')
+    n = len(d["nav"])
+    return (f'<h2 id="my-work-h" class="section-label label"><span class="idx">{n:02d} /</span>{esc(d["my_work_title"])}</h2>\n'
+            f'<div class="more-grid">\n' + "\n".join(cards) + '\n</div>')
+
+
 def role(d):
     org = d.get("role_org", "")
     org_html = f'<span class="about-role-org">{esc(org)}</span>' if org else ""
@@ -73,6 +96,8 @@ def traits(d):
 
 
 BLOCKS = {
+    "about.nav": nav,
+    "about.my_work": my_work,
     "about.role": role,
     "about.cv": cv,
     "about.experience": experience,
