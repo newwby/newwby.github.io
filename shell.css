@@ -26,7 +26,7 @@ html:not([data-main="true"]) body:has(> .shell-footer) > * {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: linear-gradient(180deg, rgba(4, 6, 15, 0.88) calc(100% - 8px), rgba(4, 6, 15, 0));
+  background: linear-gradient(180deg, rgba(var(--bg-rgb), 0.88) calc(100% - 8px), rgba(var(--bg-rgb), 0));
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px); /* page scrolls under, not through */
   box-sizing: border-box;
@@ -48,11 +48,11 @@ html:not([data-main="true"]) body:has(> .shell-footer) > * {
   height: 44px;
   border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: rgba(9, 14, 36, 0.85);
+  background: rgba(var(--bg-2-rgb), 0.85);
   transition: border-color 120ms ease-out;
 }
 .shell-bar:focus-within {
-  border-color: #2a3f7f;
+  border-color: var(--line-strong);
 }
 
 /* Nav button: details/summary works as plain links without JS */
@@ -80,7 +80,7 @@ html:not([data-main="true"]) body:has(> .shell-footer) > * {
   color: var(--color-text);
   border-radius: 3px 0 0 3px;
   /* faded boundary into the search field: no hard divider */
-  background: linear-gradient(90deg, #1b2a5c 0%, rgba(27, 42, 92, 0.6) 55%, rgba(27, 42, 92, 0) 100%);
+  background: linear-gradient(90deg, var(--line) 0%, rgba(var(--line-rgb), 0.6) 55%, rgba(var(--line-rgb), 0) 100%);
   transition: color 120ms ease-out;
 }
 .shell-nav > summary::-webkit-details-marker { display: none; }
@@ -114,7 +114,7 @@ html:not([data-main="true"]) body:has(> .shell-footer) > * {
   background: var(--color-bg-alt);
   border: 1px solid var(--color-border);
   border-radius: 4px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 32px rgba(var(--shadow-rgb), 0.45);
   animation: shell-fade 120ms ease-out;
 }
 .shell-menu li { margin: 0; padding: 0; }
@@ -159,7 +159,7 @@ html.js:has(.shell-nav[open]) { overflow: hidden; }
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: rgba(4, 6, 15, 0.6);
+  background: var(--scrim);
   animation: shell-fade 120ms ease-out;
 }
 
@@ -380,7 +380,7 @@ html:not(.js) .shell-bar { width: max-content; }
   line-height: 0;
   transition: border-color 120ms ease-out;
 }
-.shell-qr:hover { border-color: #2a3f7f; }
+.shell-qr:hover { border-color: var(--line-strong); }
 .shell-qr img {
   display: block;
   width: 76px;
@@ -402,3 +402,39 @@ html:not(.js) .shell-bar { width: max-content; }
 
 @keyframes shell-fade { from { opacity: 0; } }
 @keyframes shell-ring { to { stroke-dashoffset: 0; } }
+
+/* Theme dropdown (footer, bottom left). Needs JS: hidden without it. */
+html:not(.js) .shell-theme { display: none; }
+.shell-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+.shell-theme select {
+  margin: 0;
+  padding: 3px 24px 3px 8px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--color-text-muted);
+  background-color: transparent;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 12px) 55%, calc(100% - 8px) 55%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 120ms ease-out, color 120ms ease-out;
+}
+.shell-theme select:hover { border-color: var(--line-strong); color: var(--color-text); }
+.shell-theme option { color: var(--text); background: var(--bg-2); }
+@media (max-width: 600px) { .shell-theme { align-self: center; } }
