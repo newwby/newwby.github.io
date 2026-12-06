@@ -58,6 +58,7 @@
 
   function setFocus(f) {
     focus = f;
+    try { sessionStorage.setItem('deck-pos', String(f)); } catch {}
     items.forEach((it, i) => {
       const on = i === f;
       it.classList.toggle('is-focus', on);
@@ -301,6 +302,25 @@
   });
 
   window.addEventListener('resize', () => { measure(); render(); }, { signal });
+
+  // Remember the user's position for this tab (back navigation, returning from a page)
+  const KEY = 'deck-pos';
+  try {
+    const saved = parseInt(sessionStorage.getItem(KEY), 10);
+    if (Number.isInteger(saved) && saved >= 0 && saved < N) { pos = saved; target = saved; }
+  } catch {}
+
+  // Projects card artwork: rotate through the project previews (no-JS shows the first)
+  const slides = [...deck.querySelectorAll('.art-projects .art-slide')];
+  if (slides.length > 1 && !reduce.matches) {
+    let k = 0;
+    const timer = setInterval(() => {
+      slides[k].classList.remove('is-on');
+      k = (k + 1) % slides.length;
+      slides[k].classList.add('is-on');
+    }, 2600);
+    if (signal) signal.addEventListener('abort', () => clearInterval(timer));
+  }
 
   measure();
   render();
