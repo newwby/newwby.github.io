@@ -81,90 +81,28 @@
 
   <main class="page projects">
     <header class="page-head">
+      <!-- content:projects.head -->
       <span class="label">Projects</span>
       <h1>Projects</h1>
-      <!-- content:projects.lede -->
       <p class="lede">Technical work only. Games live under <a href="https://dandoesgamedev.github.io/">Games</a>.</p>
-      <!-- /content:projects.lede -->
+      <!-- /content:projects.head -->
     </header>
 
     <!-- content:projects.nav -->
     <nav class="proj-nav" aria-label="Project sections">
     <ul>
-      <li><a href="#selected-h"><span class="idx">01</span> Selected work</a></li>
-      <li><a href="#software-h"><span class="idx">02</span> Software</a></li>
-      <li><a href="#contact-h">Contact</a></li>
+      <li><a href="#web-tools-h" aria-label="Web Tools"><span class="nav-sym" aria-hidden="true">&lt;/&gt;</span><span class="nav-word">Web Tools</span></a></li>
+      <li><a href="#portfolio-h" aria-label="Portfolio"><span class="nav-sym" aria-hidden="true">¶</span><span class="nav-word">Portfolio</span></a></li>
+      <li><a href="#frameworks-h" aria-label="Frameworks"><span class="nav-sym" aria-hidden="true">{ }</span><span class="nav-word">Frameworks</span></a></li>
+      <li><a href="#games" aria-label="Games"><span class="nav-sym" aria-hidden="true">▶</span><span class="nav-word">Games</span></a></li>
+      <li><a href="#contact-h" aria-label="Contact"><span class="nav-sym" aria-hidden="true">@</span><span class="nav-word">Contact</span></a></li>
     </ul>
     </nav>
     <!-- /content:projects.nav -->
 
     <!-- content:projects.groups -->
-    <section class="proj-group" aria-labelledby="selected-h">
-      <h2 id="selected-h" class="section-label label"><span class="idx">01 /</span>Selected work</h2>
-
-      <article class="proj card" id="vicon">
-        <div class="proj-preview proj-type" aria-hidden="true"><span>Vicon</span></div>
-        <div class="proj-text">
-          <p class="proj-meta label">Technical writing · Internship</p>
-          <h3>Vicon technical writing</h3>
-          <ul class="ticks">
-            <li>Written during the motion capture internship (EPSURIS &amp; L-CAS)</li>
-            <li>Reliable calibration procedures and public technical documentation for Vicon capture</li>
-          </ul>
-        </div>
-        <ul class="proj-links">
-          <li><a class="arrow-link" href="https://github.com/newwby/vicon-documentation" rel="noopener">GitHub</a></li>
-        </ul>
-      </article>
-
-      <article class="proj card" id="uros">
-        <div class="proj-preview proj-type" aria-hidden="true"><span>UROS</span></div>
-        <div class="proj-text">
-          <p class="proj-meta label">Academic writing · Paper</p>
-          <h3>Bridging Human and Machine Time: Temporal Strategies for Natural Language Retrieval</h3>
-          <ul class="ticks">
-            <li>University of Lincoln UROS Journal (forthcoming, Jan 2027)</li>
-            <li>Retrieval strategies for fuzzy temporal queries in a dense RAG pipeline; re-ranking improves MRR, hard filtering can exclude correct answers</li>
-          </ul>
-        </div>
-        <ul class="proj-links">
-          <li><a class="arrow-link" href="https://github.com/newwby/temporal-retrieval-strategies-for-rag" rel="noopener">GitHub</a></li>
-        </ul>
-      </article>
-
-      <article class="proj card" id="dissertation">
-        <div class="proj-preview proj-type" aria-hidden="true"><span>Dissertation</span></div>
-        <div class="proj-text">
-          <p class="proj-meta label">Dissertation · In progress</p>
-          <h3>Linguistic marker overlap in stress and depression</h3>
-          <ul class="ticks">
-            <li>Interpretable analysis of consent-provisioned text</li>
-            <li>Not online yet</li>
-          </ul>
-        </div>
-        <ul class="proj-links">
-          <li class="proj-nolink">Not online yet</li>
-        </ul>
-      </article>
-    </section>
-
-    <section class="proj-group" aria-labelledby="software-h">
-      <h2 id="software-h" class="section-label label"><span class="idx">02 /</span>Software</h2>
-
-      <article class="proj card" id="tabletop-engine">
-        <div class="proj-preview proj-type" aria-hidden="true"><span>Tabletop Engine</span></div>
-        <div class="proj-text">
-          <p class="proj-meta label">Engine</p>
-          <h3>Tabletop Engine</h3>
-          <ul class="ticks">
-            <li>Applies software-development principles (version control, modular structure, documentation, atomic .md database structure) to running a tabletop RPG campaign</li>
-            <li>Used by active players each session; being released as an open-source workflow for other game masters</li>
-          </ul>
-        </div>
-        <ul class="proj-links">
-          <li><a class="arrow-link" href="https://github.com/newwby/Tabletop-Engine-DND2026" rel="noopener">GitHub</a></li>
-        </ul>
-      </article>
+    <section class="proj-group" aria-labelledby="web-tools-h">
+      <h2 id="web-tools-h" class="section-label label"><span class="idx">01 /</span>Web Tools</h2>
 
       <article class="proj card" id="task-scheduler">
         <div class="proj-preview proj-type" aria-hidden="true"><span>Task Scheduler</span></div>
@@ -213,6 +151,74 @@
           <li><a class="arrow-link" href="/projects/event-sales-kit/">Open demo</a></li>
         </ul>
       </article>
+    </section>
+
+    <section class="proj-group" aria-labelledby="portfolio-h">
+      <h2 id="portfolio-h" class="section-label label"><span class="idx">02 /</span>Portfolio</h2>
+
+      <article class="proj card" id="vicon">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>Vicon</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Technical writing · Internship</p>
+          <h3>Vicon technical writing</h3>
+          <ul class="ticks">
+            <li>Written during the motion capture internship (EPSURIS &amp; L-CAS)</li>
+            <li>Reliable calibration procedures and public technical documentation for Vicon capture</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="https://github.com/newwby/vicon-documentation" rel="noopener">GitHub</a></li>
+        </ul>
+      </article>
+
+      <article class="proj card" id="uros">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>UROS</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Academic writing · Paper</p>
+          <h3>Bridging Human and Machine Time: Temporal Strategies for Natural Language Retrieval</h3>
+          <ul class="ticks">
+            <li>University of Lincoln UROS Journal (forthcoming, Jan 2027)</li>
+            <li>Retrieval strategies for fuzzy temporal queries in a dense RAG pipeline; re-ranking improves MRR, hard filtering can exclude correct answers</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="https://github.com/newwby/temporal-retrieval-strategies-for-rag" rel="noopener">GitHub</a></li>
+        </ul>
+      </article>
+
+      <article class="proj card" id="dissertation">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>Dissertation</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Dissertation · In progress</p>
+          <h3>Linguistic marker overlap in stress and depression</h3>
+          <ul class="ticks">
+            <li>Interpretable analysis of consent-provisioned text</li>
+            <li>Not online yet</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li class="proj-nolink">Not online yet</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="proj-group" aria-labelledby="frameworks-h">
+      <h2 id="frameworks-h" class="section-label label"><span class="idx">03 /</span>Frameworks</h2>
+
+      <article class="proj card" id="tabletop-engine">
+        <div class="proj-preview proj-type" aria-hidden="true"><span>Tabletop Engine</span></div>
+        <div class="proj-text">
+          <p class="proj-meta label">Engine</p>
+          <h3>Tabletop Engine</h3>
+          <ul class="ticks">
+            <li>Applies software-development principles (version control, modular structure, documentation, atomic .md database structure) to running a tabletop RPG campaign</li>
+            <li>Used by active players each session; being released as an open-source workflow for other game masters</li>
+          </ul>
+        </div>
+        <ul class="proj-links">
+          <li><a class="arrow-link" href="https://github.com/newwby/Tabletop-Engine-DND2026" rel="noopener">GitHub</a></li>
+        </ul>
+      </article>
 
       <article class="proj card" id="gpf">
         <div class="proj-preview proj-type" aria-hidden="true"><span>GPF</span></div>
@@ -231,11 +237,19 @@
     </section>
     <!-- /content:projects.groups -->
 
+    <!-- content:projects.games -->
+    <a class="games-bar card" id="games" href="https://dandoesgamedev.github.io/" rel="noopener">
+      <span class="label">Games</span>
+      <span class="games-text">Solo-built games, made in Godot</span>
+      <span class="games-go">Visit the games page</span>
+    </a>
+    <!-- /content:projects.games -->
+
     <!-- ========== CTA + contact form: mailto: to owner's email via the visitor's mail client ========== -->
     <section class="cta card ring-signature" id="contact" aria-labelledby="contact-h">
       <div class="cta-copy">
-        <span class="label">Contact</span>
         <!-- content:projects.cta -->
+        <span class="label">Contact</span>
         <h2 id="contact-h">Have a project?</h2>
         <ul class="ticks">
           <li>Freelance automation and integration work</li>
