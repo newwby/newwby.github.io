@@ -249,3 +249,16 @@
 }
 
 @keyframes deck-fade { from { opacity: 0; } }
+
+/* Optional card background image (content/home.toml `image`): muted, fading out toward the title */
+.deck-card.has-img::after {
+  background:
+    linear-gradient(180deg, rgba(4, 6, 15, 0.35), rgba(4, 6, 15, 0.8)),
+    var(--card-img) center top / cover no-repeat;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 85%);
+          mask-image: linear-gradient(200deg, #000 0%, transparent 85%);
+  transition: opacity var(--dur) var(--ease-out);
+}
+.deck-item.is-focus .deck-card.has-img::after,
+.deck-card.has-img:hover::after { opacity: 0.8; }
