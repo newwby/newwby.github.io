@@ -1,6 +1,11 @@
 # Home page text. See content/README.md for how to edit.
 # Card order here = carousel order. Numbers (01 / 04) are automatic.
-# Optional per card: image = "/assets/..." for a faded background image (omit for the circuit texture).
+# Per card:
+#   art   = picture behind the title: "projects" (rotating previews of every project card),
+#           "about" (the About side column), "games" (grid of game tiles), "blog" (placeholder post),
+#           or leave out for the plain circuit texture
+#   image = optional faded background image instead of art (e.g. "/assets/...")
+#   tiles = (games) titles shown as tiles in the grid
 
 name = "Daniel Newby"
 
@@ -9,25 +14,26 @@ title = "Projects"
 href = "/projects/"
 tagline = "Technical work and tools"
 detail = "Web tools, portfolio writing and frameworks."
-image = "/assets/projects/event-sales-kit.jpg"
+art = "projects"
 
 [[cards]]
 title = "About"
 href = "/about/"
 tagline = "Experience, skills, CV"           # one line, shown under side cards
 detail = "Where I've worked, what I work with, and the full CV."
-# image = ""                                   # optional background image path
+art = "about"
 
 [[cards]]
 title = "Games"
 href = "https://dandoesgamedev.github.io/"
 tagline = "Made in Godot"
 detail = "Solo-built games, made in Godot and released on itch.io."
-# image = ""
+art = "games"
+tiles = ["Bullet In The Dark", "Tumbits"]   # add more games here
 
 [[cards]]
 title = "Blog"
 href = "/blog/"
 tagline = "Notes and write-ups"
 detail = "Write-ups on builds and tools. First posts in progress."
-# image = ""
+art = "blog"
