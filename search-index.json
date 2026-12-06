@@ -66,10 +66,10 @@
 "text": "gpf: godot prototyping framework projects / frameworks gpf framework · godot modular open-source framework for rapid game prototyping: debugging, logging and data management through a nosql database implementation companion python tool (godoct) parses gdscript annotations into markdown docs for readthedocs github"
 },
 {
-"label": "Games",
+"label": "Links",
 "crumb": "Projects",
-"href": "/projects/#games",
-"text": "games projects solo-built games, made in godot"
+"href": "/projects/#links-h",
+"text": "links projects games solo-built games, made in godot about experience, skills and cv"
 },
 {
 "label": "Motion Capture Intern",

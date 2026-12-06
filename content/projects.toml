@@ -128,19 +128,29 @@ symbol = "{ }"
 
 
 
-# ---------- Games: a thin bar linking to the games site ----------
-[games]
-symbol = "▶"
-title = "Games"
-text = "Solo-built games, made in Godot"
-link_label = "Visit the games page"
-href = "https://dandoesgamedev.github.io/"
+# ---------- Links: thin cards linking elsewhere (own section header) ----------
+# symbol = "link" draws the link-chain icon; any other text is shown as is.
+[links]
+title = "Links"
+symbol = "link"
+
+  [[links.items]]
+  title = "Games"
+  text = "Solo-built games, made in Godot"
+  link_label = "Visit the games page"
+  href = "https://dandoesgamedev.github.io/"
+
+  [[links.items]]
+  title = "About"
+  text = "Experience, skills and CV"
+  link_label = "About me"
+  href = "/about/"
 
 # ---------- Contact (end of page; the form itself is in projects/index.html) ----------
 [cta]
 symbol = "@"
 nav = "Contact"               # sub-nav word
-label = "Contact"             # small label above the heading
+label = "Contact"             # section header (numbered, like the other sections)
 heading = "Have a project?"
 bullets = [
   "Freelance automation and integration work",

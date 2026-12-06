@@ -166,8 +166,9 @@
   .cta-form { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Sticky sub-header: section jump bar under the shell header. One line, never wraps:
-   words on wide screens, symbols on phones; overflow scrolls sideways and fades at the right edge. */
+/* Sticky sub-header: section jump bar under the shell header. One line, never wraps.
+   Wide screens: words. Phones: symbols with tiny words under them, hidden until the page is scrolled
+   (projects.js adds .is-visible), then slides in quickly. Active section is underlined (scroll-spy). */
 .proj-nav {
   position: sticky;
   top: calc(var(--shell-h, 96px) - 8px); /* overlaps the header's soft edge: no content bleed */
@@ -190,21 +191,68 @@
 }
 .proj-nav ul::-webkit-scrollbar { display: none; }
 .proj-nav li { flex: none; }
-.proj-nav a { white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted); }
+.proj-nav a {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--s-half) 0 var(--s-1);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
 .proj-nav a:hover { color: var(--cyan); text-decoration: none; }
+.proj-nav a::after {            /* active-section underline */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--cyan);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.proj-nav a.is-active { color: var(--cyan); }
+.proj-nav a.is-active::after { opacity: 1; }
 .proj-nav .nav-sym { display: none; }
+.nav-icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 @media (max-width: 600px) {
+  /* Out of the flow (no gap at the top of the page); slides in under the header once scrolled */
+  .js .proj-nav {
+    position: fixed;
+    top: calc(var(--shell-h, 96px) - 8px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 90ms ease-out, transform 90ms ease-out, visibility 0s linear 90ms;
+  }
+  .js .proj-nav.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 90ms ease-out, transform 90ms ease-out;
+  }
   .proj-nav ul { justify-content: space-between; gap: var(--s-2); padding-right: var(--s-3); }
-  .proj-nav .nav-word { display: none; }
-  .proj-nav .nav-sym { display: inline; font-size: var(--text-base); }
+  .proj-nav .nav-sym { display: inline-flex; align-items: center; justify-content: center; height: 1.5rem; font-size: var(--text-lg); line-height: 1; }
+  .proj-nav .nav-word { font-size: 0.5rem; letter-spacing: 0.08em; margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .proj-nav, .js .proj-nav.is-visible { transition: none; }
 }
 
-/* Games: thin bar linking out */
+/* Links: thin cards linking out */
+.links-group .games-bar + .games-bar { margin-top: var(--s-1); }
 .games-bar {
   display: flex;
   align-items: center;
   gap: var(--s-3);
-  margin-bottom: var(--s-7);
   padding: var(--s-2) var(--s-3);
   color: var(--text);
 }
@@ -217,4 +265,7 @@
   .games-text { flex-basis: 100%; order: 3; }
   .games-go { margin-left: auto; }
 }
-.proj-group, .proj, #contact-h { scroll-margin-top: calc(var(--shell-h, 96px) + 48px); }
+.proj-group, .proj, .section-label { scroll-margin-top: calc(var(--shell-h, 96px) + 56px); }
+@media (max-width: 600px) {
+  .proj-group, .proj, .section-label { scroll-margin-top: calc(var(--shell-h, 96px) + 88px); }
+}
