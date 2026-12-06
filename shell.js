@@ -4,6 +4,28 @@
   const root = document.documentElement;
   root.classList.add('js');
 
+  // Theme (opt-in light mode, DESIGN.md §2): stored choice system | light | dark; default dark. Applied before paint.
+  const THEME_KEY = 'theme';
+  const lightQuery = window.matchMedia('(prefers-color-scheme: light)');
+  const storedTheme = () => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch { return 'dark'; } };
+  function applyTheme(choice) {
+    const light = choice === 'light' || (choice === 'system' && lightQuery.matches);
+    if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = light ? '#e4e8f0' : '#04060f';
+  }
+  applyTheme(storedTheme());
+  lightQuery.addEventListener('change', () => { if (storedTheme() === 'system') applyTheme('system'); });
+  document.addEventListener('DOMContentLoaded', () => {
+    const select = document.querySelector('.shell-theme select');
+    if (!select) return;
+    select.value = storedTheme();
+    select.addEventListener('change', () => {
+      try { localStorage.setItem(THEME_KEY, select.value); } catch {}
+      applyTheme(select.value);
+    });
+  });
+
   // ?main=true hides the shell; ?main=false shows it on pages that hide it by default (<html data-main="true">)
   const main = new URLSearchParams(location.search).get('main');
   if (main === 'true') root.dataset.main = 'true';

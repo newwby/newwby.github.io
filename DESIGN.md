@@ -18,7 +18,7 @@
 
 | Rule | Why |
 |---|---|
-| **Dark only**: no light mode, no light sections | Owner rejects "light-mode flashbang" |
+| **Dark by default**: light mode is opt-in only (footer dropdown: System / Light / Dark, remembered in the browser); never forced, never a bright palette | Owner rejects "light-mode flashbang" (#47) |
 | **No runtime layout injection** (no `fetch()` of HTML partials into `innerHTML`) | Pages must work without JS; markup lives in each HTML file |
 | **Progressive enhancement**: HTML/CSS first, JS adds behaviour | Gives the no-JS grid fallback for free |
 | **Fast in**: no intro/load fade over **200ms** | Owner found slow fade-ins on reference sites irritating |
