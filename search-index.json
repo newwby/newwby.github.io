@@ -1,0 +1,242 @@
+[
+{
+"label": "Web Tools",
+"crumb": "Projects",
+"href": "/projects/#web-tools-h",
+"text": "web tools projects web tools"
+},
+{
+"label": "Task scheduler",
+"crumb": "Projects / Web Tools",
+"href": "/projects/#task-scheduler",
+"text": "task scheduler projects / web tools task scheduler tool open tool"
+},
+{
+"label": "NHS lookup",
+"crumb": "Projects / Web Tools",
+"href": "/projects/#nhs-lookup",
+"text": "nhs lookup projects / web tools nhs lookup web tool · nhs data icb: integrated care board lookup, built on postcodes.io python scraper builds the ccg → icb table from the nhs sbs list pcc: prescribing cost centre lookup with a separate back end open tool"
+},
+{
+"label": "Event Sales Kit",
+"crumb": "Projects / Web Tools",
+"href": "/projects/#event-sales-kit",
+"text": "event sales kit projects / web tools web app · used at ags 2026, rome phone-first trade show sales kit used in rome at ags 2026 public demo runs on a fictional company and data open demo"
+},
+{
+"label": "Portfolio",
+"crumb": "Projects",
+"href": "/projects/#portfolio-h",
+"text": "portfolio projects portfolio"
+},
+{
+"label": "Vicon technical writing",
+"crumb": "Projects / Portfolio",
+"href": "/projects/#vicon",
+"text": "vicon technical writing projects / portfolio vicon technical writing · internship written during the motion capture internship (epsuris & l-cas) reliable calibration procedures and public technical documentation for vicon capture github"
+},
+{
+"label": "Bridging Human and Machine Time: Temporal Strategies for Natural Language Retrieval",
+"crumb": "Projects / Portfolio",
+"href": "/projects/#uros",
+"text": "bridging human and machine time: temporal strategies for natural language retrieval projects / portfolio uros academic writing · paper university of lincoln uros journal (forthcoming, jan 2027) retrieval strategies for fuzzy temporal queries in a dense rag pipeline; re-ranking improves mrr, hard filtering can exclude correct answers github"
+},
+{
+"label": "Linguistic marker overlap in stress and depression",
+"crumb": "Projects / Portfolio",
+"href": "/projects/#dissertation",
+"text": "linguistic marker overlap in stress and depression projects / portfolio dissertation dissertation · in progress interpretable analysis of consent-provisioned text not online yet"
+},
+{
+"label": "Frameworks",
+"crumb": "Projects",
+"href": "/projects/#frameworks-h",
+"text": "frameworks projects frameworks"
+},
+{
+"label": "Tabletop Engine",
+"crumb": "Projects / Frameworks",
+"href": "/projects/#tabletop-engine",
+"text": "tabletop engine projects / frameworks tabletop engine engine applies software-development principles (version control, modular structure, documentation, atomic .md database structure) to running a tabletop rpg campaign used by active players each session; being released as an open-source workflow for other game masters github"
+},
+{
+"label": "GPF: Godot Prototyping Framework",
+"crumb": "Projects / Frameworks",
+"href": "/projects/#gpf",
+"text": "gpf: godot prototyping framework projects / frameworks gpf framework · godot modular open-source framework for rapid game prototyping: debugging, logging and data management through a nosql database implementation companion python tool (godoct) parses gdscript annotations into markdown docs for readthedocs github"
+},
+{
+"label": "Games",
+"crumb": "Projects",
+"href": "/projects/#games",
+"text": "games projects solo-built games, made in godot"
+},
+{
+"label": "Motion Capture Intern",
+"crumb": "About / Experience",
+"href": "/about/#experience",
+"text": "motion capture intern about / experience university of lincoln · epsuris & l-cas 2026-07 → 2026-09 designed and ran self-directed experiments on factors affecting vicon capture performance (camera start-up temperature, physical disturbance, wand technique, marker set design, reflections), each with a written, repeatable methodology developed reliable calibration procedures and wrote public technical documentation (published on github) built python scripts for camera-temperature logging, calibration csv parsing and screenshot cropping, plus llm (claude) skills that format daily calibration and temperature data and analyse camera images for reflections captured a demonstration dataset and supported phd research through system training and user testing"
+},
+{
+"label": "Undergraduate Researcher",
+"crumb": "About / Experience",
+"href": "/about/#experience",
+"text": "undergraduate researcher about / experience university of lincoln · undergraduate research opportunities scheme (uros) 2026 · summer evaluated retrieval strategies for fuzzy temporal queries in a dense retrieval-augmented generation (rag) pipeline, mutating timeqa queries into numeric, fuzzy, natural-language and deleted forms compared faiss dense retrieval, bm25 and temporal metadata (re-ranking vs. filtering) using hit@k and mean reciprocal rank; showed re-ranking improves mrr while hard filtering can exclude correct answers built a reproducible, dockerised python experiment pipeline using sentence-transformers, faiss, scikit-learn and pandas paper: bridging human and machine time: temporal strategies for natural language retrieval (uros journal, forthcoming jan 2027)"
+},
+{
+"label": "Administrator",
+"crumb": "About / Experience",
+"href": "/about/#experience",
+"text": "administrator about / experience adhd 360 ltd 2024-08 → present administer an nhs paediatric contract and a local-authority ex-offender contract for a private adhd clinic, including weekly nhs and ex-offender accommodation patient update meetings structured the nhs patient tracker; manage patient data under gdpr, including secure validation of summary care records built a multi-tab spreadsheet tool comparing team timetables against weekly kpi data, showing task-hour allocation per staff member and weekday, and the changes between two schedules developed web tools integrating nhs apis to support company processes identified process and data-security issues; proposed automation and digital improvements and reported on implementation authored process documentation for team-wide adoption; liaised with technical teams, non-technical staff, patients, advocates and partner practices supported patient safety and safeguarding teams with case administration, reporting and scheduling"
+},
+{
+"label": "Automation & AI Integration Solutions",
+"crumb": "About / Experience",
+"href": "/about/#experience",
+"text": "automation & ai integration solutions about / experience a&i solutions · self-employed"
+},
+{
+"label": "Content Writer",
+"crumb": "About / Experience",
+"href": "/about/#experience",
+"text": "content writer about / experience self-employed 2017-03 → 2024-01 self-managed research and web copy, written to spec ran a/b content tests; recommended what to deploy technical, product and entertainment writing"
+},
+{
+"label": "Team lead, Lincoln Award Employer Project",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "team lead, lincoln award employer project about / skills 2025-10 → 2026-01: led a six-student multidisciplinary team delivering market development recommendations to a lincoln-based training company; coordinated with a parallel team; presented findings to the client"
+},
+{
+"label": "Team Software Engineering (TSE)",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "team software engineering (tse) about / skills educational coding game (module 77%): allocated level-development tasks, ran meetings, managed submission documentation; agile sprints, git and github issues"
+},
+{
+"label": "Project management",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "project management about / skills"
+},
+{
+"label": "Scheduling",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "scheduling about / skills adhd 360: spreadsheet tool comparing team timetables against weekly kpi data (task-hour allocation per staff member and weekday)"
+},
+{
+"label": "Industry secretary, CSS",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "industry secretary, css about / skills"
+},
+{
+"label": "Python, pandas, scikit-learn",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "python, pandas, scikit-learn about / skills uros rag experiment pipeline (paper forthcoming); nhs lookup data scraper; vicon logging and parsing scripts published"
+},
+{
+"label": "RAG: FAISS, BM25, sentence-transformers",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "rag: faiss, bm25, sentence-transformers about / skills uros: temporal retrieval strategies, evaluated with hit@k and mrr published"
+},
+{
+"label": "Docker",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "docker about / skills reproducible, dockerised uros experiment pipeline published"
+},
+{
+"label": "HTML, CSS, JavaScript",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "html, css, javascript about / skills this site; nhs lookup tools; event sales kit published"
+},
+{
+"label": "Godot, GDScript",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "godot, gdscript about / skills games on itch.io; godot prototyping framework published"
+},
+{
+"label": "Git, GitHub",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "git, github about / skills public repos; github foundations published"
+},
+{
+"label": "Data reporting",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "data reporting about / skills spreadsheet systems for budgeting, tracking and automation; adhd 360 timetable vs kpi tool"
+},
+{
+"label": "Interpretable text analysis",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "interpretable text analysis about / skills dissertation, in progress learning"
+},
+{
+"label": "Other skills",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "other skills about / skills sql numpy matplotlib matlab image processing"
+},
+{
+"label": "Writing",
+"crumb": "About / Skills",
+"href": "/about/#skills",
+"text": "writing about / skills technical (godoct) · report (employer award) · process guides (adhd 360) · academic (uros, dissertation) · marketing and product (content writing)"
+},
+{
+"label": "Bullet In The Dark",
+"crumb": "Games",
+"href": "https://dandoesgamedev.github.io/bullet-in-the-dark/",
+"text": "bullet in the dark games bitd game multiplayer party shooter npc crowd hidden in plain sight play browser"
+},
+{
+"label": "Tumbits",
+"crumb": "Games",
+"href": "https://dandoesgamedev.github.io/tumbits/",
+"text": "tumbits games game puzzle walker burrow lemmings play browser"
+},
+{
+"label": "Games: all games",
+"crumb": "Games",
+"href": "https://dandoesgamedev.github.io/",
+"text": "games: all games games games gamedev godot itch.io dan does gamedev browser play"
+},
+{
+"label": "ICB lookup",
+"crumb": "Projects / Web Tools",
+"href": "/projects/nhs-lookup/",
+"text": "icb lookup projects / web tools icb integrated care board postcode ccg nhs lookup postcodes.io"
+},
+{
+"label": "PCC lookup",
+"crumb": "Projects / Web Tools",
+"href": "/projects/nhs-lookup/",
+"text": "pcc lookup projects / web tools pcc prescribing cost centre gp practice nhs lookup"
+},
+{
+"label": "Task scheduler tool",
+"crumb": "Projects / Web Tools",
+"href": "https://newwby.github.io/team-scheduler/",
+"text": "task scheduler tool projects / web tools task scheduler team scheduler timetable rota open tool"
+},
+{
+"label": "Contact form",
+"crumb": "Projects",
+"href": "/projects/#contact-h",
+"text": "contact form projects contact form email brief freelance enquiry hire"
+},
+{
+"label": "Contact card",
+"crumb": "Connect",
+"href": "/connect/",
+"text": "contact card connect connect vcf qr linkedin email card contact"
+}
+]
