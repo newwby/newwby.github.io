@@ -112,4 +112,41 @@ def cta(d):
     return f'<h2 id="contact-title">{esc(c["heading"])}</h2>\n<ul class="ticks">\n{lis}\n</ul>'
 
 
-BLOCKS = {"projects.head": head, "projects.nav": nav, "projects.links": links, "projects.groups": groups, "projects.contact_head": contact_head, "projects.cta": cta}
+def cta_direct(d):
+    c = d["cta"]
+    return (f'<p class="cta-direct">\n  <span class="label">{esc(c.get("direct_label", "Direct"))}</span>\n'
+            f'  <a href="mailto:{attr(c["email"])}">{esc(c["email"])}</a>\n</p>')
+
+
+def form(d):
+    c = d["cta"]
+    f = c["form"]
+    opts = "\n".join(f"        <option>{esc(t)}</option>" for t in f["types"])
+    subj = attr(c.get("subject", "Enquiry via site")).replace(" ", "%20")
+    return f'''<form class="cta-form" action="mailto:{attr(c['email'])}?subject={subj}" method="post" enctype="text/plain" data-to="{attr(c['email'])}">
+  <div class="field">
+    <label class="label" for="f-name">{esc(f['name_label'])}</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" required>
+  </div>
+  <div class="field">
+    <label class="label" for="f-email">{esc(f['email_label'])}</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required>
+  </div>
+  <div class="field">
+    <label class="label" for="f-type">{esc(f['type_label'])}</label>
+    <select id="f-type" name="type">
+{opts}
+    </select>
+  </div>
+  <div class="field field-wide">
+    <label class="label" for="f-msg">{esc(f['message_label'])}</label>
+    <textarea id="f-msg" name="message" rows="5" required></textarea>
+  </div>
+  <div class="form-foot field-wide">
+    <button type="submit">{esc(f['button'])}</button>
+    <p class="form-note" aria-live="polite">{esc(f['note'])}</p>
+  </div>
+</form>'''
+
+
+BLOCKS = {"projects.cta_direct": cta_direct, "projects.form": form, "projects.head": head, "projects.nav": nav, "projects.links": links, "projects.groups": groups, "projects.contact_head": contact_head, "projects.cta": cta}
