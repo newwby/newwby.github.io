@@ -71,9 +71,28 @@
       return out;
     }
 
+    // Full-site index (generated from content/*.toml into /search-index.json): loaded once, on first use
+    let extra = [];
+    let indexRequested = false;
+    function loadIndex() {
+      if (indexRequested) return;
+      indexRequested = true;
+      fetch('/search-index.json').then(r => r.ok ? r.json() : []).then(list => {
+        extra = list.map(e => ({ href: e.href, label: e.label, parentLabel: e.crumb, text: e.text }));
+        if (input.value.trim()) render(input.value.replace(/^\s+/, ''));
+      }).catch(() => {});
+    }
+    input.addEventListener('focus', loadIndex);
+
     function render(query) {
+      loadIndex();
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-      const hits = [...items, ...pageItems()].filter(it => words.every(w => it.text.includes(w)));
+      const seen = new Set();
+      const pool = [...items, ...extra, ...pageItems()].filter(it => {
+        const k = it.label.toLowerCase();
+        return seen.has(k) ? false : (seen.add(k), true);
+      });
+      const hits = pool.filter(it => words.every(w => it.text.includes(w)));
       const count = document.createElement('p');
       count.className = 'shell-count';
       count.textContent = hits.length ? `${hits.length} result${hits.length > 1 ? 's' : ''}` : 'No matches';
